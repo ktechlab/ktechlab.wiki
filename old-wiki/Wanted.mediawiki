@@ -1,0 +1,26 @@
+cnadomel
+racnogetre
+taorbasoutro
+__NOTOC__
+[[Category:Wiki Help]]
+While on KTechLab-Wiki there are many things to do. From wikifying articles to uploading pictures to adding new articles you can always help out in some way.
+
+== Requested ==
+Feel free to request any article you would like to see on the wiki in one of these categories:
+
+* [[Index:ToDo/HOWTO|Wanted HOWTOs]]
+* [[Index:ToDo/Tip|Wanted Tips]]
+* [[Index:ToDo/FAQ|Wanted FAQs]]
+* [[Index:ToDo/TLA|Wanted TLAs]]
+* [[Index:ToDo/Other|Other Articles]]
+
+Also, more [[Index:Screenshots|screenshots]] please!  Inquisitive visitors often check the screenshots first, and we only have one right now. 
+
+== Images ==
+The wiki is lacking in images to go along with many of its articles. If you would like to see an image added to an article please add it to the list.
+* [[Index:ToDo/Images|Wanted images for articles]]
+
+== Updates Needed ==
+* [[Index:ToDo/Revise|Articles in need of revision]]
+
+== Other ==

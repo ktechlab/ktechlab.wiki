@@ -1,0 +1,38 @@
+
+== [[Index:Dev|Development]] ==
+
+{|style="width:100%"
+|style="width:48px;"|{{Click || image=general.png | link=DEVEL:Feature Request | width=48px | height=48px }} 
+|'''[[DEVEL:Feature Request|Feature Request]]''' <br/> Post a General Features Request
+|style="width:48px;"|{{Click || image=mp_usability.png | link=DEVEL:Usability_and_Appearance | width=48px | height=48px }} 
+|'''[[DEVEL:Usability and Appearance|Usability and Appearance]]''' <br/> Submit your ideas here
+|-
+|style="width:48px;"|{{Click || image=translation.png | link=Index:Translation | width=48px | height=48px }} 
+|'''[[Index:Translation|Translation]]''' <br/> Translating Ktechlab
+|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[[Index:Wiki_Editing|Wiki Editing]]''' <br/> Tips to edit the wiki
+|-
+|style="width:48px;"|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[http://www.ktechlab.org/doxygen/index.html Doxygen]''' <br/> Doxygen
+|style="width:48px;"|{{Click || image=mp_tips.png | link=DEVEL:Important API Classes | width=48px | height=48px }} 
+|'''[[DEVEL:Important API Classes|Important API Classes]]''' <br/> A few KTechLab API definitions
+|}
+
+[[Get_Involved|Get Involved!]]
+
+== Books and Documentation ==
+
+[[Image:KTL BOOK1.PNG]] [[THE KTL HANDBOOK]]<br/><br />
+*[[Media:ktechlab.pdf|KTechLab Documentation (600K PDF)]] (Right click and 'Save as' to download)
+
+*[[Media:Epkr.pdf|KTechLab Rehberi (2.2mb PDF)]] (A Turkish KTechLab Guide)
+
+*[[Media:ktechlab_ru.pdf|KTechLab Documentation in Russian (470K PDF)]] (Перевод на русский)
+
+*[[Media:KTechLab es.pdf|Principios básicos y simulación de circuitos con KTechLab (783K pdf)]] (Manual en español)
+
+*[http://linexedu.educarex.es/index.php/KtechLab KTechLab en LinexEdu] (Wiki en español)
+
+== [[News]] ==
+	
+<div style="float:left; margin: 4px;">{{Click || image=mp_indexes.png | link=Index:Index | width=32px | height=32px }}</div>

@@ -1,0 +1,87 @@
+{{Template Lists}}
+==Introduction==
+Header templates are ones that are placed at the top of pages to signify what grouping that page belongs to. This is a listing of those pages:
+
+
+
+
+==Listing==
+<table border="1" cellpadding="2" width="100%" cellspacing="0">
+<tr>
+<th>What it looks like</th>
+<th>What you type</th>
+</tr>
+
+<tr>
+<td>[[Template:Wikipedia]]<br/>
+
+{{Wikipedia}}</td>
+<td>
+ <nowiki>{{Wikipedia}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:FAQ Index]]<br/>
+
+{{FAQ Index}}</td>
+<td>
+ <nowiki>{{FAQ Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:HARDWARE Index]]<br/>
+
+{{HARDWARE Index}}</td>
+<td>
+ <nowiki>{{HARDWARE Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:HOWTO Index]]<br/>
+
+{{HOWTO Index}}</td>
+<td>
+ <nowiki>{{HOWTO Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:MAN Index]]<br/>
+
+{{MAN Index}}</td>
+<td>
+ <nowiki>{{MAN Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:Misc Index]]<br />
+
+{{Misc Index}}</td>
+<td>
+ <nowiki>{{Misc Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:TIP Index]]<br/>
+
+{{TIP Index}}</td>
+<td>
+ <nowiki>{{TIP Index}}</nowiki>
+</td>
+</tr>
+
+<tr>
+<td>[[Template:Wiki Manual]]<br/>
+
+{{Wiki Manual}}</td>
+<td>
+ <nowiki>{{Wiki Manual}}</nowiki>
+</td>
+</tr>
+
+</table>

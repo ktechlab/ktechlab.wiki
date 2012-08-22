@@ -1,0 +1,6 @@
+Let us now discuss programming via flowcode. Click on the newfile icon and choose the flowcode
+option from the submenu. You will now see a picture of the PIC chip on the top left of the window,
+this show its initial settings(it is not part of the flowchart). You can change these initial settings by
+clicking on each connects of the PIC to turn it on or off. Clicking and dragging left or right will set it
+to be an input or an output. Flowcharts need a start and end which you can drag in from the flow part
+sidebar. You can then drag in any of the other flowchart actions and connect them together.

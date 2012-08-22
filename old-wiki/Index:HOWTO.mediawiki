@@ -1,0 +1,10 @@
+[[Category:HOWTO]][[Category:Indexes]]
+This page is dedicated to ''full'' HOWTO's. Feel free to add your own sub-category if necessary but be careful and ensure your guide is placed into the proper category '''and that your sub-category is pertinent'''
+
+== Installation ==
+* [[Download and Install on Kubuntu]]
+
+== Using KTechLab ==
+* [[Creating Subcircuits]]
+* [[Media:ktechlab.pdf|KTechLab Doucmentation (600K PDF)]]
+* [[Media:Epkr.pdf|KTechLab Rehberi (A Turkish KTechLab Guide) (2.2mb PDF)]]

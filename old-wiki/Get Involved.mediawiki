@@ -1,0 +1,6 @@
+The KTechLab project is open to all willing contributors.
+
+* Review the [[DEVEL:Feature_Request|Feature Request List]] for ideas to implement.
+* Help [[Index:Translation|translate KTechLab into your native language]].
+* Join the [http://sourceforge.net/mail/?group_id=143459 mailing list] and ask others for help.  You can also browse the archives to learn about the project's history.
+* Upload his own circuits.

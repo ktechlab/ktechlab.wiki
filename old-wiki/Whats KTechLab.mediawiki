@@ -1,0 +1,13 @@
+[[THE KTL BOOK | << TOC]]
+
+KTechLab is an opensource circuit design and simulation software package.
+
+At the moment, KTechLab allows you to:
+
+* Design circuits and simulate their performance.
+* Write and compile programs for PIC in C or flowcharts.
+* Design embedded systems using [http://www.microchip.com PIC] and simulate it.
+* Greatly reduce the software cost of your project since KTechLab is free and works on Linux.
+* Download your programs to your PIC controller via an open source PIC programmer.
+
+KTechLab is available under [http://www.gnu.org GNU] [http://www.gnu.org/copyleft/gpl.html GPL], you can get the entire source code and you can extend the functionality of KTechLab

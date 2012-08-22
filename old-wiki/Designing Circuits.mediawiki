@@ -1,0 +1,21 @@
+KTechLab makes it easy to design circuits and simulate it. In this section we will find out how to do it.
+
+== Digital Circuits ==
+
+Start KTechLab
+
+[[Image:Ktl_firstlook.png]]
+
+Goto Files --> New
+
+[[Image:Selecting_new_file1.png]]
+
+You will get a window as shown
+
+[[Image:File_type_select.png]]
+
+Select the file type as circuit, you will get a blank circuit file as shown
+
+[[Image:Blank_circuit_file.png]]
+
+Once done save the circuit by pressing the save button. Lets call it as half_adder_demo.circuit. Once done you can drag and drop  components into the design window and arrange them as shown.

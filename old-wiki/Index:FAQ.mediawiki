@@ -1,0 +1,5 @@
+How To submit BUGS?
+
+Found a BUG: "When scrolling down the capacitor value from the default "1mF" to "100uF", program crashes, using 100% cpu and has to be killed. Ubuntu
+
+The same happens when you scroll down the resistance down to 100uOhm. Program crashes and has to be killed (Ubuntu 7.10).

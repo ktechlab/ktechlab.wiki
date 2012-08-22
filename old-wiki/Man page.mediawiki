@@ -1,0 +1,77 @@
+== Integrated circuits ==
+
+=== JK flip-flop ===
+
+[[Image:JK Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:JK Flip-Flop.circuit|Circuit]]
+
+=== SR flip-flop ===
+
+[[Image:SR Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:SR Flip-Flop.circuit|Circuit]]
+
+=== D flip-flop ===
+
+[[Image:D Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:D Flip-Flop.circuit|Circuit]]
+
+=== 555 ===
+
+[[Image:555.png|thumb|center|500px|Astable fuction circuit]]
+Down load [[Media:555.circuit|Circuit]]
+
+=== RAM ===
+
+[[Image:RAM.png|thumb|center|500px|Test circuit]]
+Down load [[Media:RAM.circuit|Circuit]]
+
+
+=== Adder ===
+
+[[Image:Adder.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Adder.circuit|Circuit]]
+
+=== Multiplexer ===
+
+[[Image:Multiplexer.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Multiplexer.circuit|Circuit]]
+
+=== Demultiplexer ===
+
+[[Image:Demultiplexer.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Demultiplexer.circuit|Circuit]]
+
+=== Magnitude comparator ===
+
+[[Image:Comparator.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Comparator.circuit|Circuit]]
+
+=== Op Amp ===
+
+[[Image:Op Amp.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Op Amp.circuit|Circuit]]
+
+=== Analog-Digital ===
+
+[[Image:Analog-Digital.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Analog-Digital.circuit|Circuit]]
+
+=== Digital-Analog ===
+
+[[Image:Digital-Analog.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Digital-Analog.circuit|Circuit]]
+
+=== Binary Counter ===
+
+[[Image:Binary Counter.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Binary Counter.circuit|Circuit]]
+
+=== Matrix Display Driver ===
+
+[[Image:Matrix Display Driver.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Matrix Display Driver.circuit|Circuit]]
+
+=== BCD to 7 Segments ===
+
+[[Image:BCD to 7 Segment.png|thumb|center|500px|Test circuit]]
+Down load [[Media:BCD to 7 Segment.circuit|Circuit]]

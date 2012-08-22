@@ -1,0 +1,98 @@
+This page lists sample KTechLab circuit designs.
+
+'''Right click on the filenames and select 'Save Link As...' in order to download them.'''
+Analogic
+
+
+== Analogic ==
+====Resistors====
+[[Image:Resistors.png|thumb|100px|Serie and parallel resistors]]
+[[Media:Resistors.circuit|Resistors]]
+
+Shows the behaviour of circuits with resistors serie and parallel conexion.
+== Digital ==
+===Combinational===
+====4011 Quad 2-Input AND====
+[[Media:4011.circuit|4011.circuit]]
+
+In order to create a sub-circuit from this circuit, open the circuit in KTechLab, select the whole circuit click the right hand mouse button and select 'Create Subcircuit' - save the subcircuit as '4011'.
+
+====BCD natural to BCD Aiken====
+[[Image:BCD N-BCD AIKEN.png|thumb|100px|BCD natural to BCD Aiken converter]]
+[[Media:BCD N-BCD AIKEN.circuit|Circuit]]
+
+BCD natural to BCD Aiken converter
+===Sequential===
+====4-bit Shift Register====
+[[Image:shift_register.png|thumb|100px|4-bit shift register demo]]
+[[Media:shift_register.circuit | shift_register.circuit]]
+
+====4015 Dual 4-bit Static Shift Register====
+[[Media:4015.circuit|4015.circuit]]
+
+To create a sub-circuit from this circuit, open the circuit in KTechLab, select the whole circuit click the right hand mouse button and select 'Create Subcircuit' - save the subcircuit as '4015'.
+
+====Simple Counter Application====
+Simple Counter Circuit.
+[[Image:counter.png|thumb|100px|Simple counter application.]]
+[[Media:counter.circuit|counter.circuit]]
+
+
+====2-bit Synchronous JK Counter====
+
+2-bit Synchronous JK Counter.
+
+[[Media:2_bit_counter.circuit|2_bit_counter.circuit]]
+
+
+====3-bit Synchronous JK Backwards Counter====
+[[Image:3_bit_backwards_counter.png|thumb|100px|3 bit sync JK backwards counter]]
+
+3-bit Synchronous JK Backwards Counter.
+
+[[Media:3_bit_counter.circuit|3_bit_counter.circuit]]
+
+
+====5-bit Synchronous JK Counter====
+[[Image:5_bit_counter.png|thumb|100px|5 bit sync JK counter]]
+
+5-bit Synchronous JK Counter.
+
+[[Media:5_bit_counter.circuit|5_bit_counter.circuit]]
+
+
+====Astable with TBU ====
+[[Image:AstableTBU.png|thumb|100px|Astable circuit]]
+
+An astable circuit with transistors.
+
+[[Media:AstableTBU.circuit|Astable circuit]]
+
+== PIC ==
+
+===LED Toggle With PIC===
+[[Image:Yakson.jpg|thumb|100px|LED toggles after 1 sec.]]
+Flowcode and circuit that toggles an LED every second.
+
+[[Media:Yakson.circuit | Yakson.circuit]]
+
+[[Media:Yakson.flowcode | Yakson.flowcode]]
+===Lights Mangement With PIC===
+[[Image:Organigramme.png|thumb|100px|Flow code]]
+
+[[Image:LightManage.png‎ |thumb|100px|Circuit]]
+
+Manage 2 circulation lights  with PIC 16F84.
+
+The led switch from green to orange then red in 2 streets alternatively.
+
+[[Media:Lights.circuit | Circuit file]]
+
+[[Media:LightMange.flowcode | Flowcode file]]
+
+
+== See also ==
+[[Index:SubCircuits|Subcircuits]]
+
+
+[[Index:Exercises|Exercises]]

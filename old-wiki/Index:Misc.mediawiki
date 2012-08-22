@@ -1,0 +1,9 @@
+== Academic Institutions ==
+Ktechlab is being used in this academic institutions:
+* Russia by [http://www.forceteam.nnov.ru/ Russian'ForceTeam'] and
+* India by [http://www.space-kerala.org SPACE]
+* Spain by [http://ecamfp.es ECAM]
+as a replacement for proprietary solutions.
+
+== Exercises ==
+Improve your knowledge in electronics doing with KTechlab the [[Index:Exercises|exercises]].

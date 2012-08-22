@@ -1,0 +1,3 @@
+== Flowchart ==
+
+A flowchart is probably the best place to start a new design. In the top left of the diagram there is a picture of the PIC chip. This shows its initial settings, and is not part of the flowchart itself. You can change these initial settings by clicking on each pin of the PIC to turn it on or off. Clicking and dragging left or right will set it to be an input or an output. Flowcharts need a start and end which you can drag in from the flow part sidebar. You can then drag in any of the other flowchart actions and connect them together. Dragging in a subroutine adds a large diagram item into which you can put other items.

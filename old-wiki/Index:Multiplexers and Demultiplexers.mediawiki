@@ -1,0 +1,16 @@
+This page is part of [[Index:SubCircuits]]
+
+== 74138 3-8 DECODER (demultiplexer) ==
+[[Image:IC_(74138)_3-8_Demux.png]]
+
+[http://www.ktechlab.org/wiki/images/d/d6/IC_%2874138%29_3-8_Demux.circuit IC-74138] ''(right click to save)''
+
+== 74150 16-1 SELECTOR (multiplexer) ==
+
+== 74151 8-1 SELECTOR (multiplexer) ==
+[[Image:IC_(74151)_8-1 Mux.png]]
+
+[http://www.ktechlab.org/wiki/images/4/44/IC_%2874151%29_8-1_Mux.circuit IC-74151] ''(right click to save)''
+
+
+== 74154 4-16 DECODER (demultiplexer) ==

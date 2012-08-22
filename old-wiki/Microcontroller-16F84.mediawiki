@@ -1,0 +1,13 @@
+Let have a small discussion about microprocessor. A microprocessor is a programmable digital
+electronic component that incorporates the functions of a central processing unit (CPU) on a single
+semiconducting integrated circuit (IC). Microprocessor consists of,
+<ul>
+    <li>The CPU core</li>
+    <li>Memory (both ROM and RAM)</li>
+    <li>Some parallel digital I/O</li>
+</ul>
+Microprocessor can execute a stored set of instrucctions to carry out user defined task. Microprocessor
+when intergerated with timer, serial I/O, ADC we get microcontroller.Microchip manufacture a series
+of microcontrollers called PIC. Different series of microcontroller are now available in the market. We
+are going to concentrate on the 16F84 PIC. Once you have learnt how to program one type of PIC,
+learning the rest is easy.

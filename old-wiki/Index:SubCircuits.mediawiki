@@ -1,0 +1,47 @@
+= Intro =
+Subcircuits are macros made by users. A macro is a circuit which behaves like a component.
+
+== Learn how to make your own ==
+[[Creating Subcircuits]]
+
+= IC's =
+
+== TTL ==
+
+{| border=1 style="right; margin:0 0 1em 1em"
+
+|+<b>Integrated Circuits</b>
+
+!Part number!!Description!!Image!!Data sheet
+
+|-----------------
+
+|[http://www.ktechlab.org/wiki/images/7/79/Decoder_7442.circuit 7442]||BCD to decimal decoder||<center>[http://www.ktechlab.org/wiki/index.php?title=Image:Decoder_7442.png '42]</center>||<center>[http://www.nxp.com/acrobat_download/datasheets/74HC_HCT42_CNV_2.pdf]</center>
+
+|-----------------
+
+|[[Media:IC_(74138)_3-8_Demux.circuit|74138]]||13-8 Decoder/demultiplexer||<center>[http://www.ktechlab.org/wiki/images/f/f1/IC_(74138)_3-8_Demux.png '138]</center>||<center>[http://www.datasheetcatalog.org/datasheets/90/232315_DS.pdf]</center>
+
+|-----------------
+
+|[[Media:Encoder_74147.circuit|74147]]||10-to-4 line priority encoder||<center>[http://www.ktechlab.org/wiki/index.php?title=Image:Encoder_74147.png '147]</center>||<center>[http://www.digchip.com/datasheets/download_datasheet.php?id=79168&part-number=74147]</center>
+
+|-----------------
+
+|[[Media:Encoder_74148.circuit|74148]]||8-line to 3-line Priority Encoder||<center>[http://www.ktechlab.org/wiki/index.php?title=Image:Encoder_74148.png '148]</center>||<center>[http://www.standardics.nxp.com/products/fast/datasheet/74f148.pdf]</center>
+
+|-----------------
+
+|[[Media:IC_(74151)_8-1_Mux.circuit|74151]]||8-input multiplexer||<center>[http://www.ktechlab.org/wiki/images/2/28/IC_(74151)_8-1_Mux.png '151]</center>||<center>[http://www.nxp.com/acrobat_download/datasheets/74HC_HCT151_CNV_2.pdf]</center>
+
+|-----------------
+
+|[http://www.ktechlab.org/wiki/images/9/92/CI_odd_even_bit_generator.circuit 74180]||8 bit parity generator/checker||<center>[http://www.ktechlab.org/wiki/index.php?title=Image:SC_odd_even_bit_generator_74180.png '180]</center>||<center>[http://www.datasheetcatalog.org/datasheets2/61/61337_1.pdf]</center>
+
+|}
+
+== CMOS ==
+
+= See also =
+*[[Index:Encoders and Decoders|Encoders and Decoders]]
+*[[Index:Multiplexers and Demultiplexers|Multiplexers and Demultiplexers]]

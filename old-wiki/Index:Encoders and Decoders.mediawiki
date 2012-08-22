@@ -1,0 +1,15 @@
+Thi page is part of [[Index:SubCircuits]]
+== 74147 10-line Decimal to 4-line BCD Encoder ==
+[[Image:Encoder_74147.png]]
+
+[http://www.ktechlab.org/wiki/images/0/0f/Encoder_74147.circuit IC-74147] ''(right click to save)'' ''(A. Ferreiro, G. Blanco & B Camean - Noia - Spain)''
+
+== 74148 8-line to 3-line Priority Encoder ==
+[[Image:Encoder_74148.png]]
+
+[http://www.ktechlab.org/wiki/images/7/71/Encoder_74148.circuit IC-74148] ''(right click to save)'' ''(J. M. Barreiro, F. Miguens & A. Pardinas - Noia - Spain)''
+
+== 7442 BCD-Decimal decoder ==
+[[Image:Decoder_7442.png]]
+
+[http://www.ktechlab.org/wiki/images/7/79/Decoder_7442.circuit IC-7442] ''(right click to save)''

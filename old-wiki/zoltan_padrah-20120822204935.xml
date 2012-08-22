@@ -1,0 +1,3677 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.3/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.3/ http://www.mediawiki.org/xml/export-0.3.xsd" version="0.3" xml:lang="en">
+  <siteinfo>
+    <sitename>zoltan_padrah</sitename>
+    <base>https://sourceforge.net/userapps/mediawiki/zoltan_padrah/index.php?title=Main_Page</base>
+    <generator>MediaWiki 1.15.1</generator>
+    <case>first-letter</case>
+    <namespaces>
+      <namespace key="-2">Media</namespace>
+      <namespace key="-1">Special</namespace>
+      <namespace key="0" />
+      <namespace key="1">Talk</namespace>
+      <namespace key="2">User</namespace>
+      <namespace key="3">User talk</namespace>
+      <namespace key="4">zoltan padrah</namespace>
+      <namespace key="5">zoltan padrah talk</namespace>
+      <namespace key="6">File</namespace>
+      <namespace key="7">File talk</namespace>
+      <namespace key="8">MediaWiki</namespace>
+      <namespace key="9">MediaWiki talk</namespace>
+      <namespace key="10">Template</namespace>
+      <namespace key="11">Template talk</namespace>
+      <namespace key="12">Help</namespace>
+      <namespace key="13">Help talk</namespace>
+      <namespace key="14">Category</namespace>
+      <namespace key="15">Category talk</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>16F84 Pin Diagram</title>
+    <id>9</id>
+    <revision>
+      <id>25</id>
+      <timestamp>2010-02-08T21:10:54Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;CENTER&gt;[[Image:pindiagram_pic84.png|400px]]&lt;/CENTER&gt;
+
+We will go through each pin, explaining what each is used for,
+==RA0 To RA4==
+RA is a bidirectional port. That is, it can be configured as an input or an output.The number following RA is the bit number (0 to 4). So, we have one 5-bit directional port where each bit can be configured as Input or Output.
+==RB0 To RB7==
+RB is a second bidirectional port. It behaves in exactly the same way as RA, except there are 8 - bits involved.
+==VSS And VDD==
+These are the power supply pins. VDD is the positive supply, and VSS is the negative supply, or 0V. The maximum supply voltage that you can use is 6V, and the minimum is 2V.
+==OSC1/CLK IN And OSC2/CLKOUT==
+These pins is where we connect an external clock, so that the microcontroller has some kind of timing.
+==MCLR==
+This pin is used to erase the memory locations inside the PIC (i.e. when we want to re-program it). In normal use it is connected to the positive supply rail.
+==INT==
+This is an input pin which can be monitored. If the pin goes high, we can cause the program to restart, stop or any other single function we desire. We won’t be using this one much.Ex:Interrupt is used in the case of keypad scanning. When one of the key is pressed the interrupt pin will go high, then the microcontrollers will pause the current program, and it will execute a program to determined the key pressed.
+==T0CK1==
+This is another clock input, which operates an internal timer. It operates in isolation to the main clock. Again, we won’t be using this one much either.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Basic Circuit Diagram of a PIC Micro Controller</title>
+    <id>12</id>
+    <revision>
+      <id>31</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;CENTER&gt;[[Image:basic_circuit.png|550px]]&lt;/CENTER&gt;
+
+The above figure shows the basic circuit diagram of a PIC microcontroller(for any Pic series). A 4Mhz
+crystal is connected to the pin OSC 1 and OSC 2. MCLR is connected to the +5 volt supply through
+a 10 K Ohm resistance.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Conditional Statements</title>
+    <id>15</id>
+    <revision>
+      <id>37</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;ul&gt;
+&lt;li&gt;If Statement&lt;/li&gt;
+  if condition then
+  {
+  block of statements executed if condition is true.
+  }
+  else
+  {
+  block of statements executed otherwise.
+  }
+&lt;/ul&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>DEV:Usability and Appearance</title>
+    <id>18</id>
+    <revision>
+      <id>43</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[DEVEL:Usability and Appearance]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>DEVEL:KDE4 Port</title>
+    <id>21</id>
+    <revision>
+      <id>49</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Placeholder page to track my work on porting KTechLab to KDE4.
+
+= Development hints =
+== Plasma-Data-Engines ==
+To provide an interface between our Data-Model and the GUI, there is an abstract class [http://api.kde.org/4.x-api/kdebase-workspace-apidocs/plasma/html/classPlasma_1_1DataEngine.html Plasma::DataEngine]. We have to create DataEngine subclasses for the data, the GUI should have access to.
+
+== Engines we need ==
+* DocumentDataEngine (work started) -- Class to access all kind of documents (i.e. circuits, flow-code,...)
+* SimulationDataEngine (not started yet) -- Class to access all simulator data (i.e. current/voltage,...)
+
+== Engines we have ==
+- none -
+
+= TODO and progress =
+== TODO ==
+* port main window gui
+* create plasma-engines to access data from the simulator
+* create oscilloscope widget, see: [[DEVEL:Feature_Request#Oscilloscope]]
+== Finished ==
+* provide first cmake infrastructure
+* cleanup icons</text>
+    </revision>
+  </page>
+  <page>
+    <title>Digital Circuits</title>
+    <id>24</id>
+    <revision>
+      <id>55</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">We can Simulate logical circuits using ktechlab. Let us first stimulate logic gates.
+==Logic Gates==
+Logic gates process signals which represent true or false. Normally the positive supply voltage
++Vs represents true and 0V represents false. Some basic gates are discussed below.
+
+&lt;ul&gt;
+&lt;li&gt;NOT Gate&lt;/li&gt;
+  The output Q is true when the input A is NOT true
+&lt;li&gt;AND Gate&lt;/li&gt;
+  if input A AND input B are both true then the output is true.
+&lt;li&gt;OR Gate&lt;/li&gt;
+  The output Q is true if input A OR input B is true (or both of them are true)
+&lt;li&gt;NAND Gate&lt;/li&gt;
+  If a NOT gate is connected to the output of AND gate we get a NAND gate
+&lt;li&gt;NOR Gate&lt;/li&gt;
+  If a NOT gate is connected to the output of OR gate we get a NOR gate
+&lt;/ul&gt;
+
+Figure below shows the simulations of Logical gates using KTechLab
+
+&lt;center&gt;[[Image:gates.png|500px]]&lt;/center&gt;
+
+
+==Flip-flop==
+Flip-flops are synchronous bistable storage devices capable of storing one bit. In this case synchronous means, the output changes are synchronised with the clock signal, ie the output changes when the clock changes. There are several types of flip-flops, the common ones of which are described in the following paragraphs.
+===The Set-Reset (S-R) Flip-flop===
+The Set-Reset (SR) flip-flop has two inputs, namely, a Set input, or S, and a Reset input, or R. It also has two outputs, the main output Q and its complement Q. A simple representation of an S-R flip-flop is a pair of cross-coupled NOR gates, i.e, the output of one gate is tied to one of the two inputs of the other gate and vice versa. The free input of one NOR gate is used as R while the free input of the other gate is used as S. The output of the gate with the ‘R’ input is used as the Q output while the output of the gate with the ‘S’ input is used as the Q output. Thus, resetting an S-R flip-flop’s output Q to ‘0’ requires R=1 and S=0, while setting Q to ‘1’ requires S=1 and R=0. In real-world applications, flip-flops are ‘clocked’ so that one can control the exact moment at which the output changes its state in response to changes in inputs. The clock digital input of clocked flip-flops is usually denoted as C.
+===The J-K Flip-flop===
+The J-K flip-flop differs from the S-R flip-flop in the sense that its next output is determined by its present output state as well, besides the states of its inputs. Note that in the J-K flip-flop, the S input is now called the J input and the R input is now called the K input. Thus, in a JK flip-flop, the output will not change if both J and K are ‘0’, but will toggle to its complement if both inputs are ’1’.
+
+Construct a simple four bit counter using J-K Flip flop. Circuit is shown below. This counter counts
+from 0000 to 1111, ie is from 0 to 15.
+
+&lt;center&gt;[[Image:counter_doc.png|500px]]&lt;/center&gt;
+
+
+Note that there is a resitance connected between led and the output of the J-K flip flop(Q). This aviods
+the loading effect.
+Let us now construct a Decade counter by modifying the above circuit. The above counter counts
+from zero to fifteen, we have to restrict the counter such that it counts from zero to nine. For this we
+connect an AND gate between the Output of second and fourth Filp Flop and the output of the AND
+gate is connected to the reset pin of all the flip flop. When counter counts ten the output of the second
+and fourth flip flop become high, and the counter gets reset to 0000.
+
+&lt;center&gt;[[Image:decade_counter.png|500px]]&lt;/center&gt;
+
+There are serval IC’s given in the Intergerated Circuit section. Some of them are,
+==Intergerated Circuits==
+Integrated circuits were made possible by experimental discoveries which showed that semicon-
+ductor devices could perform the functions of vacuum tubes, and by mid-20th-century technology ad-
+vancements in semiconductor device fabrication. The integration of large numbers of tiny transistors
+into a small chip was an enormous improvement over the manual assembly of circuits using discrete
+electronic components. The integrated circuit’s mass production capability, reliability, and building-
+block approach to circuit design ensured the rapid adoption of standardized IC’S in place of designs
+using discrete transistors.
+There are two main advantages of ICs over discrete circuits: cost and performance. Cost is low
+because the chips, with all their components, are printed as a unit by photolithography and not con-
+structed a transistor at a time. Performance is high since the components switch quickly and consume
+little power, because the components are small and close together. Among the most advanced inte-
+grated circuits are the microprocessors or ”cores”, which control everything from computers to cellular
+phones to digital microwave ovens. Digital memory chips and ASICs are examples of other families of
+integrated circuits that are important to the modern information society. In the below section we will
+discuss about various IC simulations avaliable in the KTechlab.
+===PIC===
+PIC is a family of Harvard architecture microcontrollers made by Microchip Technology, derived
+from the PIC1650 originally developed by General Instrument’s Microelectronics Division.PICs are
+popular with developers and hobbyists alike due to their low cost, wide availability, large user base,
+extensive collection of application notes, availability of low cost or free development tools, and serial
+programming (and re-programming with flash memory) capability.
+===555 Timer===
+The 555 family of timer chips can be used in either monostable mode or astable mode. In the monostable or ”one shot” mode, each time the 555 timer is triggered, the output will go high for a specified amount of time, then return to low and await another trigger signal. In the astable mode, the timer triggers itself periodically and becomes an oscillator, sending out a train of pulses. Figure below shows a square wave generator using 555.
+
+&lt;center&gt;[[Image:squarewave.png|275px]]&lt;/center&gt;
+===ADC/DAC===
+Analog-to-digital converter (abbreviated ADC, A/D or A to D) is an electronic internal circuit(i/c) that converts continuous signals to discrete digital numbers. The reverse operation is performed by a digital-to-analog converter (DAC). Typically, an ADC is an electronic device that converts an input analog voltage ( or current ) to a digital number. The digital output may be using different coding schemes, such as binary and two’s complement binary. Figure below shows ADC and DAC together, ADC convert the input voltage to digital and DAC reconvert it into analog. It is seen that the accuracy increases as the number of bit increases(Since resolution increases). Number of bits can be increased by double clicking the ic and changing the value in the combo box.
+
+&lt;center&gt;[[Image:adc-dac.png|400px]]&lt;/center&gt;
+
+===Multiplexer and Demultiplexer===
+A multiplexer or mux (occasionally the term muldex is also found, for a combination multiplexer-demultiplexer) is a device that selects one of many data-sources and outputs that source into a single channel.
+A demultiplexer (or demux) is a device taking a single input that selects one of many data-output-lines and connects the single input to the selected output line. A multiplexer is often used with a complementary demultiplexer on the receiving end.
+
+&lt;center&gt;[[Image:mux_demux.png|500px]]&lt;/center&gt;
+
+===BCD to Sevensegment Decoder===
+A BCD to Seven Segment Decoder inputs data in BCD form and converts it to a seven segment
+output. The IC does the decoding that is involved in activating the appropriate segment outputs (a-g)
+that is required to represent the binary number that is input. There are 4 binary inputs to the Decoder
+and seven output segments (a-g).
+
+&lt;center&gt;[[Image:bcd_decoder.png|400px]]&lt;/center&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>Download and Install on Kubuntu</title>
+    <id>27</id>
+    <revision>
+      <id>61</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">==Overview==
+This guide describes how to install KtechLab (KTL) on Kubuntu linux using Adept.
+__TOC__
+==Installing KTL==
+Downloading and installing KTL is very simple in the Kubuntu OS.
+
+*Open Adept manager by clicking on K Menu-&gt; System -&gt; Adept Manager.
+
+*Type ''ktech'' or ''ktechlab'' in the search field as shown in the picture below so to filter undesired packages.
+
+[[Image:Adept_ktech.png]]
+
+*Click on the blue arrow &quot;&gt;&quot; on the left of the package name. This should result in a screen as depicted below.
+
+[[Image:Adept_ktech1.png]]
+
+*Click on the &quot;Request Install&quot; button. Then, click on &quot;Apply Changes&quot; button [[Image:Apply_changes.png]] in the toolbar. Now sit back and watch: Ktechlab will be downloaded and installed to the computer as shown below.
+
+[[Image:Ktech_installing.png]]
+
+*After installation is complete, goto K menu -&gt; Edutainment -&gt; Science -&gt; Ketechlab to launch KTL.
+
+[[Image:Ktech_installed1.png]]
+
+*KTL will then open and sould look like the picture below the first time it runs.
+
+[[Image:Ktl_firstlook.png]]
+
+'''Note:''' Universe repositories should be enabled for this method to work.
+==Conclusion==
+Enjoy working with KTL. We, the KTL team, will make sure to add lots of improvements in the future.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Example codes</title>
+    <id>30</id>
+    <revision>
+      <id>67</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">First we have to specify the microcontroller type this is done the statement P16F84. Configure PORTs as Input or Output by setting or resetting the bits in the TRIS register.
+==Writting to I/O ports==
+We have already discussed about writting to I/O ports. Now let us see how this can be done using microbe. Write program in microbe to set and reset the PORTB,0 pin with an interval of 100 millisec.
+
+ P16F84
+ TRISB = 0
+ PORTA = 0
+ PORTB = 0
+ setpin:
+      PORTB.0 = high
+      delay 100
+      PORTB.0 = low
+      delay 100
+ goto setpin
+ end
+
+In above program we use GOTO statement here the label used is setpin delay 100 means Delay the process for 100 millisecond
+PORTB.0 = high means set the PORTB,0 as high.
+PORTB.0 = low means set the PORTB,0 as low.
+
+==Reading from I/O ports==
+&lt;b&gt;Program to read the state of PORTA,0 pin and set PORTB,0 if high and vice versa.&lt;/b&gt;
+Set PORTA,0 as input , PORTB as output by TRISA=1 and TRISB=0 statements respectively. Clear the PORT’S by using the Statements PORTA=0 and PORTB=0. Test the PORTA,0 pin by if condition if high set PORTB,0 else PORTB,0 = low. Program is given below,
+
+ P16F84
+ TRISA = 1
+ TRISB = 0
+ PORTA = 0
+ PORTB = 0
+ testpin:
+ if PORTA.0 is high then
+ {
+      PORTB.0 = high
+ }
+ else
+ {
+      PORTB.0 = low
+ }
+ goto testpin
+ end
+==More Programs==
+===Program to display the binary equilavent of a from Zero to Nine.===
+
+Select PORTB as output, program is given below
+ P16F84
+ TRISB = 0
+ PORTB = 0
+ forloop:
+ for x = 1 to 9
+ {
+      PORTB = x
+      delay 100
+ }
+ goto forloop
+ end
+Note : PORTB = x means write x to the PORTB.
+
+===Program to drive a D.C motor to left or right depending upon whether PORTA,0 is high or low===
+ P16F84
+ TRISB = 4
+ PORTB = 0
+ testpin:
+ if PORTA.0 is high then
+ {
+      PORTB.0 = high
+      PORTB.1 = low
+      goto testpin
+ }
+ else
+ {
+      PORTB.0 = low
+      PORTB.1 = high
+      goto testpin
+ }
+ end
+===Design a Counter using microcontroller===
+As in the case of flowcode hera also we select RA0 as input pin and PORTB as output port. Code is given below,
+ P16F84
+ count = 0
+ x=0
+ TRISB = 0
+ PORTA = 0
+ PORTB = 0
+ testpin:
+ if PORTA.0 is high then
+ {
+      if x == 0 then
+      {
+            count = count+1
+            x=1
+            PORTB = count
+            if count == 8 then
+            {
+                  count = 0
+            }
+            goto testpin
+      }
+      else
+      {
+            goto testpin
+      }
+ }
+ else
+ {
+      x=0
+      goto testpin
+ }
+ end</text>
+    </revision>
+  </page>
+  <page>
+    <title>Get Involved</title>
+    <id>33</id>
+    <revision>
+      <id>73</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">The KTechLab project is open to all willing contributors.
+
+* Review the [[DEVEL:Feature_Request|Feature Request List]] for ideas to implement.
+* Help [[Index:Translation|translate KTechLab into your native language]].
+* Join the [http://sourceforge.net/mail/?group_id=143459 mailing list] and ask others for help.  You can also browse the archives to learn about the project's history.
+* Upload his own circuits.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Components</title>
+    <id>36</id>
+    <revision>
+      <id>79</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[Index:KtechLab Features]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Encoders and Decoders</title>
+    <id>39</id>
+    <revision>
+      <id>85</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Thi page is part of [[Index:SubCircuits]]
+== 74147 10-line Decimal to 4-line BCD Encoder ==
+[[Image:Encoder_74147.png]]
+
+[http://www.ktechlab.org/wiki/images/0/0f/Encoder_74147.circuit IC-74147] ''(right click to save)'' ''(A. Ferreiro, G. Blanco &amp; B Camean - Noia - Spain)''
+
+== 74148 8-line to 3-line Priority Encoder ==
+[[Image:Encoder_74148.png]]
+
+[http://www.ktechlab.org/wiki/images/7/71/Encoder_74148.circuit IC-74148] ''(right click to save)'' ''(J. M. Barreiro, F. Miguens &amp; A. Pardinas - Noia - Spain)''
+
+== 7442 BCD-Decimal decoder ==
+[[Image:Decoder_7442.png]]
+
+[http://www.ktechlab.org/wiki/images/7/79/Decoder_7442.circuit IC-7442] ''(right click to save)''</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Feature Request</title>
+    <id>42</id>
+    <revision>
+      <id>91</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[DEVEL:Feature Request]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Index</title>
+    <id>45</id>
+    <revision>
+      <id>97</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Category: Indexes]]
+
+Other [[:Category:Indexes|Indexes]] that may be of use to you when looking for groupings of documents.
+
+== Indexes? ==
+The [[:Category:Indexes|Indexes]] are designed to help provide groups of articles that fit together,  or in the case of the major indexes, we list articles that don't really belong in any particular group.
+
+The other indexes are to allow for more atomic articles; so that information within the wiki is not repeated over and over again
+
+== Major Index Listing ==
+'' Major indexes are those which are listed in the Categories box in the navigation''
+* [[Index:HOWTO|HOWTO Index]]
+** Articles generally prefixed with '''HOWTO''' and containing [[Template:HOWTO Index|&lt;nowiki&gt;{{HOWTO Index}}&lt;/nowiki&gt;]]
+* [[Index:TIP|TIP Index]]
+** Articles generally prefixed with '''TIP''' and containing [[Template:TIP Index|&lt;nowiki&gt;{{TIP Index}}&lt;/nowiki&gt;]]
+* [[Index:MAN|MAN Index]]
+** Man pages listed on the wiki and are generally prefixed with '''MAN''', containing [[Template:MAN Index|&lt;nowiki&gt;{{MAN Index}}&lt;/nowiki&gt;]] and using the &lt;nowiki&gt;&lt;man&gt;&lt;/nowiki&gt; tags
+* [[Index:Hardware|Hardware Index]]
+** Hardware Related Articles generally prefixed with '''HARDWARE''' and containing [[Template:HARDWARE Index|&lt;nowiki&gt;{{HARDWARE Index}}&lt;/nowiki&gt;]]
+* [[Index:Security|SECURITY Index]]
+** Articles generally prefixed with '''SECURITY''' and containing [[Template:SECURITY Index|&lt;nowiki&gt;{{SECURITY Index}}&lt;/nowiki&gt;]]
+* [[Index:FAQ|FAQ Index]]
+** Articles generally prefixed with '''FAQ''' and containing [[Template:FAQ Index|&lt;nowiki&gt;{{FAQ Index}}&lt;/nowiki&gt;]]
+* [[Index:Misc|Misc Index]]
+** Articles that don't really fit anywhere else; these come in many shapes and sizes and may contain [[Template:Misc_Index|&lt;nowiki&gt;{{Misc Index}}&lt;/nowiki&gt;]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Misc</title>
+    <id>48</id>
+    <revision>
+      <id>103</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== Academic Institutions ==
+Ktechlab is being used in this academic institutions:
+* Russia by [http://www.forceteam.nnov.ru/ Russian'ForceTeam'] and
+* India by [http://www.space-kerala.org SPACE]
+* Spain by [http://ecamfp.es ECAM]
+as a replacement for proprietary solutions.
+
+== Exercises ==
+Improve your knowledge in electronics doing with KTechlab the [[Index:Exercises|exercises]].</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Screenshots</title>
+    <id>51</id>
+    <revision>
+      <id>109</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== 2007-05-12 ==
+This is a shot of the development version, showing modifications to the scope area, level readings, and time stamps on the vertical marks.
+[[Image:Screenshot.png]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Template</title>
+    <id>54</id>
+    <revision>
+      <id>115</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{Wiki Manual}}
+== What is a Template? ==
+A template is a piece of preformatted [[Wikipedia:Wikitext|wikitext]] for you to use.
+
+== Note ==
+If you use the equals sign (=) inside a template MediaWiki will break the template's output. You will have to surround the equals sign (or the whole block of text, if you have several) with &amp;lt;nowiki&amp;gt; tags like so: &lt;nowiki&gt;{{Commandline|do something&amp;lt;nowiki&amp;gt;your text here = something&amp;lt;/nowiki&amp;gt;}}&lt;/nowiki&gt;. This is a technical limitation that you will have to keep in mind while using templates.
+
+This is a listing of all templates available for use:
+
+== Listing ==
+* [[Special:Allpages&amp;from=&amp;namespace=10|All Templates]] -- A listing with all templates without extra information
+* [[KTechLab Linux Wiki:Header Templates]] -- Templates used to prefix articles and provide relevant links pertaining to the current article
+* [[KTechLab Linux Wiki:Text Formatting Templates]] -- Templates to help format your articles
+* [[KTechLab Linux Wiki:Informational Templates]] -- Pieces of information you may want to relay to other readers of an article
+* [[KTechLab Linux Wiki:Discussion and Bugs Templates]] -- Templates for use on the talk pages
+* [[KTechLab Linux Wiki:Awards and Status]] -- Templates for use in giving a user an award or other status
+* [[KTechLab Linux Wiki:Other Templates]] -- Templates that don't fit categorization
+
+== Adding Templates ==
+To add a template please put it in the '''Template:''' name space and add it to this listing.  If you are unsure about how to add/edit a template please refer to [[Help:Templates|the templates help page]].</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Translation</title>
+    <id>57</id>
+    <revision>
+      <id>121</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">= Translating KTechLab =
+
+If you're planning on doing a translation, mention it on the [http://lists.sourceforge.net/lists/listinfo/ktechlab-devel mailing list]. Otherwise, you may end up duplicating work of another person who's currently translating it.
+
+Till now, for the next ktechlab release : 0.3.7, the following translations are supported:
+* french
+* german
+* italian
+* spanish
+
+You'll want to be using the latest ktechlab sources (see the Development section for instructions on checking out from subversion). Alternatively, download an appropriate file from the PO directory for a less up-to-date POT or PO file, and ignore the instructions in the next paragraph.
+ 
+After checking out from subversion, the strings from the sources need to be extracted and put in the po/ktechlab.pot file. This ensures that the latest strings are being used. 
+
+Regenerate this file by running 
+ make -f admin/Makefile.common package-messages 
+from the top directory.
+ 
+ 
+= Creating a new Translation =
+Have a look in the PO directory to see if a translation file for your language already exists. If so, you can ignore this section and read the next instead.
+ 
+Copy the po/ktechlab.pot file to po/[language-code].po, where [language-code] is an identifier for the language (such as &quot;es&quot; for Spanish and &quot;fr&quot; for French).
+ 
+ 
+= Updating an Existing Translation =
+
+If you have just created a new translation by copying the ktechlab.pot file, then you can ignore this section.
+ 
+The po/ktechlab.pot file needs to be merged with the existing PO file before you start translating, using the msgmerge tool. From the PO directory, run
+ msgmerge --no-wrap -q -o [po-file] [po-file] ktechlab.pot
+to merge. 
+
+So for example, for the Spanish translation you would run
+ msgmerge --no-wrap -q -o es.po es.po ktechlab.pot
+ 
+= Doing the Translation =
+
+Translate the PO file using a tool such as kbabel or using a text editor. The links at the bottom of this page contain lots of info on doing this.
+ 
+Finally, send the translation to the [http://lists.sourceforge.net/lists/listinfo/ktechlab-devel ktechlab-devel mailing list]. You'll need to compress the PO file first (such as by running bzip2 [language-code].po) as the mailing list has an email size limit of 40 kB.
+ 
+= Resources =
+* [http://i18n.kde.org/translation-howto/gui-step-by-step.html Translation of POTs and POs] - info for the translator. 
+* [http://developer.kde.org/documentation/library/kdeqt/kde3arch/kde-i18n-howto.html KDE Programmer's i18n howto] - info for the programmer.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Introduction</title>
+    <id>60</id>
+    <revision>
+      <id>127</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Documentation| &lt;&lt;TOC]]
+
+
+&lt;b&gt;KTechLab&lt;/b&gt; is an Open Source Intergated Design Environment (IDE) for electronic and PIC microcontroller circuit design and simulation. Featuring an extensive circuit designer with autorouting and simulation of many common electronic components and logic elements, KTechLab is the idea tool for educational or hobbyist use. A new file is created either by clicking the new file option in the toolbar or by pressing &lt;b&gt;&lt;i&gt;Ctrl+n&lt;/i&gt;&lt;/b&gt;. Then you will get a window as shown in the below figure.
+&lt;CENTER&gt;[[Image:KtechlabScreenshot.png|700px]]&lt;/CENTER&gt;
+
+
+
+We get five options,
+&lt;ul&gt;
+   &lt;li&gt; Assemble Code &lt;/li&gt;
+      This option enables us to write the program in assembly language. Assembly language is a low-level
+      language. A utility program called assembler, is used to translate assembly language statements
+      into machine code(hex code).
+   &lt;li&gt;C Programming&lt;/li&gt;
+      We can program the microcontroller using C language by choosing this option.C code is compiled
+      using Small Device C Compiler (SDCC).
+   &lt;li&gt; Circuit&lt;/li&gt;
+      Simulation of circuit is done under this section.
+  &lt;li&gt;Flow Code&lt;/li&gt;
+      A flowchart is probably the best place to start microcontroller programming.We can program the
+      microcontroller(PIC) using flowchart.
+   &lt;li&gt;Microbe&lt;/li&gt;
+      Microbe is a programming language like BASIC.
+&lt;/ul&gt;
+
+KTechLab supports a wide range of Open Source PIC programmers, enabling finalised PIC programs
+to be quickly and easily transfered to a real PIC microcontroller.</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Linux Wiki:Header Templates</title>
+    <id>63</id>
+    <revision>
+      <id>133</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{Template Lists}}
+==Introduction==
+Header templates are ones that are placed at the top of pages to signify what grouping that page belongs to. This is a listing of those pages:
+
+
+
+
+==Listing==
+&lt;table border=&quot;1&quot; cellpadding=&quot;2&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot;&gt;
+&lt;tr&gt;
+&lt;th&gt;What it looks like&lt;/th&gt;
+&lt;th&gt;What you type&lt;/th&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:Wikipedia]]&lt;br/&gt;
+
+{{Wikipedia}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{Wikipedia}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:FAQ Index]]&lt;br/&gt;
+
+{{FAQ Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{FAQ Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:HARDWARE Index]]&lt;br/&gt;
+
+{{HARDWARE Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{HARDWARE Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:HOWTO Index]]&lt;br/&gt;
+
+{{HOWTO Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{HOWTO Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:MAN Index]]&lt;br/&gt;
+
+{{MAN Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{MAN Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:Misc Index]]&lt;br /&gt;
+
+{{Misc Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{Misc Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:TIP Index]]&lt;br/&gt;
+
+{{TIP Index}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{TIP Index}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:Wiki Manual]]&lt;br/&gt;
+
+{{Wiki Manual}}&lt;/td&gt;
+&lt;td&gt;
+ &lt;nowiki&gt;{{Wiki Manual}}&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/table&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Wiki:Mailing List</title>
+    <id>66</id>
+    <revision>
+      <id>139</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Category:Email]]
+{{Wiki Manual}}
+gentoo-wiki.com now has 2 mailing lists
+
+== Users Mailing List ==
+This is the mailing list most people will want to subscribe to, discuss tips articles and anything else. Anything goes related to KTechLab. Send an empty email to the following email address to subscribe.
+
+'''Subscribe:''' [mailto:users-subscribe@.com users-subscribe@.com]
+
+After subscribing, send your messages to [mailto:users@.com users@.com]
+
+== Archives ==
+Archives of the Gentoo-Wiki mailing lists are being made available at http://.com/
+Any issues with the archives should be sent to [[User:Kitchen|Kitchen]]
+== Also ==
+
+* All announcements will be posted to both mailing lists.
+* only subscribers may post to the list.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Main Page</title>
+    <id>1</id>
+    <revision>
+      <id>192</id>
+      <timestamp>2010-02-08T21:29:44Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Undo revision 191 by [[Special:Contributions/Zoltan padrah|Zoltan padrah]] ([[User talk:Zoltan padrah|Talk]])</comment>
+      <text xml:space="preserve">
+== [[Index:Dev|Development]] ==
+
+{|style=&quot;width:100%&quot;
+|style=&quot;width:48px;&quot;|{{Click || image=general.png | link=DEVEL:Feature Request | width=48px | height=48px }} 
+|'''[[DEVEL:Feature Request|Feature Request]]''' &lt;br/&gt; Post a General Features Request
+|style=&quot;width:48px;&quot;|{{Click || image=mp_usability.png | link=DEVEL:Usability_and_Appearance | width=48px | height=48px }} 
+|'''[[DEVEL:Usability and Appearance|Usability and Appearance]]''' &lt;br/&gt; Submit your ideas here
+|-
+|style=&quot;width:48px;&quot;|{{Click || image=translation.png | link=Index:Translation | width=48px | height=48px }} 
+|'''[[Index:Translation|Translation]]''' &lt;br/&gt; Translating Ktechlab
+|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[[Index:Wiki_Editing|Wiki Editing]]''' &lt;br/&gt; Tips to edit the wiki
+|-
+|style=&quot;width:48px;&quot;|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[http://www.ktechlab.org/doxygen/index.html Doxygen]''' &lt;br/&gt; Doxygen
+|style=&quot;width:48px;&quot;|{{Click || image=mp_tips.png | link=DEVEL:Important API Classes | width=48px | height=48px }} 
+|'''[[DEVEL:Important API Classes|Important API Classes]]''' &lt;br/&gt; A few KTechLab API definitions
+|}
+
+[[Get_Involved|Get Involved!]]
+
+== Books and Documentation ==
+
+[[Image:KTL BOOK1.PNG]] [[THE KTL HANDBOOK]]&lt;br/&gt;&lt;br /&gt;
+*[[Media:ktechlab.pdf|KTechLab Documentation (600K PDF)]] (Right click and 'Save as' to download)
+
+*[[Media:Epkr.pdf|KTechLab Rehberi (2.2mb PDF)]] (A Turkish KTechLab Guide)
+
+*[[Media:ktechlab_ru.pdf|KTechLab Documentation in Russian (470K PDF)]] (ÐÐµÑÐµÐ²Ð¾Ð´ Ð½Ð° ÑÑÑÑÐºÐ¸Ð¹)
+
+*[[Media:KTechLab es.pdf|Principios bÃ¡sicos y simulaciÃ³n de circuitos con KTechLab (783K pdf)]] (Manual en espaÃ±ol)
+
+*[http://linexedu.educarex.es/index.php/KtechLab KTechLab en LinexEdu] (Wiki en espaÃ±ol)
+
+== [[News]] ==
+	
+&lt;div style=&quot;float:left; margin: 4px;&quot;&gt;{{Click || image=mp_indexes.png | link=Index:Index | width=32px | height=32px }}&lt;/div&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>Microcontroller</title>
+    <id>71</id>
+    <revision>
+      <id>151</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Create a new file with circuit as option. Then from the component menu choose the Pic, make proper connections and double click on the pic icon to upload the required program to the Pic . Click the play button on the pic to run the simulation. The figure below shows a sample circuits. Here we upload a program to Blink an led connected to the Port B,0 of the microcontroller with a delay of 100ms. We will discuss microcontroller programming later.
+
+&lt;center&gt;[[Image:blink.png|400px]]&lt;/center&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>News:eMail of Jason Lucas</title>
+    <id>76</id>
+    <revision>
+      <id>161</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Guys,
+
+:With regret I have to announce the '''shutdown of the Ktechlab project'''. I now have other career prospects to follow which preclude the funding of this project. As of September of this year, KTechlab.org and the associated wiki will cease to be funded my myself, and will go off-line. The SF repository will remain on-line, and I hope that someone will take over and re-establish and advance this project. While I cannot remain actively involved in the project, I will be more than willing to help anyone who feels that they can take over the project.
+
+:With regrets, and hoping that someone can rescue this project,
+
+::Jason</text>
+    </revision>
+  </page>
+  <page>
+    <title>Preface</title>
+    <id>79</id>
+    <revision>
+      <id>167</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt; TOC]]
+
+I thank the founders of GNU, particularly Richard Stallman. Second I thank Linus Torvalds for creating the Linux kernel and releasing it for free. Third I thank Mark Shuttleworth for putting up the excellent Ubuntu operating system for free. Without these men I, today, wouldn't be able to write these text.
+
+I thank those millions of unsung heroes and hackers who have played a role in free software development. Computers are a great tool; They can't think like us (at least for the time being), but right from the days of ENIAC they have been able to do calculations much faster than us. To be an engineer or a student of science means that one must do a lot of calculations and that's a pretty tedious thing. So its better you learn to use the power of computers and software.
+
+If you are designing electronic circuits and embedded systems with PIC microcontrollers, KTechlab will be a good tool to reduce your design, calculation and testing time. This book helps you to use KTechLab step by step so that you understand it well.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Srerra</title>
+    <id>82</id>
+    <revision>
+      <id>173</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{delete|did not ever have any useful content - only spam}}</text>
+    </revision>
+  </page>
+  <page>
+    <title>The IDE</title>
+    <id>85</id>
+    <revision>
+      <id>179</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt;TOC]]
+
+== First view ==
+
+[[Image:Ktl_firstlook.png]]
+
+== Menus ==
+
+== Tool Bar ==
+
+== The Side Panels ==</text>
+    </revision>
+  </page>
+  <page>
+    <title>Wanted</title>
+    <id>88</id>
+    <revision>
+      <id>185</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">cnadomel
+racnogetre
+taorbasoutro
+__NOTOC__
+[[Category:Wiki Help]]
+While on KTechLab-Wiki there are many things to do. From wikifying articles to uploading pictures to adding new articles you can always help out in some way.
+
+== Requested ==
+Feel free to request any article you would like to see on the wiki in one of these categories:
+
+* [[Index:ToDo/HOWTO|Wanted HOWTOs]]
+* [[Index:ToDo/Tip|Wanted Tips]]
+* [[Index:ToDo/FAQ|Wanted FAQs]]
+* [[Index:ToDo/TLA|Wanted TLAs]]
+* [[Index:ToDo/Other|Other Articles]]
+
+Also, more [[Index:Screenshots|screenshots]] please!  Inquisitive visitors often check the screenshots first, and we only have one right now. 
+
+== Images ==
+The wiki is lacking in images to go along with many of its articles. If you would like to see an image added to an article please add it to the list.
+* [[Index:ToDo/Images|Wanted images for articles]]
+
+== Updates Needed ==
+* [[Index:ToDo/Revise|Articles in need of revision]]
+
+== Other ==</text>
+    </revision>
+  </page>
+  <page>
+    <title>Analog Circuits</title>
+    <id>10</id>
+    <revision>
+      <id>27</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Let us discuss about the stimulation of analog circuits using KTechLab
+
+==Half Wave Rectifier==
+As a first experiment, obtain the wave form of a half wave rectifier.First select an a.c source
+from the Components sidebar(section SOURCES). Select diode, resistance and capacitor from section
+Discrete and CRO from the Outputs. Make connections as shown below.
+
+&lt;CENTER&gt;[[Image:rectifier.png|250px]]&lt;/CENTER&gt;
+
+The output wave form is obtained in the CRO and it is displayed in the window below.
+
+==Characteristic of a Capacitor==
+Now study the Characteristic of a Capacitor Using KTechLab. First make the circuit as shown in
+the below figure. Enable CRO, then charge and discharge the capacitor by using the switch. Observe
+the wave form. Change the capacitance and study the different curves obtained.
+
+&lt;CENTER&gt;[[Image:C_chara.png|250px]]&lt;/CENTER&gt;
+
+==Oscillator==
+Now we see how oscillations are produced in a tank circuit, connection diagram is shown below.
+
+&lt;CENTER&gt;[[Image:lcr.png|250px]]&lt;/CENTER&gt;
+
+Charge the capacitor by pressing the switch and releasing it. Once the capacitor is charged, one plate
+of the capacitor has more electrons than the other. When it is discharged through a wire, the electrons
+return to the postive plate, thus making the capacitor’s plates neutral, or discharged. However, this
+action works differently when you discharge a capacitor through a coil. When current is applied through
+a coil, a magnetic field is generated around the coil. This magnetic field generates a voltage across the
+coil that opposes the direction of electron flow. Because of this, the capacitor does not discharge right
+away. The smaller the coil faster the capacitor discharge. Now the interesting part happens. Once
+the capacitor is fully discharged through the coil, the magnetic field starts to collapse around the coil.
+The voltage induced from the collapsing magnetic field recharges the capacitor oppositely. Then the
+capacitor begins to discharge through the coil again, generating a magnetic field. This process continues
+until the capacitor is completely discharged due to resistance.
+
+==Resistor==
+Find the current through the resistance when connected in parallel and serial mode.Connection
+diagram is given below.
+===Parallel Connection===
+
+&lt;CENTER&gt;[[Image:parallel_resistance.png|350px]]&lt;/CENTER&gt;
+===Serial Connection===
+
+&lt;CENTER&gt;[[Image:series_resistance.png|450px]]&lt;/CENTER&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>CMake Branch</title>
+    <id>13</id>
+    <revision>
+      <id>33</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">This page describes how to test the new cmake branch.
+
+== Getting the cmake branch from svn ==
+To checkout the branch use this command:
+ svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/branches/ktechlab-0.3.6cmake
+
+== Compiling KTechLab ==
+I assume, that the actual dir is the ktechlab-0.3.6cmake source dir now.
+
+Since cmake documentation recommends to use different source and build directories, the first step is to create a build directory and change into it:
+ mkdir build &amp;&amp; cd build
+
+To create the Makefiles and do configure stuff, use the cmake command:
+ cmake -DCMAKE_INSTALL_PREFIX=/path/to/prefix/ -DCMAKE_BUILD_TYPE=debug ..
+This will enable the compiler to create debug symbols and will use &quot;/path/to/prefix&quot; as the prefix to install everything into.
+
+After that, just do:
+ make &amp;&amp; make install
+This will build the sources and install them into the dir specified by the prefix you set up before. The prefix defaults to &quot;/usr/local/&quot;
+
+== Creating KDevelop project files ==
+If you intend to use KDevelop for developing KTechLab, you can tell cmake to create KDevelop project files instead of unix Makefiles:
+ cmake -G KDevelop3 ..
+This has do be done in a clean build directory, i.e. there must be no &quot;CMakeCache.txt&quot; file in the build directory, you are actually in. cmake will throw an error message, if this file exists.
+
+== Exploring cmake's options ==
+There is a command called ccmake that provides a simple user-interface to all variables that can be used by cmake. Just use ccmake instead of cmake in the commands above to use it.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Creating Subcircuits</title>
+    <id>16</id>
+    <revision>
+      <id>39</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Subcircuits can be used to make your own ICs, thus simplifying your design (for example, creating a full binary adder).
+
+(soon to be completed - Clau)
+
+
+
+From the KTechLab Help Docs...
+Subcircuits offer a reusable and tidy way of using a circuit, when you're only interested in interacting with external connections to the circuit. The subcircuit is creating as an IC, with the pins acting as the interaction with the internal circuit.
+First, the circuit to be used as a template for creating a subcircuit must be constructed. The points of interaction are defined via &quot;External Connection&quot; components. These must be connected up, and positioned where you want the pin to be positioned on the subcircuit IC.
+
+Next, select the group of components and external connections to be turned into a subcircuit, and select &quot;Create Subcircuit&quot; from the right-click menu. You'll be offered to enter a name for the subcircuit. Once created, the name will popup in the Component selector under the Subcircuits selection. This can be treated as any normal component - with the additional option of removing it by right-clicking on the item and selecting Remove.
+
+~Kury
+
+
+* Can external connections have sub/super scripted text?  for example &quot;D sub 0&quot;, &quot;MR sub 0&quot;, &quot;MR sub 1&quot;...
+* Can external connections have barred text (overline)? example: &quot;Q not&quot;, or &quot;CLR bar&quot;
+* Is there a way to specify where the connections are located in the subcircuit? (Either before or after it becomes a subcircuit item)
+* Is it possible to save subcircuits in a directory, to be loaded on program load?
+* Is it possible to specify the grouping of the subcircuits; that is, to have them listed under eg. &quot;Integrated Cicuits&quot;, rather than subcircuits?
+* Is it possible to have subgroupings, for example, to have a branch under &quot;Integrated Circuits&quot; called &quot;Flip-Flops&quot;, which has all the flip-flops grouped together under it?  
+* Can logic inputs/outputs also be marked as external connectors, to facilitate IC testing?</text>
+    </revision>
+  </page>
+  <page>
+    <title>DEVEL:Feature Request</title>
+    <id>19</id>
+    <revision>
+      <id>45</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">= Feature Request =
+Desired features can be posted here.
+== Context Help ==
+ 
+Embedding of tables? Not currently editable (using QTextEdit). 
+
+== Oscilloscope ==
+ 
+* Features of real digital storage oscilloscope (voltage/div, time/div, trigger, X-Y, add, FET, Bode plots, etc). 
+* Static (non-scrolling) view that resembles a proper oscilloscope's screen instead of a printed tape (in progress - electronerd). 
+* Automatic scaling of probe output to accommodate full data range. 
+* Screenshots (e.g. via right-click menu).
+
+ 
+== FlowCode ==
+
+== Statechart-based code generator ==
+ 
+== Debugging support. ==
+
+== Router ==
+ 
+A long term tool, but it would be very nice to have an integrated router to print PCBs from KTechLab 
+
+==KTechLAN==
+
+KTechLab Archive Network.  
+
+Like CPAN, but for KTechLab.  Basically, a server which stores uploaded subcircuits, and indexes them in some computer-generated way, so that KTechLab can have a button that says &quot;Download more components&quot;, and it will fetch them from the server.  
+
+Additionally, when you click &quot;Create SubCircuit&quot;, there should be a tickbox that says &quot;Share this with the world&quot;.  This should upload to KTechLAN, so that everyone can use it.  People should have to enter usernames and passwords to use KTechLAN.  Passwords for uploads are so we can track who does what, block idiots, etc.  Passwords for downloads are so that, when a user creates their own subcircuit, it's easy for them to upload.  This means that they're motivated to get the password so they can download; they might not be so motivated if it's just for them to share with others.  
+
+-- [[User:TimNelson|TimNelson]] 18:51, 5 March 2008 (CST)
+
+== Thermal simulation ==
+ 
+* display input/output power from components' ports 
+* basic thermal calculations basing on ambient temperature, thermal impedance of components and dissipated power 
+
+== Non-realtime simulation ==
+Classic simulation run (like spice), without realtime feedback, which produces a scrollable oscilloscope output.
+
+This is needed for circuits that cannot be simulated in real time (high frequency, fast transients ...)
+
+* With that, we could also create other data sources than parallel or serial port (as we have now). I imagine audio files as in- or output source. This could be done via phonon (KDE4 API), since it provides audio data as a stream of QVector (see [[http://developer.kde.org/documentation/library/cvs-api/kdelibs-apidocs/phonon/html/classPhonon_1_1AudioDataOutput.html]]).
+
+== Microbe ==
+Support shift operator (&lt;&lt;, &gt;&gt;). Currently the only way to simulate bit shifts is multiply by 2 or divide by 2.
+
+==Circuits==
+===Gate conversion===
+
+It would be cool if you could click on a gate, and have the context menu say &quot;Convert this gate to a ...&quot;.  I accidentally inserted a 4-input nor gate when it should've been a nand gate, and then I had to delete all its connections and start again.  If I could right-click, and choose &quot;Convert this to...&quot;.
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)  
+
+===Subcircuits===
+
+The subcircuits page has on it some questions which, if the things can't be done, could be considered feature requests.  
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+===More components===
+
+==== Support more PIC types ====
+Add some 8, 20, 28 and 40 pin chips.
+
+==== Add Programmable Logic Controls and Ladder Logic ====
+Add PLC's such as Allen Bradley SLC-500 and other of the more popular PLC's.  Maybe the base is an I/O rack with a CPU, each slot in a rack is selected from a list, and other components in the circuit simulator could link back.
+
+==== Common LCD Components ====
+Include HD44780 controlled LCD devices 2x20, 2x40, 4x20, 4x40
+
+==== AVR Support ====
+* Being worked on by kitts.
+* For help with implementation: look at GpsimProcessor, PICComponent, PICComponentPin for examples of gpsim. KTechlab has generally been designed to be microcontroller-neutral, even if it only has support for PICs at the moment. AVR support will also involve adding classes to the src/micro/ directory. 
+
+==== Speaker Output ====
+allow for an actual speaker component that outputs via the soundcard.
+(I want to HEAR the output of my wave generator!)
+
+==== 8051 Support ====
+8051 are the most 8bits microcontrollers available in the world , with a lot of second source ( that is not possible with AVR or PIC). It's the standard in a lot of vehicule industry for the next decade for inboard sensors. The development kits are cheap ( cf http://www.silabs.com/mcu ) . A lot of intelligent sensors have a 8051 in board. 
+s51 ( uCsim 0.5.4, Copyright (C) 1997 Daniel Drotos ) comes with SDCC , perharps we could add a support for it in ktechlab ( volunteer ?).
+
+====Relays====
+
+How do we do relays?
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+==== Zener Diodes ====
+A zener model would be very useful.
+
+=== Tutorial Tool ===
+
+* For use in education, or just for those interested in learning about electronics. 
+* Lots of example circuits (already have many in the examples/ directory in svn trunk). These could also be accessible from the Help menu and from Context Help.
+
+=== Editing Circuits ===
+Imagine a connector similar to the &quot;External Connection&quot; for sub circuits, where all instances of that connector with the same name are logically connected together.  Just copy and paste an existing instance to somewhere on the diagram, or name a new instance.  For example, a connector named 'clock' could have an instance for every clock pin on a diagram with 10 identical IC's.  This should get rid of the mouse nest of connection lines.
+
+==File format==
+
+=== Components Defined in XML ===
+ 
+It would be wonderful to be able to define components in XML files, place them in a certain directory and have them show up in the component browser. As far as I understand, the way it is now you have to recompile all of KTechlab to add a new component. Maybe the XML system could be implemented through a standard master component?
+* I thought about that for a long time now. It would be really cool to have such a feature, but it won't be easy to implement it. The problem is the simulation part. Nevertheless it would be cool to create variants of a component and specify parameters in XML. Also the visible part of a component could easily be defined in XML. This would make it possible to create catalogues of components, such as different types of &quot;real-world&quot; transistors,...
+* Qt4.3 introduced a very nice feature in the [http://doc.trolltech.com/4.3/qtscript.html QtScript-Module]. This helps implementing the simulation part with ECMA-Script. It's also possible to register C++ functions and call them from the script. On PlanetKDE are some entries where devs write about their tests. I don't know if this will be fast enough for us here, but time-critical stuff can also be implemented in pure C++.
+
+=== File format ===
+I wonder if it would be more intuitive to just have one file for all your diagrams and code instead of having a .ktechlab file pointing to individual diagrams and code.
+*The project file pointing to other files seems fine. Maybe having a project package would file format would be good for transporting a project. The project files could be ziped all together in a sor of .zktlp (ziped ktechlab project file).
+
+: I also disagree with the original poster, and think the current setup is fine -- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+===Export===
+
+Export scheme to KiCad and GEDA
+
+_________________________
+
+whould it be possible to import circuit files from Ktechlab to KiCad? So you can simulate them before make the PCB. Or import schem files from KiCad to Ktechlab? It would be great to be able to simulate the same circuits you design.
+
+Sorry for my bad english and thanks for all!
+
+_________________________
+
+== Integration with External Editors and IDEs ==
+Integrate KTechlab with external editors and IDEs. For example option to edit source codes using [http://www.vim.org Vim] and option to develop PIC software using [http://piklab.sf.net Piklab]. 
+
+This might require some support by the external tool. For example (if I'm not wrong!) Piklab should have a KPart to be integrated into KTechlab. [[User:Ebrahim|Ebrahim]] 15:07, 9 June 2008 (CDT)
+
+_________________________
+
+== Windows version ==
+Compilation under Windows OS.</text>
+    </revision>
+  </page>
+  <page>
+    <title>DEVEL:Usability and Appearance</title>
+    <id>22</id>
+    <revision>
+      <id>51</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">If you have any ideas for improvement, feel free to add them below!
+
+==Connections==
+
+* Connect component pins when they touch after placement (like in cadsoft/eagle). Should the pins remain connected if the pins are later dragged apart?
+** Yes, the pins should remain connected but the wires should be easily deleted. I use that method of connecting pins in Eagle and it would be hard to live without. 
+* Allow inserting a component into a wire, so that the wire is broken in two with the component connecting at either end.
+** That's not a trivial task. How should the wire behave, when the component has got more then two pins? I could imagine to manually split the wire to have to ends and connect them to the new component.
+* Some intelligent connect tool that will connect up pins between components - e.g. if the pins are dragged over each other, or horizontally next to each other.
+* Wires should be movable.
+** How should they be moved? Shift+(drag with mouse) seems a good option (doesn't conflict with anything else, and could be used for moving other stuff like when clicking on buttons).
+** does that include my suggestion from above to provide a tool to split a wire into 2 parts to insert a new component?
+* Wires should be deleteable, there is no easy way to get rid of a wrong wire.
+** Wires can be deleted by dragging a selection box across the wire (it will turn blue), then pressing delete.
+* Show a full-sized crosshair when routing so that the end of the wire can be aligned propertly.
+** as far as I know, it does that
+
+**set usb port Input/Out like a parallel an serial ports.
+
+==Subcircuits==
+* Choose placement of input/output connectors when generating a subcircuit.
+* A subcircuit should be able to have bus as input/output.
+
+
+==Convenience==
+
+* Raise appropriate item selector on switching document. Could this get annoying? Are there any instances where a user might not want the item selector to change?
+* &quot;Show All&quot; zoom action (zooms in / out to a level that shows everything in the work area).
+* Templates for different file types (e.g. template assembly files). 
+* Run/Stop Simulation button on toolbar
+* The ability to browse outside the boundaries of the circuit (i.e. to view more than just the absolute margins of the circuit).
+* Add possibility to flip/mirror a component on circuit editing
+* Being able to zoom in and out with Ctrl + Scroll Wheel would be very good. It is annoying to have to always go back to the toolbar to click the magnifier.
+
+==Appearance==
+
+* Soldering-iron picture for routing mode?
+* Grey-out differing properties in properties editor when the selection of Items has properties with different values. 
+
+
+==General Usability==
+
+* Allow creating a flowcontainer by dragging a rectangle (giving it the size and position of the rectangle).
+* Allow editing of embedded code in the FlowCode? element in a TextView?, instead of a popup dialog.
+* Be able to &quot;shake&quot; an item to get rid of attached connectors 
+** moving the mouse side-to-side while left-clicking the item will remove all wires after a while.
+* Resize work area when changing size of a resizable item (the same as for when dragging an item off the current limits of the work area).
+* Add &quot;Whats This?&quot; help to items in the settings dialog.
+* Get rid of true/false check boxes for item boolean properties and replace with a 2-item combo boxes. (e.g. for &quot;Use Toggle&quot; in Logic Input). 
+
+
+==Visual Feedback==
+
+* Indicate the direction of current flow in a wire when hovering the mouse over.
+**The direction of the current is arbitrary. I don't know how physically accurate would be to draw it.
+
+==Simulation==
+
+* There should be some kind of &quot;single step&quot; ÃÂ¢ï¿½,Âï¿½,ï¿½&quot; to understand whats going on biggrin
+** Single step should be visible in pic souce: microbe source line or flowcode marked eg. highlight 
+
+
+==Code Generation==
+
+* Export as asm file from microbe ans/or flowcode
+
+
+==Polarized Capacitors and transformers ==
+* What about polarized capacitors and transformers?
+
+
+==AC Voltage/Current Sources==
+* Ability to change the phase delay?
+
+
+==Flowcharts==
+* Providing blocks for array variables and for arithmetical operations (and, or, +, -,...)
+
+==New Essential Components==
+* Tri-state buffer
+
+
+==Usb Device== 
+* promgram in a usb port like a parrallel port
+
+==Poteniometers==
+* It would be nice if, Potentiometers were able to diplay their actuall resitance.
+
+==Compatibility==
+
+Whould it be possible to import circuit files from Ktechlab to KiCad? So you can simulate them before make the PCB. Or import schem files from KiCad to Ktechlab? It would be great to be able to simulate the same circuits you'll after make.
+
+Maybe it's easier to merge to programs like KiCAD and KThechLab than to develope both by separate.
+
+Sorry for my bad english and thanks for all!</text>
+    </revision>
+  </page>
+  <page>
+    <title>Documentation</title>
+    <id>25</id>
+    <revision>
+      <id>57</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt;TOC]]
+==Table of Contents ==
+*[[Introduction]]
+*[[Circuit Simulations]]
+**[[Analog Circuits]]
+**[[Digital Circuits]]
+**[[Microcontroller]]
+*[[Microcontroller-16F84]]
+**[[16F84 Pin Diagram]]
+**[[The Registers]]
+**[[Burning Program to the Chip]]
+**[[Basic Circuit Diagram of a PIC Micro Controller]]
+*[[Flow Code]]
+**[[Flowcode Symbols]]
+**[[Writing to the I/O ports]]
+**[[Reading from the I/O ports]]
+**[[More Programs]]
+*[[Microbe]]
+**[[Loops]]
+**[[Conditional Statements]]
+**[[Example codes]]
+*[[Small Device C Compiler]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Downloading &amp; Installing</title>
+    <id>28</id>
+    <revision>
+      <id>63</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt; TOC]]
+
+Please see the [[Download and Install]] section.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Flow Code</title>
+    <id>31</id>
+    <revision>
+      <id>69</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Let us now discuss programming via flowcode. Click on the newfile icon and choose the flowcode
+option from the submenu. You will now see a picture of the PIC chip on the top left of the window,
+this show its initial settings(it is not part of the flowchart). You can change these initial settings by
+clicking on each connects of the PIC to turn it on or off. Clicking and dragging left or right will set it
+to be an input or an output. Flowcharts need a start and end which you can drag in from the flow part
+sidebar. You can then drag in any of the other flowchart actions and connect them together.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Getting Binaries</title>
+    <id>34</id>
+    <revision>
+      <id>75</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve" />
+    </revision>
+  </page>
+  <page>
+    <title>Index:Dev</title>
+    <id>37</id>
+    <revision>
+      <id>81</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{|style=&quot;width:100%&quot;
+|style=&quot;width:48px;&quot;|{{Click || image=general.png | link=DEVEL:Feature Request | width=48px | height=48px }} 
+|'''[[DEVEL:Feature Request|Feature Request]]''' &lt;br/&gt; Post a General Features Request
+|style=&quot;width:48px;&quot;|{{Click || image=mp_usability.png | link=DEVEL:Usability_and_Appearance | width=48px | height=48px }} 
+|'''[[DEVEL:Usability and Appearance|Usability_and_Appearance]]''' &lt;br/&gt; Submit Your Ideas Here
+|-
+|style=&quot;width:48px;&quot;|{{Click || image=translation.png | link=Index:Translation | width=48px | height=48px }} 
+|'''[[Index:Translation|Translation]]''' &lt;br/&gt; Translating Ktechlab
+|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[[Index:Wiki_Editing|Wiki_Editing]]''' &lt;br/&gt; Tips to edit the wiki
+|-
+|style=&quot;width:48px;&quot;|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[http://www.ktechlab.org/doxygen/index.html Doxygen]''' &lt;br/&gt; Doxygen
+|style=&quot;width:48px;&quot;|{{Click || image=mp_tips.png | link=DEVEL:Important API Classes | width=48px | height=48px }} 
+|'''[[DEVEL:Important API Classes|Important API Classes]]''' &lt;br/&gt; A few KTechLab API Definitions
+|}
+
+
+== Related pages ==
+
+[[Parallel Port Class]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Exercises</title>
+    <id>40</id>
+    <revision>
+      <id>87</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== Analogic ==
+
+== Digital ==
+
+=== Combinational ===
+#Get a system that displayed the largest of two sets of 4 bits (nibbles). Download [[Media:Combinational-01.circuit|solution]].
+#Implement the fuction F(A,B,C,D) = Σ&lt;sub&gt;4&lt;/sub&gt;(0,5,6,7,11,12,13) using a 8-to-1 mux. Download [[Media:Combinational-02.circuit|solution]].
+
+=== Sequential ===
+#Design a system that displays cyclically the following sequence: 0 1 2 3 4 5 4 3 2 1 0 1 2 3 4 5 4 3 ... Download [[Media:Sequential-01.circuit|solution]].
+
+== PIC ==
+#We want a program that shows by 4 LSB of the PB the denied the value created by the 4 LSB of the PA. Download [[Media:pic_01.circuit| circuit solution]] and [[Media:pic_01-asm.circuit|program solution]].</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:General Features</title>
+    <id>43</id>
+    <revision>
+      <id>93</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[Index:Feature Request]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:KtechLab Features</title>
+    <id>46</id>
+    <revision>
+      <id>99</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[KTechLab Features]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Multiplexers and Demultiplexers</title>
+    <id>49</id>
+    <revision>
+      <id>105</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">This page is part of [[Index:SubCircuits]]
+
+== 74138 3-8 DECODER (demultiplexer) ==
+[[Image:IC_(74138)_3-8_Demux.png]]
+
+[http://www.ktechlab.org/wiki/images/d/d6/IC_%2874138%29_3-8_Demux.circuit IC-74138] ''(right click to save)''
+
+== 74150 16-1 SELECTOR (multiplexer) ==
+
+== 74151 8-1 SELECTOR (multiplexer) ==
+[[Image:IC_(74151)_8-1 Mux.png]]
+
+[http://www.ktechlab.org/wiki/images/4/44/IC_%2874151%29_8-1_Mux.circuit IC-74151] ''(right click to save)''
+
+
+== 74154 4-16 DECODER (demultiplexer) ==</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:SubCircuits</title>
+    <id>52</id>
+    <revision>
+      <id>111</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">= Intro =
+Subcircuits are macros made by users. A macro is a circuit which behaves like a component.
+
+== Learn how to make your own ==
+[[Creating Subcircuits]]
+
+= IC's =
+
+== TTL ==
+
+{| border=1 style=&quot;right; margin:0 0 1em 1em&quot;
+
+|+&lt;b&gt;Integrated Circuits&lt;/b&gt;
+
+!Part number!!Description!!Image!!Data sheet
+
+|-----------------
+
+|[http://www.ktechlab.org/wiki/images/7/79/Decoder_7442.circuit 7442]||BCD to decimal decoder||&lt;center&gt;[http://www.ktechlab.org/wiki/index.php?title=Image:Decoder_7442.png '42]&lt;/center&gt;||&lt;center&gt;[http://www.nxp.com/acrobat_download/datasheets/74HC_HCT42_CNV_2.pdf]&lt;/center&gt;
+
+|-----------------
+
+|[[Media:IC_(74138)_3-8_Demux.circuit|74138]]||13-8 Decoder/demultiplexer||&lt;center&gt;[http://www.ktechlab.org/wiki/images/f/f1/IC_(74138)_3-8_Demux.png '138]&lt;/center&gt;||&lt;center&gt;[http://www.datasheetcatalog.org/datasheets/90/232315_DS.pdf]&lt;/center&gt;
+
+|-----------------
+
+|[[Media:Encoder_74147.circuit|74147]]||10-to-4 line priority encoder||&lt;center&gt;[http://www.ktechlab.org/wiki/index.php?title=Image:Encoder_74147.png '147]&lt;/center&gt;||&lt;center&gt;[http://www.digchip.com/datasheets/download_datasheet.php?id=79168&amp;part-number=74147]&lt;/center&gt;
+
+|-----------------
+
+|[[Media:Encoder_74148.circuit|74148]]||8-line to 3-line Priority Encoder||&lt;center&gt;[http://www.ktechlab.org/wiki/index.php?title=Image:Encoder_74148.png '148]&lt;/center&gt;||&lt;center&gt;[http://www.standardics.nxp.com/products/fast/datasheet/74f148.pdf]&lt;/center&gt;
+
+|-----------------
+
+|[[Media:IC_(74151)_8-1_Mux.circuit|74151]]||8-input multiplexer||&lt;center&gt;[http://www.ktechlab.org/wiki/images/2/28/IC_(74151)_8-1_Mux.png '151]&lt;/center&gt;||&lt;center&gt;[http://www.nxp.com/acrobat_download/datasheets/74HC_HCT151_CNV_2.pdf]&lt;/center&gt;
+
+|-----------------
+
+|[http://www.ktechlab.org/wiki/images/9/92/CI_odd_even_bit_generator.circuit 74180]||8 bit parity generator/checker||&lt;center&gt;[http://www.ktechlab.org/wiki/index.php?title=Image:SC_odd_even_bit_generator_74180.png '180]&lt;/center&gt;||&lt;center&gt;[http://www.datasheetcatalog.org/datasheets2/61/61337_1.pdf]&lt;/center&gt;
+
+|}
+
+== CMOS ==
+
+= See also =
+*[[Index:Encoders and Decoders|Encoders and Decoders]]
+*[[Index:Multiplexers and Demultiplexers|Multiplexers and Demultiplexers]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:ToDo/FAQ</title>
+    <id>55</id>
+    <revision>
+      <id>117</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">acelc4to
+rolrob
+ricgett
+[http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xsjvgw.html free telus ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/pctqbn.html download vocal ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/lqcvxj.html buy lortab] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/slarqg.html humour ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/frvabn.html cheap norvasc] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/sotauv.html pop ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/rqtiuv.html order zoloft] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/drrsws.html sildenafil online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ffimnc.html download tracfone ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/vilwaa.html order prozac] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/mnksnq.html free sony ericsson ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/nufpgg.html metronidazole] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/hehecr.html order imitrex] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/msfksb.html cheap viagra] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/sptwjs.html nokia ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/fpjsqx.html discount viagra] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wqfrpa.html funny ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ausjtx.html free cheap ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/kdlgbr.html accutane] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/hvckon.html lorazepam online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/gpdjmp.html cheap hydrocodone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ngktfk.html cheap carisoprodol] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/sqekcg.html discount zanaflex] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/hbxmde.html download disney ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/truqlw.html discount hoodia] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/pgtlkc.html xenical online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/sowlrt.html free latin ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wvikog.html buy celebrex] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/rafaoj.html buy effexor] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/cjtbia.html rock ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wbaatb.html tracfone ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/umnhvv.html buy amitriptyline] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/nrvtut.html buy vicodin] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ilaggr.html lipitor online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xjrdft.html wwe ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/exljxg.html cheap synthroid] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ibetmk.html buy hoodia] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ijaobr.html free animal ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/bimcpg.html cheap lotrel] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/cwgbtp.html discount vicodin] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/bpiicf.html punk ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/happmi.html actos] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/fvmagr.html free ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/kaucom.html buy celexa] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/nbxcnt.html buy cialis] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/bpsnaf.html talking ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ixqjgs.html actos online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ntftnw.html hindi ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xjhhut.html buy cyclobenzaprine] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/fdcwla.html buy vigrx] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/lgeqhn.html free talking ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/cciwqi.html rock ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ujugsk.html order celexa] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xrlqcg.html download music ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ldxnvd.html cheap pharmacy online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ofsjqg.html buy ambien] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/plovoi.html ephedrine online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/liiwdg.html mp3 ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/grivig.html order albuterol] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/rxmpad.html free rave ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/sqqccl.html cellphone ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/dpvpre.html buy vardenafil] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/dlnfaa.html cheap wellbutrin] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/mcrieb.html cheap zocor] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/tlkusv.html discount norco] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/whqvcb.html cheap klonopin] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ugfnpx.html cricket ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/brsxca.html download free ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/kikxvk.html download real ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ciwacj.html free voice ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ntvhge.html cheap atenolol] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/cccmrh.html cheap zovirax] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wappmr.html order sildenafil] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/mewmpp.html cyclobenzaprine] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/josacb.html amitriptyline online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wicfee.html download christian ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/skkjer.html cheap zithromax] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/dnvokf.html cheap lortab] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/erudlu.html buy diflucan] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/iujlih.html order codeine] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/teblxv.html download caller ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/bbjrcn.html caller ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/htlcsu.html diflucan online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xfgipg.html verizon ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/fndlar.html clomid] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/lwipsc.html cheap didrex] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ctnxue.html order vigrx] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ubenue.html ultram online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/njvjpr.html downloadable ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/lhbqlw.html vocal ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/akffuo.html discount hydrocodone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/gocbkc.html cheap ultram] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/hdnqam.html darvon online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/wgwxli.html zovirax online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/vsnxqv.html diazepam online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/idqbio.html cellular ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/lxlcvk.html free alcatel ringtones] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/rvrxdp.html humour ringtone] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/xsfwmt.html dianabol online] [http://www.loyno.edu/~gcnfj/UserFiles/File/tmp/ubmpws.html discount hgh] 
+[http://aura.c3.hu/thumb/burbuv.html volume control bar] [http://kristinlyseggen.com/gallery/1documentaries/7travel/gjrkgn.html star sp 200 drivers] [http://activeimage.c3.hu/css/qafmau.html resident evil 0 cheat codes] [http://www.systemsupport.und.edu/cache/avatars/emo/cwgmtt.html maths investigation] [http://maps.my2gig.com/cache/jatklr.html japanese car importers canada] [http://www.lowell.edu/styles/old_style/css/wjsdim.html mls system] [http://activeimage.c3.hu/css/lvfbfc.html stools for kitchen island] [http://troniny.ovh.org/gallery/layout/abwhxp.html engine marketing search travel] [http://www.systemsupport.und.edu/cache/avatars/emo/llrgde.html wireless pa systems] [http://2001.c3.hu/mas/pqbiph.html router table project] [http://ndr.hu/rhodes/qntuog.html sears tower where] [http://informer.siam.edu/themes/hm/ukcidr.html free vocal ringtones] [http://ndr.hu/rhodes/elipvo.html texas am real estate school] [http://activeimage.c3.hu/css/dsptgd.html photo id die cutter] [http://www.housing.und.edu/reshalls/blog/wp-content/uploads/2007/04/img/vhjfit.html download mono ringtones] [http://www.salona-yachts.eu/misc/vskckr.html umax scanners] [http://aura.c3.hu/thumb/twohkn.html pescuit] [http://www.lowell.edu/styles/old_style/css/jxeman.html download philips ringtones] [http://aura.c3.hu/thumb/cbwapi.html train travel virgin] [http://www.systemsupport.und.edu/cache/avatars/emo/ireasm.html valtrex] [http://www.systemsupport.und.edu/cache/avatars/emo/kpgfmd.html national chaplain center] [http://troniny.ovh.org/gallery/layout/bjwgns.html real estate institute of victoria] [http://www.farmelco.hu/test/css/gwoegt.html angeles business ca in licensing los requirement] [http://www.salona-yachts.eu/misc/hdtgug.html jim powers dont tell mommy] [http://www.lowell.edu/styles/old_style/css/btsnno.html order zanaflex] [http://kristinlyseggen.com/gallery/1documentaries/7travel/dhlkmj.html rocket modeler 2] [http://ndr.hu/rhodes/mfgmvw.html ncaa football stat] [http://www.systemsupport.und.edu/cache/avatars/emo/getlan.html rude humor pictures] [http://troniny.ovh.org/gallery/layout/pjjnlx.html raleigh medical group nc] [http://www.systemsupport.und.edu/cache/avatars/emo/kgxosj.html space and rocket center] [http://aura.c3.hu/thumb/cgwdwl.html knee replacement surgery photos] [http://troniny.ovh.org/gallery/layout/ifjbfq.html esp audio pages] [http://www.systemsupport.und.edu/cache/avatars/emo/ifalgp.html american kennel] [http://www.lowell.edu/styles/old_style/css/mdjsdo.html actos online] [http://activeimage.c3.hu/css/ihgubm.html edonkey servers list] [http://aura.c3.hu/thumb/uswctu.html audio research ref 2] [http://informer.siam.edu/themes/hm/cdhssx.html diflucan online] [http://aura.c3.hu/thumb/gkbbwk.html australia digital recording] [http://ndr.hu/rhodes/oduegn.html isuzu dealer austin] [http://www.farmelco.hu/test/css/fsufdd.html 1 gb pc2700 ram] [http://www.salona-yachts.eu/misc/ugubwi.html modeling photo contests] [http://2001.c3.hu/mas/jgismc.html theme of as i lay dying] [http://troniny.ovh.org/gallery/layout/akximm.html atp i tennis tour] [http://www.salona-yachts.eu/misc/qwwewd.html explain the fifth amendment] [http://aura.c3.hu/thumb/peneve.html mitchells bay ontario] [http://2001.c3.hu/mas/kfbuog.html the good life tab] [http://www.salona-yachts.eu/misc/pgrhdi.html mary ann fisher and ray charles] [http://ndr.hu/rhodes/nwisdu.html eddy currents definition] [http://www.housing.und.edu/reshalls/blog/wp-content/uploads/2007/04/img/ruxekj.html free rock ringtones] [http://troniny.ovh.org/gallery/layout/vvcxgu.html auto mag upgrade] [http://aura.c3.hu/thumb/qupaij.html xp password] [http://www.systemsupport.und.edu/cache/avatars/emo/scobao.html mp3 ringtone] [http://kristinlyseggen.com/gallery/1documentaries/7travel/aufogi.html kansas city artist coalition] [http://kristinlyseggen.com/gallery/1documentaries/7travel/wgsegi.html small in ground pool] [http://troniny.ovh.org/gallery/layout/iqhfve.html janitorial and building maintenance services] [http://maps.my2gig.com/cache/nqccfe.html 3 lottery maryland] [http://maps.my2gig.com/cache/pkuuip.html search texas lottery] [http://www.lowell.edu/styles/old_style/css/jfrimr.html travel and track flight] [http://www.salona-yachts.eu/misc/cdltag.html photosynthesis and light reactions] [http://troniny.ovh.org/gallery/layout/wmpnqi.html wood stapler] [http://troniny.ovh.org/gallery/layout/krhbur.html jack russel terrier .com] [http://ndr.hu/rhodes/rfkopv.html legal issues 2006] [http://activeimage.c3.hu/css/empepi.html tips for enter the matrix] [http://kristinlyseggen.com/gallery/1documentaries/7travel/pdsvvf.html new england farm worker] [http://2001.c3.hu/mas/canxxs.html illinois outstanding warrants] [http://troniny.ovh.org/gallery/layout/osxnbx.html enviromental issues on the barrier islands] [http://kristinlyseggen.com/gallery/1documentaries/7travel/wmgrin.html agency of health care administration] [http://www.farmelco.hu/test/css/hdvfqn.html auto trader canadian] [http://troniny.ovh.org/gallery/layout/iemffv.html photography photo camera] [http://activeimage.c3.hu/css/nftwsr.html 4400 season 2 finale] [http://activeimage.c3.hu/css/hhurcu.html journal write topics] [http://aura.c3.hu/thumb/gehjwp.html mike tyson uk] [http://aura.c3.hu/thumb/hhhhds.html supply tow truck] [http://2001.c3.hu/mas/orwfiw.html the population of dallas texas] [http://ndr.hu/rhodes/anknwd.html motorcycle rentals in london england] [http://aura.c3.hu/thumb/gwjpdc.html wish you were here chords lyrics] [http://www.salona-yachts.eu/misc/xxehbu.html nobodys listening] [http://www.farmelco.hu/test/css/bqufxe.html rca mp3 players lcd screen] [http://aura.c3.hu/thumb/etllsl.html susan hutchison] [http://activeimage.c3.hu/css/etojrw.html antarctic trip] [http://troniny.ovh.org/gallery/layout/joqvvw.html nc medical journal] [http://activeimage.c3.hu/css/ihpjab.html outfit shopping] [http://activeimage.c3.hu/css/ixhbcj.html ray gross motors] [http://www.salona-yachts.eu/misc/uesmje.html lars jansson] [http://www.salona-yachts.eu/misc/oxwwca.html international convenant on] [http://www.systemsupport.und.edu/cache/avatars/emo/aplmke.html regional railroads] [http://www.lowell.edu/styles/old_style/css/vfxrtj.html le bourget france] [http://ndr.hu/rhodes/laupgc.html latest news from sudan] [http://ndr.hu/rhodes/cllkph.html minnesota revenue tax] [http://www.systemsupport.und.edu/cache/avatars/emo/iabtfx.html nerd egg] [http://informer.siam.edu/themes/hm/xagdql.html sildenafil online] [http://ndr.hu/rhodes/ocfiok.html sage software download] [http://www.housing.und.edu/reshalls/blog/wp-content/uploads/2007/04/img/vibsaf.html free voice ringtones] [http://www.systemsupport.und.edu/cache/avatars/emo/qxaahd.html put your hands up in the air lyric] [http://www.housing.und.edu/reshalls/blog/wp-content/uploads/2007/04/img/kehrpa.html mp3 ringtones] [http://www.housing.und.edu/reshalls/blog/wp-content/uploads/2007/04/img/kbqahe.html discount zocor] [http://2001.c3.hu/mas/nqfevx.html pictures of ponies for sale] [http://troniny.ovh.org/gallery/layout/pxlvoe.html montgomery county pa district justice] [http://aura.c3.hu/thumb/gqhsvg.html native film festival] [http://aura.c3.hu/thumb/gcoxhx.html nam network news]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Wiki Editing</title>
+    <id>58</id>
+    <revision>
+      <id>123</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== Getting started ==
+
+* [http://www.mediawiki.org/wiki/Help:Configuration_settings Configuration settings list]
+* [http://www.mediawiki.org/wiki/Help:FAQ MediaWiki FAQ]
+* [http://mail.wikimedia.org/mailman/listinfo/mediawiki-announce MediaWiki release mailing list]</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab</title>
+    <id>61</id>
+    <revision>
+      <id>129</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Image:Ktechlab.png|thumb|KTechLab Logo.]]  	
+'''KTechLab''' is an Open Source Integrated Design Environment (IDE) for electronic and PIC microcontroller circuit design and simulation.
+
+Featuring an extensive circuit designer with autorouting and a library of many common analog and digital electronic components and logic elements, KTechLab is the ideal tool for educational or hobbyist use.
+
+KTechLab features an easy to use, flowchart based PIC program designer - ''Flowcoder''; along with a BASIC like programming language called ''Microbe'' and support for Assembly and C languages. Programs designed by these tools can be added to any circuit design as a 'virtual' PIC allowing complex microcontroller based circuits to be created.
+
+Circuits and Flowcharts can be simulated on-the-fly in order to quickly asses their performance
+
+KTechLab supports a wide range of Open Source PIC programmers, enabling finalized PIC programs to be quickly and easily transfered to a real PIC microcontroller.
+
+KTechLab homepage can be found at [http://www.ktechlab.org/ www.ktechlab.org], and the [http://sourceforge.net/ SourceForge.net] page can be found at [http://sourceforge.net/projects/ktechlab/ sourceforge.net/projects/ktechlab]
+
+=Current version=
+'''KTechLab 0.3.6''' is the latest stable version. Please see the [[Index:Download|download]] page for further information on how to get it.
+=Features=
+
+== Main Window==
+
+[[Image:MainWindow.png|thumb|right|KTechLab main window.]]The KTechLab main window uses the KMDI interface, familiar to users of Kate or KDevelop, it features a central working canvas between two sidebars (See the KTechLab main window picture). Although this layout can be changed, doing so may cause problems.
+
+== File Types ==
+
+[[Image:NewFileWindow.png|thumb|&quot;New File&quot; dialog.]]Five types of files can be created using KTechLab: Assembly Code (.asm), C code (.c), Circuit (.circuit), FlowCode (.flowcode), Microbe (.microbe), and Projects (.ktechlab).
+
+When the files are created, they are displayed as tabs above the working canvas. 
+
+===Assembly Code===
+Assembly code files (.asm) are plain text files that describe an algorithm in assembly language intended to run in a programmable integrated circuit (PIC) element in a circuit.
+
+===C Code===
+C code files (.c) are plain text files that describe an algorithm in c language intended to run in a PIC element in a circuit.
+
+===Circuits===
+[[Image:EditingCircuit.png|thumb|KTechLab featuring a circuit schematic.]]Circuit files (.circuit), saved as custom XML files, describe circuit schematics than can contain analog as well as digital elements such as resistors, diodes, logical gates, and common integrated circuits to name a few.
+
+Circuits can be drawn by inserting and connecting components together on the working canvas. The circuit connections can be routed automatically or manually according to the user preference.
+
+Also, they can be simulated on-the-fly while they are being built, and measurements such as branch current or a node voltage can be displayed by hovering the mouse pointer over the circuit with the mouse.
+
+=== Flowcharts ===
+
+Similarly to circuits, Flowchart files (.flowchart) are saved as custom XML files. They describe control flow diagrams for algorithms to be run on their own or in a PIC elements in a circuit.
+
+[[Image:EditFlowchart.png|thumb|KTechLab featuring a control flow diagram.]]Flowcharts can be drawn by inserting and connecting flow blocks together on the working canvas. The connections can be routed automatically or manually according to the user preference.
+
+There are flow blocks for variable definition, loop creation, some arithmetical operations,and many others are available.
+
+===Microbes===
+Microbe code files (.microbe) are plain text files that describe an algorithm in a Basic-like language intended to run in a programmable integrated circuit (PIC) element in a circuit.
+
+===Projects===
+Circuits, flowcharts, and code can be grouped together into a project files (.ktechlab). This file only points to the grouped elements and does not contain them.
+
+==Sidebars==
+[[Image:ComponentSidebar.png|thumb|Components sidebar.]]
+=== Electrical Components Sidebar ===
+
+The electrical components and flow blocks sidebar is to the left of the working canvas. The components can be dragged and dropped onto circuit or flow chart diagrams. It is common practice to keep this left-hand-side sidebar open at all times while working, this can be achieved by clicking on the &quot;Overlap&quot; button (square icon) at the top of the sidebar.
+
+=== Item Sidebar ===
+
+On the right hand side, there is an Item sidebar which provides information and allows for the properties of the currently selected item in the diagram to be modified.
+There is also a context help sidebar which provides a helpful description of the currently selected item.
+
+=Developers=
+  this section requires expansion
+David Saxton savid@bluehaze.org
+Saniel Clarke daniel.jc@gmail.com
+
+==Current Developers==
+  this section requires expansion</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Linux Wiki:Informational Templates</title>
+    <id>64</id>
+    <revision>
+      <id>135</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{Template Lists}}
+== Introduction ==
+Informational Templates are ones that provide some information to the user about what is happening to the article or what is planned to happen
+
+== Listing ==
+=== Headers ===
+'' Items that tell users if someting is wrong with the article or if it is incomplete
+&lt;table border=&quot;1&quot; cellpadding=&quot;2&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot;&gt;	 
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Under Development]]	 
+{{Under Development| [[User:Thrasher]] | a more complete article about X}}
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;
+{{Under Development|~~~|a more complete article about X}}
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;	
+
+&lt;/table&gt;
+
+=== Footers ===
+''General items to put at the bottom of a page''
+&lt;table border=&quot;1&quot; cellpadding=&quot;2&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot;&gt;	 
+&lt;tr&gt;	 
+&lt;th&gt;What it looks like&lt;/th&gt;	 
+&lt;th&gt;What you type&lt;/th&gt;	 
+&lt;/tr&gt;	 
+	 
+	 
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Discussion]]	 
+{{Discussion}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Discussion}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;	 
+
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Stub]]	 
+{{Stub}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Stub}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;	
+
+&lt;/table&gt;
+
+=== Infoboxes ===
+''Requests and informational boxes to place on pages''
+&lt;table border=&quot;1&quot; cellpadding=&quot;2&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot;&gt;	 
+&lt;tr&gt;	 
+&lt;th&gt;What it looks like&lt;/th&gt;	 
+&lt;th&gt;What you type&lt;/th&gt;	 
+&lt;/tr&gt;	 
+	  
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Wikify]]
+{{Wikify}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Wikify}}
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;	 
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Cleanup]]
+{{Cleanup}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Cleanup}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;	
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Delete]]
+{{Delete|this page is a duplicate}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Delete|this page is a duplicate}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Split]]
+{{split}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{split}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Split_for_index]]
+{{split for index|index:index}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{split for index|index:index}}	  
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:Merge]]
+{{Merge|[[page1]], [[page2]]}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{Merge|[[page1]], [[page2]]}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:MergeFrom]]
+{{MergeFrom|[[page]]}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{MergeFrom|[[page]]}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:MergeTo]]
+{{MergeTo|[[page]]}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{MergeTo|[[page]]}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;	 
+&lt;td&gt;[[Template:reqimage]]
+{{reqimage}}	 
+&lt;/td&gt;	 
+&lt;td&gt;	 
+&lt;nowiki&gt;	 
+{{reqimage}}	 
+&lt;/nowiki&gt;	 
+&lt;/td&gt;	 
+&lt;/tr&gt;
+
+&lt;tr&gt;
+&lt;td&gt;[[Template:catredir]]
+{{catredir}}
+&lt;/td&gt;
+&lt;td&gt;
+&lt;nowiki&gt;
+{{catredir|New category}}
+&lt;/nowiki&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;/table&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Wiki:Mailing Lists</title>
+    <id>67</id>
+    <revision>
+      <id>141</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">lieltreld
+lidombascoz
+[http://californiacd.net/phpbb/images/smiles/icon/kojjlm.html cheap oakleys] [http://chess-tutor.com/blog/wp-content/uploads/image/ahhlqb.html poker online] [http://conceptualpolymer.com/photogallery/photo7930/tmp/1/wuhguc.html albuterol] [http://catloversportal.com/wp-content/themes/default/img/mrcmdf.html passport] [http://thechowchowrevealed.com/careforchows/wp-content/themes/default/cache/mtusml.html water trampoline] [http://conceptualpolymer.com/photogallery/photo7930/tmp/1/sdfvkh.html american airline ticket] [http://chess-tutor.com/blog/wp-content/uploads/image/xtkkmi.html remote control ceiling fan] [http://webfoxmedia.com/blog/wp-content/themes/default/tmp/tvjkbm.html pit bike] [http://californiacd.net/phpbb/images/smiles/icon/mbacnx.html high blood pressure] [http://apaudit.net/wp-content/themes/default/img/tvrobc.html books] [http://californiacd.net/phpbb/images/smiles/icon/wknvsf.html wireless internet service provider] [http://preciousmetalinvestment.com/gems/data/xfactor/vldnxm.html ringtones mp3] [http://californiacd.net/phpbb/images/smiles/icon/qbvhgn.html golf courses] [http://windriders.org/images/MAW06/MAW/cache/vbwlim.html airfares cheap first class] [http://chess-tutor.com/blog/wp-content/uploads/image/tawdns.html durango] [http://californiacd.net/phpbb/images/smiles/icon/rrfkhi.html magellan gps] [http://windriders.org/images/MAW06/MAW/cache/qrlfpn.html spirit airline fare] [http://associatedarts.org/images/misc/pic/avatars/uhnehv.html free dating websites] [http://associatedarts.org/images/misc/pic/avatars/wuxvgl.html hummer cars] [http://thepackagingsite.com/blog/wp-content/themes/classic/cache/bwsxwo.html valtrex] [http://thepackagingsite.com/blog/wp-content/themes/classic/cache/ihdxqf.html chrysler tampa] [http://villa-les-roches.com/english/dining_files/tmp/cache/bojbml.html airfares cheap first class] [http://cutbeach.com/images/moved/1/cache/jfiwuj.html sex personals] [http://wordofgodonline.com/wp-content/themes/default/cache/rhxwoe.html inflatable mattresses] [http://chess-tutor.com/blog/wp-content/uploads/image/nobgjk.html northwest airline ticket] [http://bqwm.com/studentloans/wp-content/themes/default/cache/duqqtp.html free slots] [http://webfoxmedia.com/blog/wp-content/themes/default/tmp/sefkac.html wax hair removal] [http://catloversportal.com/wp-content/themes/default/img/eawuku.html hawaii job bank] [http://bowling900.com/wp-content/themes/classic/cache/dgasii.html pet accessories] [http://bowling900.com/wp-content/themes/classic/cache/pxknvm.html retro jordan] [http://chess-tutor.com/blog/wp-content/uploads/image/oivwsb.html gambling game] [http://apaudit.net/wp-content/themes/default/img/jnokan.html metal shelf brackets] [http://theviolinreviews.com/yg/CSS/data/guitar/thjqhr.html internet pharmacy] [http://villa-les-roches.com/english/dining_files/tmp/cache/gblwpb.html hamilton watch] [http://articlecash.net/content/wp-content/themes/default/cache/rfjqkx.html flights new york] [http://associatedarts.org/images/misc/pic/avatars/idlsob.html ring back tones] [http://conceptualpolymer.com/photogallery/photo7930/tmp/1/fdqjvv.html protein diet] [http://bowling900.com/wp-content/themes/classic/cache/speikq.html chair mat] [http://wordofgodonline.com/wp-content/themes/default/cache/lquphh.html appraiser] [http://conceptualpolymer.com/photogallery/photo7930/tmp/1/jxevsr.html southern california] [http://rhysvineyards.com/backup/wines/1/cache/aehlhw.html uk home insurance] [http://wordofgodonline.com/wp-content/themes/default/cache/rltlsh.html hepatitis] [http://cutbeach.com/images/moved/1/cache/hdttcx.html baby crib bedding set] [http://articlecash.net/content/wp-content/themes/default/cache/upvgiu.html timesheet] [http://bqwm.com/studentloans/wp-content/themes/default/cache/whmnnw.html czech airline] [http://articlecash.net/content/wp-content/themes/default/cache/lbwsko.html down comforters] [http://windriders.org/images/MAW06/MAW/cache/imwhhe.html toyota tundra] [http://catloversportal.com/wp-content/themes/default/img/ajnqhb.html cheap airline flights] [http://windriders.org/images/MAW06/MAW/cache/clokpk.html online payment] [http://apaudit.net/wp-content/themes/default/img/rgabcn.html online casino game] [http://californiacd.net/phpbb/images/smiles/icon/lagtwe.html digital recorder] [http://articlecash.net/content/wp-content/themes/default/cache/sxomen.html silver coins] [http://cutbeach.com/images/moved/1/cache/qpboqi.html country music ringtone] [http://webfoxmedia.com/blog/wp-content/themes/default/tmp/ffcuom.html cctv] [http://bqwm.com/studentloans/wp-content/themes/default/cache/tqbeni.html cheap air flights travel directions] [http://associatedarts.org/images/misc/pic/avatars/tvrilf.html free spyware remover] [http://apaudit.net/wp-content/themes/default/img/psjkft.html hud] [http://windriders.org/images/MAW06/MAW/cache/ebcrvc.html jaguar parts] [http://thepackagingsite.com/blog/wp-content/themes/classic/cache/jokxuh.html bad credit mobile home loan] [http://apaudit.net/wp-content/themes/default/img/nrltxl.html bathroom exhaust fans] [http://theviolinreviews.com/yg/CSS/data/guitar/cmvura.html porn dvd] [http://bowling900.com/wp-content/themes/classic/cache/nqauqm.html full figure bra] [http://preciousmetalinvestment.com/gems/data/xfactor/ljkwbl.html car accidents] [http://articlecash.net/content/wp-content/themes/default/cache/vlakrl.html pnc bank new jersey] [http://thechowchowrevealed.com/careforchows/wp-content/themes/default/cache/kkivac.html message] [http://windriders.org/images/MAW06/MAW/cache/bgpbxb.html air soft gun] [http://webfoxmedia.com/blog/wp-content/themes/default/tmp/fmbald.html free electronic fax] [http://catloversportal.com/wp-content/themes/default/img/rpcleh.html online gambling addiction] [http://theviolinreviews.com/yg/CSS/data/guitar/ucucha.html juicy couture clothes] [http://apaudit.net/wp-content/themes/default/img/ujogic.html georgetown university] [http://chess-tutor.com/blog/wp-content/uploads/image/gjbunv.html personal loans] [http://theviolinreviews.com/yg/CSS/data/guitar/palifu.html free suncom ringtone] [http://cutbeach.com/images/moved/1/cache/sancnm.html bed rails] [http://chess-tutor.com/blog/wp-content/uploads/image/nohoum.html mobile game] [http://bqwm.com/studentloans/wp-content/themes/default/cache/opdbpq.html poison ivy] [http://villa-les-roches.com/english/dining_files/tmp/cache/pkevjb.html draperies] [http://bowling900.com/wp-content/themes/classic/cache/hlitfc.html stop smoking] [http://bqwm.com/studentloans/wp-content/themes/default/cache/hmvjlw.html www grandma] [http://villa-les-roches.com/english/dining_files/tmp/cache/jtlwld.html go airline] [http://windriders.org/images/MAW06/MAW/cache/khqqec.html toilet] [http://catloversportal.com/wp-content/themes/default/img/uqjgfg.html container garden] [http://preciousmetalinvestment.com/gems/data/xfactor/cbldpe.html clit vibrator] [http://thepackagingsite.com/blog/wp-content/themes/classic/cache/ieoisu.html salt lamps] [http://associatedarts.org/images/misc/pic/avatars/hphdxl.html shower] [http://villa-les-roches.com/english/dining_files/tmp/cache/ewunmo.html belly dance clothes] [http://rhysvineyards.com/backup/wines/1/cache/fdvnkm.html recliner] [http://catloversportal.com/wp-content/themes/default/img/exivmb.html blue diamond] [http://articlecash.net/content/wp-content/themes/default/cache/hdrdnq.html breast] [http://villa-les-roches.com/english/dining_files/tmp/cache/uvnbks.html party supplies] [http://wordofgodonline.com/wp-content/themes/default/cache/xfxljv.html birthday cake] [http://rhysvineyards.com/backup/wines/1/cache/safhxo.html drugstore] [http://windriders.org/images/MAW06/MAW/cache/slkvmv.html mens health] [http://bqwm.com/studentloans/wp-content/themes/default/cache/qjhbgp.html pro tools plugins] [http://articlecash.net/content/wp-content/themes/default/cache/lklrwd.html golden wedding anniversary gifts] [http://californiacd.net/phpbb/images/smiles/icon/kwjcub.html chair furniture kid] [http://catloversportal.com/wp-content/themes/default/img/txsreb.html on line casino] [http://chess-tutor.com/blog/wp-content/uploads/image/kkixel.html saturn sky] [http://windriders.org/images/MAW06/MAW/cache/wpwanw.html holster] [http://conceptualpolymer.com/photogallery/photo7930/tmp/1/isdsin.html jeep parts and accessories] [http://thepackagingsite.com/blog/wp-content/themes/classic/cache/vkipse.html mobile home financing] 
+varrollid
+bocdomrode</text>
+    </revision>
+  </page>
+  <page>
+    <title>Man page</title>
+    <id>69</id>
+    <revision>
+      <id>147</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== Integrated circuits ==
+
+=== JK flip-flop ===
+
+[[Image:JK Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:JK Flip-Flop.circuit|Circuit]]
+
+=== SR flip-flop ===
+
+[[Image:SR Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:SR Flip-Flop.circuit|Circuit]]
+
+=== D flip-flop ===
+
+[[Image:D Flip-Flop.png|thumb|center|500px|Test circuit]]
+Down load [[Media:D Flip-Flop.circuit|Circuit]]
+
+=== 555 ===
+
+[[Image:555.png|thumb|center|500px|Astable fuction circuit]]
+Down load [[Media:555.circuit|Circuit]]
+
+=== RAM ===
+
+[[Image:RAM.png|thumb|center|500px|Test circuit]]
+Down load [[Media:RAM.circuit|Circuit]]
+
+
+=== Adder ===
+
+[[Image:Adder.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Adder.circuit|Circuit]]
+
+=== Multiplexer ===
+
+[[Image:Multiplexer.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Multiplexer.circuit|Circuit]]
+
+=== Demultiplexer ===
+
+[[Image:Demultiplexer.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Demultiplexer.circuit|Circuit]]
+
+=== Magnitude comparator ===
+
+[[Image:Comparator.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Comparator.circuit|Circuit]]
+
+=== Op Amp ===
+
+[[Image:Op Amp.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Op Amp.circuit|Circuit]]
+
+=== Analog-Digital ===
+
+[[Image:Analog-Digital.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Analog-Digital.circuit|Circuit]]
+
+=== Digital-Analog ===
+
+[[Image:Digital-Analog.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Digital-Analog.circuit|Circuit]]
+
+=== Binary Counter ===
+
+[[Image:Binary Counter.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Binary Counter.circuit|Circuit]]
+
+=== Matrix Display Driver ===
+
+[[Image:Matrix Display Driver.png|thumb|center|500px|Test circuit]]
+Down load [[Media:Matrix Display Driver.circuit|Circuit]]
+
+=== BCD to 7 Segments ===
+
+[[Image:BCD to 7 Segment.png|thumb|center|500px|Test circuit]]
+Down load [[Media:BCD to 7 Segment.circuit|Circuit]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Microcontroller-16F84</title>
+    <id>72</id>
+    <revision>
+      <id>153</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Let have a small discussion about microprocessor. A microprocessor is a programmable digital
+electronic component that incorporates the functions of a central processing unit (CPU) on a single
+semiconducting integrated circuit (IC). Microprocessor consists of,
+&lt;ul&gt;
+    &lt;li&gt;The CPU core&lt;/li&gt;
+    &lt;li&gt;Memory (both ROM and RAM)&lt;/li&gt;
+    &lt;li&gt;Some parallel digital I/O&lt;/li&gt;
+&lt;/ul&gt;
+Microprocessor can execute a stored set of instrucctions to carry out user defined task. Microprocessor
+when intergerated with timer, serial I/O, ADC we get microcontroller.Microchip manufacture a series
+of microcontrollers called PIC. Different series of microcontroller are now available in the market. We
+are going to concentrate on the 16F84 PIC. Once you have learnt how to program one type of PIC,
+learning the rest is easy.</text>
+    </revision>
+  </page>
+  <page>
+    <title>News</title>
+    <id>74</id>
+    <revision>
+      <id>157</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{Wiki Manual}}
+
+{{:News:Jason Lucas has revived the KTechLab Project}}</text>
+    </revision>
+  </page>
+  <page>
+    <title>Official KTechLab documentation</title>
+    <id>77</id>
+    <revision>
+      <id>163</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">moncota
+caourori
+ricmoncoli
+roldeltrdron</text>
+    </revision>
+  </page>
+  <page>
+    <title>Reading from the I/O ports</title>
+    <id>80</id>
+    <revision>
+      <id>169</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">We can read data from the port when it is configured as input. Draw a flowcode to test the pin
+state of PORTA,0 and set set PORTB,0 if high otherwise reset,
+Since by default ports are configured as inputs, there is no need to configure PORTA,0 pin as input.
+Configure zero-th pin PORTB as output by clicking the arrow on the PORTB,0 pin an drag it to left.
+Flowcode is given below,
+
+&lt;CENTER&gt;[[Image:testpin_state.png|450px]]&lt;/CENTER&gt;
+
+Save the flowcode and simulate it. Circuit for simulating the above code is shown below. 
+
+&lt;CENTER&gt;[[Image:testpin_state_circuit.png|300px]]&lt;/CENTER&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>THE KTL BOOK</title>
+    <id>83</id>
+    <revision>
+      <id>175</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">c4tactroc
+== TABLE OF CONTENTS ==
+
+*[[Preface]]
+*[[Authors]]
+*[[Whats KTechLab]]
+*[[Downloading &amp; Installing]]
+*[[The IDE]]
+*[[Documentation]]
+*[[Reference]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>The Registers</title>
+    <id>86</id>
+    <revision>
+      <id>181</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;CENTER&gt;[[Image:registerdiagram_pic84.png|300px]]&lt;/CENTER&gt;
+
+First thing you will notice is that it is split into two - Bank 0 and Bank 1. Bank 1 is used to control the actual operation of the PIC, for example to tell the PIC which bits of Port A are input and which are output. Bank 0 is used to manipulate the data. An example is as follows: Let us say we want to make one bit on Port A high. First we need to go to Bank 1 to set the particular bit, or pin, on Port A as an output. We then come back to Bank 0 and send a logic 1 (bit 1) to that pin. 
+The most common registers in Bank 1 we are going to use are STATUS, TRISA and TRISB. The first allows us to come back to Bank 0, TRISA allows us to select which pins on Port A are output and which are input, TRISB allows us to select which pins on Port B are output and which are input. The SELECT register in Bank 0 allows us to switch to Bank 1. Let us take a closer look at these three registers,
+==Status==
+To change from Bank 0 to Bank 1 we tell the STAUS register. We do this by setting bit 5 of the STATUS register to 1. To switch back to Bank 0, we set bit 5 of the STATUS register to 0.
+==TRISA and TRISB==
+These are located at addresses 85h and 86h respectively. To program a pin to be an output or an input, we simply send a 0 or a 1 to the relevant bit in the register. Now, this can either be done in binary, or hex. I personally use both, as the binary does help visualize the port. If you are not conversant with converting from binary to hex and vice versa, then use a scientific calculator.
+So, on Port A we have 5 pins, and hence 5 bits. If I wanted to set one of the pins to input, I send a 1 to the relevant bit If I wanted to set one of the pins to an output, I set the relevant bit to 0. The bits are arranges in exactly the same way as the pins, in other words bit 0 is RA0, bit 1 is RA1, bit 2 is RA2 and so on. Lets take an example. If I wanted to set RA0, RA3 and RA4 as outputs, and RA1 and RA2 as inputs, I send this: 00110 (06h). Note that bit zero is on the right, as shown:
+
+&lt;center&gt;
+&lt;table border=&quot;1&quot;&gt;  
+&lt;tr&gt;  
+&lt;td&gt; PORTA Pins &lt;/td&gt;  
+&lt;td&gt; RA4 &lt;/td&gt; 
+&lt;td&gt; RA3 &lt;/td&gt;
+&lt;td&gt; RA2 &lt;/td&gt;
+&lt;td&gt; RA1 &lt;/td&gt;
+&lt;td&gt; RA0 &lt;/td&gt;
+&lt;/tr&gt;  
+&lt;tr&gt;  
+&lt;td&gt; Bit Number &lt;/td&gt;  
+&lt;td&gt; 4 &lt;/td&gt; 
+&lt;td&gt; 3 &lt;/td&gt;
+&lt;td&gt; 2 &lt;/td&gt;
+&lt;td&gt; 1 &lt;/td&gt;
+&lt;td&gt; 0 &lt;/td&gt;
+&lt;/tr&gt;  
+&lt;tr&gt;  
+&lt;td&gt; Binary &lt;/td&gt;  
+&lt;td&gt; 0 &lt;/td&gt; 
+&lt;td&gt; 0 &lt;/td&gt;
+&lt;td&gt; 1 &lt;/td&gt;
+&lt;td&gt; 1 &lt;/td&gt;
+&lt;td&gt; 1 &lt;/td&gt;
+&lt;/tr&gt; 
+&lt;/table&gt;
+&lt;/center&gt;
+
+The same goes for TRISB
+
+&lt;center&gt;
+&lt;table border=&quot;1&quot;&gt;  
+&lt;tr&gt;  
+&lt;td&gt; PORTB Pins &lt;/td&gt;  
+&lt;td&gt; RB7 &lt;/td&gt; 
+&lt;td&gt; RB6 &lt;/td&gt;
+&lt;td&gt; RB5 &lt;/td&gt; 
+&lt;td&gt; RB4 &lt;/td&gt;
+&lt;td&gt; RB3 &lt;/td&gt;
+&lt;td&gt; RB2 &lt;/td&gt;
+&lt;td&gt; RB1 &lt;/td&gt;
+&lt;td&gt; RB0 &lt;/td&gt;
+&lt;/tr&gt;  
+&lt;tr&gt;  
+&lt;td&gt; Bit Number &lt;/td&gt;  
+&lt;td&gt; 7 &lt;/td&gt; 
+&lt;td&gt; 6 &lt;/td&gt;
+&lt;td&gt; 5 &lt;/td&gt;
+&lt;td&gt; 4 &lt;/td&gt; 
+&lt;td&gt; 3 &lt;/td&gt;
+&lt;td&gt; 2 &lt;/td&gt;
+&lt;td&gt; 1 &lt;/td&gt;
+&lt;td&gt; 0 &lt;/td&gt;
+&lt;/tr&gt;  
+&lt;/table&gt;
+&lt;/center&gt;
+
+==PORTA and PORTB==
+
+To send one of our output pins high, we simply send a 1 to the corresponding bit in our PORTA or PORTB register. The same format follows as for the TRISA and TRISB registers. To read if a pin is high or low on our port pins, we can perform a check to see if the particular corresponding bit is set to high (1) or set to low (0). Before I give an example code, I need to explain just two more register w and f.
+
+==W==
+
+The W register is a general register in which you can put any value that you wish. Once you have assigned a value to W, you can add it to another value, or move it. If you assign another value to W, its contents are overwritten.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Whats KTechLab</title>
+    <id>89</id>
+    <revision>
+      <id>187</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt; TOC]]
+
+KTechLab is an opensource circuit design and simulation software package.
+
+At the moment, KTechLab allows you to:
+
+* Design circuits and simulate their performance.
+* Write and compile programs for PIC in C or flowcharts.
+* Design embedded systems using [http://www.microchip.com PIC] and simulate it.
+* Greatly reduce the software cost of your project since KTechLab is free and works on Linux.
+* Download your programs to your PIC controller via an open source PIC programmer.
+
+KTechLab is available under [http://www.gnu.org GNU] [http://www.gnu.org/copyleft/gpl.html GPL], you can get the entire source code and you can extend the functionality of KTechLab</text>
+    </revision>
+  </page>
+  <page>
+    <title>Authors</title>
+    <id>11</id>
+    <revision>
+      <id>29</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[THE KTL BOOK | &lt;&lt; TOC]]
+
+[[User:A.K.Karthikeyan | A.K.Karthikeyan]] : The person who started THE KTL BOOK project
+
+[[User:George John | George John]]: Author of Ktechlab Documentation</text>
+    </revision>
+  </page>
+  <page>
+    <title>Circuit Simulations</title>
+    <id>14</id>
+    <revision>
+      <id>35</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Let us first discuss about some simple circuit simulation. To draw a circuit choose the new file
+option as Circuit. We can choose the components form the Components sidebar.If the components
+are not avaliable click the Component icon in the left sidebar. Components are divided into seven
+categories(0.3.6),
+&lt;ul&gt;
+&lt;li&gt;Sources&lt;/li&gt;
+  Includes voltage and current sources.
+&lt;li&gt;Discrete&lt;/li&gt;
+  Includes resistors,capacitors,diodes,transistors etc.
+&lt;li&gt;Switches&lt;/li&gt;
+  Includes different types of switches
+&lt;li&gt;Outputs&lt;/li&gt;
+  Includes CRO probes,Voltmeter,Ammeter,LED,Sevensegment display,Matrix display etc.
+&lt;li&gt;Logic&lt;/li&gt;
+  Includes logical gates such as AND,OR,NOT,XOR,NXOR,Clock etc.
+&lt;li&gt;Connections&lt;/li&gt;
+  Includes Connection Bus,Serial and Parallel Ports etc
+&lt;li&gt;Intergerated Circuits&lt;/li&gt;
+  Includes different types of IC’S including PIC.
+&lt;/ul&gt;
+
+Click the Components you want and drag it into the file. To connect different components first click on the free end of the component. Now the mouse pointer will change to a plus sign. Move the mouse pointer to the component to which, the connection is required. The line become red in color. Now left click the mouse to complete the connection. In order to change values of the component. Just double click the component, to get a combo box in the tool bar. Change the values by using the up and down arrows.In order to see the output waveform, connect the CRO probe [[Image:voltage_probe.png]] to the Output pins and click the option Oscilloscope [[Image:oscilloscope_icon.png]] in the lower menubar.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Current events</title>
+    <id>17</id>
+    <revision>
+      <id>41</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">orrelacmonl
+==SourceForge 2008 Community Choice Awards==
+[http://sourceforge.net/awards/cca/?group_id=143459 Nominate KTechLab]</text>
+    </revision>
+  </page>
+  <page>
+    <title>DEVEL:Important API Classes</title>
+    <id>20</id>
+    <revision>
+      <id>47</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">If you want descriptions of any other classes not listed here, then add a section with the name of that class, and I'll write about it. If you want any descriptions expanded on, then write a comment to that effect.
+
+== Node, ECNode, FPNode ==
+ECNode (&quot;Electronic Component Node&quot;) and FPNode (&quot;FlowPart? Node&quot;) both inherit from Node, and are the visual representations of the component pins and flowpart arrows respectively. They handle drawing themselves, keeping track of where they are, etc, as well as what connectors are attached to them, and in the case of ECNode, what Pins they contain.
+
+== Item ==
+The most important of the three visible base objects in the work area (the others being Nodes and Connectors). Components, FlowParts? and DrawParts? (e.g. arrows and lines) all inherit from Item. It keeps track of internal properties (e.g. what value of resistance the user has selected for a resistor, or the colour of an LED). It can contain &quot;child&quot; items. It knows about its size and shape (which can be a basic rectangle or a complex polygon) - the size and shape are used internally for repainting changed areas of the work area and for determining what Items have been selected when the user draws a select-rectangle.
+
+== CNItem (inherits from Item) ==
+&quot;Connector-Node&quot; Item - an Item with extra functions for handling nodes and connectors (e.g. keeping track of them, telling the work area where the item is so that connectors can route around the Item, etc). It also has the ability to have various objects attached to the item (e.g. gui widgets and text), as well as functions for keeping the attached objects in sync with the item (e.g. the function updateAttachedPositioning() will update the positions and orientations of attached objects according to the Item's current position).
+
+== Pin ==
+Normally, an ECNode will contain one Pin object - this is what the simulator uses (not the graphical ECNode part). The Pin class is abstracted from the ECNode class as one ECNode may contain several Pins (such as in the Bus component). In the future (the KTechlab API is not ready for this just yet), the Pin class will also be able to have a separate existence from ECNodes, allowing embedding of circuits in Components.
+
+== Component (inherits from CNItem) ==
+This is the visual drawing of an electronic component. It has convenience functionality useful for components (such as creating several pins spread out over one side of the component, or creating a Dual-Inline-Package), and specifies how the Elements that it contains are connected up.
+
+== Element ==
+See Electronic Simulation.
+This is the simulation part of a component - the mathematical model behind electronic properties (like resistance or &quot;diodeness&quot;). Each component will connect together one or more Elements between the components pins to make a fully functioning component. The Element is connected to one or more Pins (e.g. the Resistance element is connected to two pins and the BJT element is connected to three pins).
+
+== CNode, CBranch ==
+See Electronic Simulation.
+
+* Areas of the circuit that are directly connected (e.g. pins connected with wires and switches) have the same voltage level, and are assigned a number (and a CNode - &quot;Circuit Node&quot; - object) for getting the previously calculated voltage (in iterative calculations or in setting the voltage level on wires, pins, etc that are associated with the CNode).
+* Voltage sources also have a Branch (an artifact of the mathematical circuit model). When solving the circuit equations, the current through each branch is calculated. 
+
+
+== Connector ==
+This is the visual representation of a connection (either a wire between ECNodes or connection between FPNodes). It has a start and end (necessary for calculating current direction in circuits, and for the direction of the linkage in flowcode). When used in a circuit, the Connector contains one or more Wires.
+
+== Wire ==
+A Wire is to a Connector as a Pin is to an ECNode. It is the non-visual part of an electronic connection. It is abstracted from the Connector class to allow several electronic connections in the same Connector, such as between Bus components. It defines how the pins are connected up.
+
+== Switch ==
+This class is somewhere between a Wire and an Element. It can be treated as an Element (for example, a Push-to-Make? will add a Switch between its pins in the same way that a Resistor will add a Resistance element between its pins). But, the simulator treats it as a wire when it is in the closed position.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Designing Circuits</title>
+    <id>23</id>
+    <revision>
+      <id>53</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">KTechLab makes it easy to design circuits and simulate it. In this section we will find out how to do it.
+
+== Digital Circuits ==
+
+Start KTechLab
+
+[[Image:Ktl_firstlook.png]]
+
+Goto Files --&gt; New
+
+[[Image:Selecting_new_file1.png]]
+
+You will get a window as shown
+
+[[Image:File_type_select.png]]
+
+Select the file type as circuit, you will get a blank circuit file as shown
+
+[[Image:Blank_circuit_file.png]]
+
+Once done save the circuit by pressing the save button. Lets call it as half_adder_demo.circuit. Once done you can drag and drop  components into the design window and arrange them as shown.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Download and Install</title>
+    <id>26</id>
+    <revision>
+      <id>59</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">#REDIRECT [[Download and Install on Kubuntu]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Electronic Simulation</title>
+    <id>29</id>
+    <revision>
+      <id>65</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">==Electronic_Simulation==
+
+This describes what happens within a Circuit object; Overview of Simulator contains the steps leading to and from this moment.
+
+Entrance Point
+The simulation loops repeatedly calls Circuit::doNonLogic(). From here, Circuit will update itself if any of
+
+* The inputs (Element values, logic inputs, etc) have changed.
+* It contains transient Elements (capacitance and inductance) whose models are functions of time. 
+
+
+==Caching==
+If the Circuit contains no transient elements, then it will cache the circuit state (voltages on CNodes and currents through CBranches; explained below) for each configuration of LogicIn? values. The cache is stored as a binary tree. [sorry; I do not know the correct terminology here relating to binary trees] Each level corresponds to a LogicInput?, and each branching corresponds to the possible high and low values. At the end of the branches is a Vector storing the currents and voltages of the circuit.
+
+When the configuration of logic inputs changes, then a cache will be used if the circuit state has already been calculated; else the new state will be calculated and stored. The cache becomes invalidated when an Element property (such as resistance) is changed.
+
+==Modified Nodal Analysis==
+This is the the mathematical model behind the circuit simulation. I am not going to describe this here; there are already lots of pages to that effect (e.g. try googling for &quot;modified nodal analysis&quot;, [http://en.wikipedia.org/wiki/Modified_nodal_analysis Wikipedia], [http://qucs.sourceforge.net/tech/node14.html qucs], [http://www.swarthmore.edu/NatSci/echeeve1/Ref/mna/MNA2.html Swarthmore college]). Instead, I will describe how the Circuit, Element, etc classes use it.
+
+On circuit initialisation, each non-ground node (node as in the MNA sense) is assigned a number and an associated CNode. The Elements (which belong to Components and not the Circuit) are then told about the number of their node, from which they store a pointer to the associated CNode object. CNode is used for (a) getting the node number (for the MNA matrix), and (b) getting the previously calculated voltage at that node. The branches (in the MNA sense) are treated similarly to nodes.
+
+The MNA matrix entries are accessed from the Element using the A_g(), A_b(), A_c() and A_d() functions for the g, b, c, and d submatrices respectively. The current/voltage vector b is accessed similarly via b_i() and b_v().
+
+// TODO: Finish</text>
+    </revision>
+  </page>
+  <page>
+    <title>Flowcode Symbols</title>
+    <id>32</id>
+    <revision>
+      <id>71</id>
+      <timestamp>2010-02-08T21:10:55Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Flowcode symbols are similar to flowchart symbols. The Flow part window consists of five sections,
+
+&lt;CENTER&gt;[[Image:flowcode_menu.png|250px]]&lt;/CENTER&gt;
+&lt;ul&gt;
+&lt;li&gt;Common&lt;/li&gt;
+Contains Start,Stop,Subroutine,SubCall and Embed
+  [[Image:start_icon.png]] =&gt; Beginning of the program.
+  [[Image:end_icon.png]] =&gt; End of the program.
+  [[Image:subroutine.png]] =&gt; Allow the programmer to separate the program into smaller parts which are easier to 
+                   solve. A subroutine can be called many times in the same program, thus avoid the repetition 
+                   of code.                   
+  [[Image:subcall.png]] =&gt; Call subroutine.
+&lt;li&gt;Functions&lt;/li&gt;
+Contains Delay,keypad and Sevensegment
+  [[Image:delay_icon.png]]    =&gt; Delay the process for a specified time.
+  [[Image:keypad_icon.png]]    =&gt; Read data from the keypad.In order to use this, first click the advanced icon in the 
+                            diagram of the pic and create pin map definitions.
+  [[Image:sevensegment.png]] =&gt; Display the number in a sevensegment.This function convert the number into bcd format.
+&lt;li&gt;IO&lt;/li&gt;
+Contains Read from Port,Write to Port,Test pin state and Set pin state.
+  [[Image:readfromport_icon.png]] =&gt; Read data from port to vairable.
+  [[Image:writetoport.png]] =&gt; Write data to the port.
+  [[Image:testpinstate.png]] =&gt;  Used to test the state of a particular pin.
+  [[Image:setpinstate.png]] =&gt; For setting the state of a particular pin.
+&lt;li&gt;Variables&lt;/li&gt;
+Contains Comparison,Assignment and Unary
+  [[Image:comparison_icon.png]] =&gt; Compare variables.
+  [[Image:assignment.png]] =&gt; Assign values to a variable.
+  [[Image:unary.png]] =&gt;  Performs unary operations such as rotate left, rotate, right, increment and decrement.
+&lt;li&gt;Loops&lt;/li&gt;
+Contains For,While and Repeat
+
+Loops can be created to execute a block of code for a fixed number of times or (e.g. 7 or 17 or
+70). Alternatively, loops can be created to repetitively execute a block of code until a condition
+changes to a wanted state. For instance, the loop may continue until a condition changes from
+false to true, or from true to false. In this case, the block of code being executed must update the
+condition being tested in order for the loop to terminate at some point. If the test condition does
+not change somehow within the loop, the loop will never terminate.(endless loop). This occurs
+due to a logical error.
+
+&lt;/ul&gt;
+
+I am restricting our discussion to PIC 16F84A Microcontroller in the comming sections.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Circuits</title>
+    <id>35</id>
+    <revision>
+      <id>77</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">This page lists sample KTechLab circuit designs.
+
+'''Right click on the filenames and select 'Save Link As...' in order to download them.'''
+Analogic
+
+
+== Analogic ==
+====Resistors====
+[[Image:Resistors.png|thumb|100px|Serie and parallel resistors]]
+[[Media:Resistors.circuit|Resistors]]
+
+Shows the behaviour of circuits with resistors serie and parallel conexion.
+== Digital ==
+===Combinational===
+====4011 Quad 2-Input AND====
+[[Media:4011.circuit|4011.circuit]]
+
+In order to create a sub-circuit from this circuit, open the circuit in KTechLab, select the whole circuit click the right hand mouse button and select 'Create Subcircuit' - save the subcircuit as '4011'.
+
+====BCD natural to BCD Aiken====
+[[Image:BCD N-BCD AIKEN.png|thumb|100px|BCD natural to BCD Aiken converter]]
+[[Media:BCD N-BCD AIKEN.circuit|Circuit]]
+
+BCD natural to BCD Aiken converter
+===Sequential===
+====4-bit Shift Register====
+[[Image:shift_register.png|thumb|100px|4-bit shift register demo]]
+[[Media:shift_register.circuit | shift_register.circuit]]
+
+====4015 Dual 4-bit Static Shift Register====
+[[Media:4015.circuit|4015.circuit]]
+
+To create a sub-circuit from this circuit, open the circuit in KTechLab, select the whole circuit click the right hand mouse button and select 'Create Subcircuit' - save the subcircuit as '4015'.
+
+====Simple Counter Application====
+Simple Counter Circuit.
+[[Image:counter.png|thumb|100px|Simple counter application.]]
+[[Media:counter.circuit|counter.circuit]]
+
+
+====2-bit Synchronous JK Counter====
+
+2-bit Synchronous JK Counter.
+
+[[Media:2_bit_counter.circuit|2_bit_counter.circuit]]
+
+
+====3-bit Synchronous JK Backwards Counter====
+[[Image:3_bit_backwards_counter.png|thumb|100px|3 bit sync JK backwards counter]]
+
+3-bit Synchronous JK Backwards Counter.
+
+[[Media:3_bit_counter.circuit|3_bit_counter.circuit]]
+
+
+====5-bit Synchronous JK Counter====
+[[Image:5_bit_counter.png|thumb|100px|5 bit sync JK counter]]
+
+5-bit Synchronous JK Counter.
+
+[[Media:5_bit_counter.circuit|5_bit_counter.circuit]]
+
+
+====Astable with TBU ====
+[[Image:AstableTBU.png|thumb|100px|Astable circuit]]
+
+An astable circuit with transistors.
+
+[[Media:AstableTBU.circuit|Astable circuit]]
+
+== PIC ==
+
+===LED Toggle With PIC===
+[[Image:Yakson.jpg|thumb|100px|LED toggles after 1 sec.]]
+Flowcode and circuit that toggles an LED every second.
+
+[[Media:Yakson.circuit | Yakson.circuit]]
+
+[[Media:Yakson.flowcode | Yakson.flowcode]]
+===Lights Mangement With PIC===
+[[Image:Organigramme.png|thumb|100px|Flow code]]
+
+[[Image:LightManage.png‎ |thumb|100px|Circuit]]
+
+Manage 2 circulation lights  with PIC 16F84.
+
+The led switch from green to orange then red in 2 streets alternatively.
+
+[[Media:Lights.circuit | Circuit file]]
+
+[[Media:LightMange.flowcode | Flowcode file]]
+
+
+== See also ==
+[[Index:SubCircuits|Subcircuits]]
+
+
+[[Index:Exercises|Exercises]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Download</title>
+    <id>38</id>
+    <revision>
+      <id>83</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">http://sourceforge.net/projects/ktechlab/
+
+= Development Versions =
+
+The development svn snapshot can be downloaded via
+
+ &lt;nowiki&gt;svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/trunk ktechlab&lt;/nowiki&gt;
+or from the Fedora Development repository (aka rawhide). Read below for more details.
+
+To build the version from trunk, just check it out and run
+ make -f Makefile.cvs
+in the projects root directory. This will generate the configure script and after that you can do
+
+ ./configure --prefix=$(kde-config --prefix)
+ make
+ su -c &quot;make install&quot; 
+
+as usual.
+
+== Subversion Access ==
+The subversion repository is only recommended for developers, or people who like bleeding edge software. For most users, that means you should be downloading the stable version shown above instead. Of course, testing and bug reports of development versions are always welcome.
+
+== Fedora Development repositories ==
+
+A weekly build against the latest svn snapshot is made on each sunday at the fedora project.
+
+The build is available with:
+ yum install ktechlab --enablerepo=development
+
+To revert back to the ktechlab stable release:
+
+ yum remove ktechlab
+
+Then install the stable ktechlab:
+ yum install ktechlab
+
+== Some patches ==
+[http://sourceforge.net/tracker/?group_id=143459&amp;atid=755590 link patches]
+&lt;nowiki&gt;
+----
+Insert non-formatted text here_
+----
+&lt;/nowiki&gt;
+
+----
+--[[User:88.22.33.253|88.22.33.253]] 04:59, 15 August 2008 (CDT)&lt;nowiki&gt;[[Media:Insert non-formatted text here]][[Image:[[Example.jpg]]]]&lt;/nowiki&gt;
+
+== Other development branches ==
+There's a branch that makes use of the cmake build system. Since KTechLab should be ported to KDE4 in the future, this is a first step into this direction, as KDE4 will use cmake as it's build system.
+See [[CMake_Branch]] for details.
+
+= Contact =
+
+Mailing list: [http://lists.sourceforge.net/lists/listinfo/ktechlab-devel ktechlab-devel]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:FAQ</title>
+    <id>41</id>
+    <revision>
+      <id>89</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">How To submit BUGS?
+
+Found a BUG: &quot;When scrolling down the capacitor value from the default &quot;1mF&quot; to &quot;100uF&quot;, program crashes, using 100% cpu and has to be killed. Ubuntu
+
+The same happens when you scroll down the resistance down to 100uOhm. Program crashes and has to be killed (Ubuntu 7.10).</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:HOWTO</title>
+    <id>44</id>
+    <revision>
+      <id>95</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Category:HOWTO]][[Category:Indexes]]
+This page is dedicated to ''full'' HOWTO's. Feel free to add your own sub-category if necessary but be careful and ensure your guide is placed into the proper category '''and that your sub-category is pertinent'''
+
+== Installation ==
+* [[Download and Install on Kubuntu]]
+
+== Using KTechLab ==
+* [[Creating Subcircuits]]
+* [[Media:ktechlab.pdf|KTechLab Doucmentation (600K PDF)]]
+* [[Media:Epkr.pdf|KTechLab Rehberi (A Turkish KTechLab Guide) (2.2mb PDF)]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:MAN</title>
+    <id>47</id>
+    <revision>
+      <id>101</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== [[Man page#Integrated circuits|Integrated circuits]] ==
+
+*[[Man page#JK flip-flop|JK flip-flop]]
+*[[Man page#SR flip-flop|SR flip-flop]]
+*[[Man page#D flip-flop|D flip-flop]]
+*[[Man page#555|555]]
+*[[Man page#RAM|RAM]]
+*[[Man page#Adder|Adder]]
+*[[Man page#Multiplexer|Multiplexer]]
+*[[Man page#Demultiplexer|Demultiplexer]]
+*[[Man page#Magnitude comparator|Magnitude comparator]]
+*[[Man page#Op Amp|Op Amp]]
+*[[Man page#Analog-Digital|Analog-Digital]]
+*[[Man page#Digital-Analog|Digital-Analog]]
+*[[Man page#Binary Counter|Binary Counter]]
+*[[Man page#Matrix Display Driver|Matrix Display Driver]]
+*[[Man page#BCD to 7 Segments|BCD to 7 Segments]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:Overview</title>
+    <id>50</id>
+    <revision>
+      <id>107</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">aceldo
+This describes what happens within a Circuit object; Overview of Simulator contains the steps leading to and from this moment.
+ 
+== Entrance Point ==
+The simulation loops repeatedly calls Circuit::doNonLogic(). From here, Circuit will update itself if any of
+* The inputs (Element values, logic inputs, etc) have changed. 
+* It contains transient Elements (capacitance and inductance) whose models are functions of time. 
+
+== Caching ==
+
+If the Circuit contains no transient elements, then it will cache the circuit state (voltages on CNodes and currents through CBranches; explained below) for each configuration of LogicIn values. The cache is stored as a binary tree (sorry, I do not know the correct terminology here relating to binary trees). Each level corresponds to a LogicInput, and each branching corresponds to the possible high and low values. At the end of the branches is a Vector storing the currents and voltages of the circuit.
+ 
+When the configuration of logic inputs changes, then a cache will be used if the circuit state has already been calculated; else the new state will be calculated and stored. The cache becomes invalidated when an Element property (such as resistance) is changed.
+
+== Modified Nodal Analysis ==
+This is the the mathematical model behind the circuit simulation. I am not going to describe this here; there are already lots of pages to that effect (e.g. try googling for &quot;modified nodal analysis&quot;). Instead, I will describe how the Circuit, Element, etc classes use it.
+ 
+On circuit initialisation, each non-ground node (node as in the MNA sense) is assigned a number and an associated CNode. The Elements (which belong to Components and not the Circuit) are then told about the number of their node, from which they store a pointer to the associated CNode object. CNode is used for
+* (a) getting the node number (for the MNA matrix), and
+* (b) getting the previously calculated voltage at that node. The branches (in the MNA sense) are treated similarly to nodes.
+ 
+The MNA matrix entries are accessed from the Element using the A_g(), A_b(), A_c() and A_d() functions for the g, b, c, and d submatrices respectively. The current/voltage vector b is accessed similarly via b_i() and b_v().</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:TIP</title>
+    <id>53</id>
+    <revision>
+      <id>113</id>
+      <timestamp>2010-02-08T21:10:56Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== Flowchart ==
+
+A flowchart is probably the best place to start a new design. In the top left of the diagram there is a picture of the PIC chip. This shows its initial settings, and is not part of the flowchart itself. You can change these initial settings by clicking on each pin of the PIC to turn it on or off. Clicking and dragging left or right will set it to be an input or an output. Flowcharts need a start and end which you can drag in from the flow part sidebar. You can then drag in any of the other flowchart actions and connect them together. Dragging in a subroutine adds a large diagram item into which you can put other items.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Index:ToDo/HOWTO</title>
+    <id>56</id>
+    <revision>
+      <id>119</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">i would like an howto about on how use PIC, in   particular how simulate a z80 with SDCC.   thanks!</text>
+    </revision>
+  </page>
+  <page>
+    <title>Installing by Source</title>
+    <id>59</id>
+    <revision>
+      <id>125</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">{{Stub}}
+Error in gpsimprocessor.cpp
+During compilation I have encountered this error in gpsimprocessor.cpp:
+
+ gpsimprocessor.cpp: In constructor `RegisterInfo::RegisterInfo(Register*)':
+ gpsimprocessor.cpp:813: error: no match for 'operator=' in '
+    this-&gt;RegisterInfo::m_name =
+    (*(this-&gt;RegisterInfo::m_pRegister-&gt;Register::_vptr.gpsimObject +
+    160))(this-&gt;RegisterInfo::m_pRegister)'
+ /usr/lib/qt/include/qstring.h:413: error: candidates are: QString&amp;
+    QString::operator=(const QString&amp;)
+ /usr/lib/qt/include/qstring.h:414: error:                 QString&amp;
+    QString::operator=(const char*)
+ /usr/lib/qt/include/qstring.h:418: error:                 QString&amp;
+    QString::operator=(const QCString&amp;)
+ /usr/lib/qt/include/qstring.h:868: error:                 QString&amp;
+    QString::operator=(QChar)
+ /usr/lib/qt/include/qstring.h:871: error:                 QString&amp;
+    QString::operator=(char)
+ make[4]: *** [gpsimprocessor.lo] Error 1
+
+
+I change the line 813 of gpsimprocessor.cpp
+from:
+
+ m_name =  m_pRegister-&gt;baseName();
+
+
+to:
+
+ m_name = (const QString&amp;) m_pRegister-&gt;baseName();
+
+
+
+now gpsimprocessor.cpp compile with success.
+
+Error in itemgroup.cpp
+During compilation I have encountered this error in itemgroup.cpp:
+
+ itemgroup.cpp: In member function `void ItemGroup::slotDistributeHorizontally()
+    ':
+ itemgroup.cpp:239: error: ISO C++ forbids declaration of `multimap' with no
+    type
+ itemgroup.cpp:239: error: template-id `multimap&lt;double, Item*&gt;' used as a
+    declarator
+ itemgroup.cpp:239: error: parse error before `;' token
+ itemgroup.cpp:241: error: `DIMap' undeclared (first use this function)
+ itemgroup.cpp:241: error: (Each undeclared identifier is reported only once for
+    each function it appears in.)
+ itemgroup.cpp:244: error: `ranked' undeclared (first use this function)
+ itemgroup.cpp:244: error: `make_pair' undeclared in namespace `std'
+ itemgroup.cpp:249: error: ISO C++ forbids declaration of `DIMap' with no type
+ itemgroup.cpp:249: error: uninitialized const `DIMap'
+ itemgroup.cpp:249: error: parse error before `::' token
+ itemgroup.cpp:250: error: parse error before `::' token
+ itemgroup.cpp:250: error: name lookup of `it' changed for new ISO `for' scoping
+ itemgroup.cpp:243: error:   using obsolete binding at `it'
+ itemgroup.cpp:250: error: `rankedEnd' undeclared (first use this function)
+ itemgroup.cpp:252: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:263: error: parse error before `::' token
+ itemgroup.cpp:265: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:265: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:265: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:268: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:249: warning: unused variable `const int DIMap'
+ itemgroup.cpp: In member function `void ItemGroup::slotDistributeVertically()':
+ itemgroup.cpp:285: error: ISO C++ forbids declaration of `multimap' with no
+    type
+ itemgroup.cpp:285: error: template-id `multimap&lt;double, Item*&gt;' used as a
+    declarator
+ itemgroup.cpp:285: error: parse error before `;' token
+ itemgroup.cpp:290: error: `make_pair' undeclared in namespace `std'
+ itemgroup.cpp:295: error: ISO C++ forbids declaration of `DIMap' with no type
+ itemgroup.cpp:295: error: uninitialized const `DIMap'
+ itemgroup.cpp:295: error: parse error before `::' token
+ itemgroup.cpp:296: error: parse error before `::' token
+ itemgroup.cpp:296: error: name lookup of `it' changed for new ISO `for' scoping
+ itemgroup.cpp:289: error:   using obsolete binding at `it'
+ itemgroup.cpp:298: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:309: error: parse error before `::' token
+ itemgroup.cpp:311: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:311: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:311: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:314: error: base operand of `-&gt;' has non-pointer type `
+    QValueListIterator&lt;GuardedItem&gt;'
+ itemgroup.cpp:295: warning: unused variable `const int DIMap'
+ make[3]: *** [itemgroup.o] Error 1
+
+
+I haven't found a solution yet</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Features</title>
+    <id>62</id>
+    <revision>
+      <id>131</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">[[Image:Ktechlab.png|thumb|right|KTechLab Icon.]]
+This page lists the major features of KTechLab.
+
+== Main Window==
+
+[[Image:MainWindow.png|thumb|right|KTechLab main window.]]KTechLab uses the KMDI interface, familiar to users of Kate or KDevelop, it features a central working canvas between sidebars as shown in the picture on the left. The layout can be changed but this seems to cause problems and KMDI seems the most usable.
+
+== Diagrams ==
+Circuit diagrams (or captures), flowcharts and code (c or assembly) are displayed as tabs above the design canvas in the main window. Diagrams are saved as XML files using a custom language and a .flowcode or .circuit file extention. Diagrams and code can be grouped together into projects which are stored in a .ktechlab file (a file pointing to the grouped code and diagrams).
+
+=== Flowcharts ===
+
+Flowcharts are usefull for defining the control flow of an algorithm to be run in a programable integrated circuit (PIC).Flow blocks for variable definition, loop creation, some arithmetical operations,and many others are available.
+
+=== Circuit Diagrams ===
+
+Analog or digital circuits can be drawn and simulated &quot;on the fly&quot; while they are been built and measurements such as the branch current or a node voltage can be displayed by hovering over the circuit with the mouse.
+
+== Electrical Components Sidebar ==
+
+To the side of the canvas, the electrical components and flow blocks sidebars can be found. The components can be dragged and dropped onto circuit or flow chart diagrams. It is usually best to keep this left hand sidebar open at all times while working, you can do this by clicking on the “Overlap” button (square icon) at the top of the sidebar. 
+
+== Item Sidebar ==
+
+On the right hand side, there is an Item sidebar which provides information and allows for the properties of the currently selected item in the diagram to be modified.
+There is also a context help sidebar which provides a helpful description of the currently selected item. Open source applications are criticized for their lack of documentation, this is why KTechLab strives to provide the users with large amounts of information.</text>
+    </revision>
+  </page>
+  <page>
+    <title>KTechLab Wiki:Irc</title>
+    <id>65</id>
+    <revision>
+      <id>137</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve" />
+    </revision>
+  </page>
+  <page>
+    <title>Loops</title>
+    <id>68</id>
+    <revision>
+      <id>143</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;ul&gt;
+&lt;li&gt;Goto&lt;/li&gt;
+  label:
+  {
+  statement 1
+  statement 2
+  statement 3
+  ..................
+  statement n
+  }
+  goto label
+&lt;li&gt;For&lt;/li&gt;
+The for loop can execute a block of code for a fixed or given number of times. Its syntax is as follows.
+  for initialization to test conditions
+  {
+  block of code
+  }
+  The above loop will execute until the test condition fails.
+&lt;li&gt;While&lt;/li&gt;
+The while loop is used to execute a block of code as long as some condition is true. If the condition  is false 
+from the start the block of code is not executed at all. The while loop tests the condition  before it’s executed 
+so sometimes the loop may never be executed if initially the condition is not met. Its syntax is as follows.
+  while condition
+  {
+  block of statements executed if condition is true
+  }
+&lt;li&gt;Repeat&lt;/li&gt;
+The do loop also executes a block of code as long as a condition is satisfied. The difference
+between a ”repeat ...until” loop and a ”while ” loop is that the while loop tests its condition
+before execution of the contents of the loop begins; the ”repeat” loop tests its condition after it’s
+been executed at least once. As noted above, if the test condition is false as the while loop is
+entered the block of code is never executed. Since the condition is tested at the bottom of a repeat
+loop, its block of code is always executed at least once.Its syntax is as follows.
+  repeat
+  {
+   block of statements to be executed until the condition is true
+  }
+  until condition
+
+&lt;/ul&gt;</text>
+    </revision>
+  </page>
+  <page>
+    <title>Microbe</title>
+    <id>70</id>
+    <revision>
+      <id>149</id>
+      <timestamp>2010-02-08T21:10:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">Microbe is a simple language which helps to program the microcontroller easily. Presently the microbe supports PIC 16F84, 16F628, 16F627 and 16F877.The language constructs are given in the next section.</text>
+    </revision>
+  </page>
+  <page>
+    <title>More Programs</title>
+    <id>73</id>
+    <revision>
+      <id>155</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">==Draw a flowcode to display the binary equilavent of numbers from Zero to Nine==
+Unlike the decimal system, only two digits 0, 1 suffice to represent a number in the binary system. The binary  ystem plays a crucial role in computer science and technology. The first 20 numbers in the binary notation are : 1, 10, 11, 100, 101, 110, 111, 1000, 1001, 1010, 1011, 1100, 1101, 1110, 1111, 10000, 10001, 10010, 10011 and 10100, the origin of which may be better understood if they are re-written in the following way:
+&lt;center&gt;
+&lt;table border=&quot;1&quot;&gt;  
+&lt;tr&gt;
+&lt;td&gt; 1: 00001 &lt;/td&gt;  
+&lt;td&gt; 11: 01011 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 2: 00010 &lt;/td&gt;  
+&lt;td&gt; 12: 01100 &lt;/td&gt;  
+&lt;/tr&gt;  
+&lt;tr&gt;
+&lt;td&gt; 3: 00011 &lt;/td&gt; 
+&lt;td&gt; 13: 01101 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 4: 00100 &lt;/td&gt; 
+&lt;td&gt; 14: 01110 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 5: 00101 &lt;/td&gt;   
+&lt;td&gt; 15: 01111 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 6: 00110 &lt;/td&gt;  
+&lt;td&gt; 16: 10000 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 7: 00111 &lt;/td&gt;   
+&lt;td&gt; 17: 10001 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 8: 01000 &lt;/td&gt;  
+&lt;td&gt; 18: 10010 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 9: 01001 &lt;/td&gt;  
+&lt;td&gt; 19: 10011 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;tr&gt;
+&lt;td&gt; 10: 01010 &lt;/td&gt;  
+&lt;td&gt; 20: 10100 &lt;/td&gt;  
+&lt;/tr&gt; 
+&lt;/table&gt;
+&lt;/center&gt;
+
+In the case of digital circuit a high voltage level, for example 5v is represented by ‘1’ and low voltage level in most case represented by ‘0’ volt.
+
+First we have to choose the ports: Here i am choosing PORTB. Since this is an eight bit port, the command PORTB=1 is equilavent to writing 00000001 to PORTB, ie the decimal number is converted to binary and then writen to the port.So the maximum possible number which can be writen to the PORTB is 11111111 = 255. Similarly in the case of PORTA(5 bit) the maximum number which can be writen to the port is 11111=31. Set PORTB pin as OUTPUT,and draw the flowcode as given below.
+
+&lt;CENTER&gt;[[Image:bcddecoder.png|300px]]&lt;/CENTER&gt;
+
+In this case we are using a for loop. The loop will execute until the value of x becomes nine. when x
+becomes greater than nine then loop will exit. Circuit is given below,
+
+&lt;CENTER&gt;[[Image:bcddecodercircuit.png|400px]]&lt;/CENTER&gt;
+
+==Program to drive a dc motor to the left or right depending on whether PORTA,0 is high or low.==
+
+A D.C motor can be made to rotate to the left or right by changing the polarity of the d.c supply.Select two pins of PORTB as outputs and PORTA,0 pin as input. When the input is high,set PORTB,0 pin as high and PORTB,1 pin as low and vice versa.
+
+&lt;CENTER&gt;[[Image:drivemotor.png|300px]]&lt;/CENTER&gt;
+
+Since the d.c motors consume large current, we have to use a separate transistor circuit to drive the motor. Circuit is given below.
+
+&lt;CENTER&gt;[[Image:drivemotorcircuit.png|400px]]&lt;/CENTER&gt;
+
+When RB0 is high transistor T2 and T3 conduct; current path is battery → T2 → motor → T1 and gound. when RB1 is high transistor T1 and T4 conducts; current path is battery → T1 → motor →T4 and gound. Doide’s protect the transistor from back E.M.F.
+==Design a counter using Microcontroller(counts from 0 to 9)==
+
+Input PORTA,0 pin is selected as input and PORTB as output.
+
+&lt;b&gt;Program logic&lt;/b&gt;: Declare two variables count and change. When RA0 is high count increases by one (count=count+1 ). Otherwise there is no increment. Consider the input source as square wave generator with a frequency of 1 KHz. The output willbe high for 500 millisec but the microcontroller operates at a frequency of 4MHz count will increase more than ones during a single pulse. First we check if change is zero if it is count is increase by one and change is set to one. The variable change become zero only when the clock become low. See the flowcode below.
+
+&lt;CENTER&gt;[[Image:counter_mic.png|300px]]&lt;/CENTER&gt;
+
+Circuit for simulation
+
+&lt;CENTER&gt;[[Image:countercircuit.png|400px]]&lt;/CENTER&gt;
+
+Practical cases replace the clock and include appropriate circuits, sample circuit below. The led light is cut the output will go high. We can use this circuit for counting number of persons entering the room etc.
+
+&lt;CENTER&gt;[[Image:pulsecircuit.png|500px]]&lt;/CENTER&gt;
+
+Components required IC LM 358, LDR, LED(red), Resistance(100k, 47k, 10k, 330 ohm and 220 ohm), preset(100k-2) and Capacitor(470 nF).</text>
+    </revision>
+  </page>
+  <page>
+    <title>News:Jason Lucas has revived the KTechLab Project</title>
+    <id>75</id>
+    <revision>
+      <id>159</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">KTechLab has been abandoned for quite some time now, and most of us were wondering if this was the end. Thanks to Jason Lucas It's back! We now have the sourceforge project back along with the SVN repository. Jason will also be setting up the KTechLab Home Page in his spare time ;) Now we just need some dedicated Developers, Documentation Writers, and web maintainers to help carry the project on. Let's all do our best!</text>
+    </revision>
+  </page>
+  <page>
+    <title>Parallel Port Class</title>
+    <id>78</id>
+    <revision>
+      <id>165</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== ParallelPort Class Reference ==
+ #include &lt;port.h&gt;
+
+ Inheritance diagram for ParallelPort:
+ List of all members.
+
+
+ Public Types
+ enum  	Pin {
+   PIN02 = 1 &lt;&lt; 0, PIN03 = 1 &lt;&lt; 1, PIN04 = 1 &lt;&lt; 2, PIN05 = 1 &lt;&lt; 3,
+    PIN06 = 1 &lt;&lt; 4, PIN07 = 1 &lt;&lt; 5, PIN08 = 1 &lt;&lt; 6, PIN09 = 1 &lt;&lt; 7,
+    DATA_PINS, PIN15 = 1 &lt;&lt; 11, PIN13 = 1 &lt;&lt; 12, PIN12 = 1 &lt;&lt; 13,
+   PIN10 = 1 &lt;&lt; 14, PIN11 = 1 &lt;&lt; 15, STATUS_PINS = PIN15 | PIN13 | PIN12 | PIN10 | PIN11, PIN01 = 1 &lt;&lt; 16,
+   PIN14 = 1 &lt;&lt; 17, PIN16 = 1 &lt;&lt; 18, PIN17 = 1 &lt;&lt; 19, CONTROL_PINS = PIN01 | PIN14 | PIN16 | PIN17
+ }
+ enum  	Register { Data = 0, Status = 1, Control = 2 }
+ enum  	Direction { Input = 0, Output = 1 }
+
+ Public Member Functions
+  	ParallelPort ()
+  	~ParallelPort ()
+ bool 	openPort (const QString &amp;port)
+ void 	closePort ()
+ void 	setPinState (int pins, bool state)
+ int 	pinState (int pins)
+ void 	setDataState (uchar pins, bool state)
+ void 	setControlState (uchar pins, bool state)
+ uchar 	readFromRegister (Register reg)
+ void 	writeToData (uchar value)
+ void 	writeToControl (uchar value)
+ void 	setDataDirection (Direction dir)
+ void 	setControlDirection (int pins, Direction dir)
+
+ Static Public Member Functions
+ static ProbeResult 	probe (const QString &amp;port)
+ static QStringList 	ports (unsigned probeResult)
+
+ Protected Member Functions
+ void 	writeToRegister (Register reg, uchar value)
+ void 	reset ()
+
+ Protected Attributes
+ uchar 	m_reg [3]
+ int 	m_inputPins
+ 	Mask of the pins that are currently set as input.
+ int 	m_outputPins
+ 	Mask of the pins that are currently set as output.
+ int 	m_file
+ 	File descriptor for the port.
+ Detailed Description
+ Abstraction for a parallel port, allowing control over individual pins. Based loosely on code in the parapin project; see  http://parapin.sf.net
+
+ Author:
+    David Saxton
+
+ Definition at line 104 of file port.h.
+ Member Enumeration Documentation
+
+ enum ParallelPort::Direction
+  	
+
+ For setting the direction of the Data register or the Control pins.
+
+ Definition at line 156 of file port.h.
+ Member Function Documentation
+
+ void ParallelPort::closePort 	(  	
+         )  	
+  	
+
+ Closes any currently open port.
+
+ Definition at line 495 of file port.cpp.
+
+ References m_file.
+
+ Referenced by ParallelPortComponent::initPort().
+
+ bool ParallelPort::openPort 	(  	const QString &amp;  	port 	 )  	
+  	
+
+ Opens the given port.
+
+ Returns:
+    if the port could be opened.
+
+ Definition at line 467 of file port.cpp.
+
+ References m_file.
+
+ Referenced by ParallelPortComponent::initPort().
+
+ int ParallelPort::pinState 	(  	int  	pins 	 )  	
+          
+
+ Returns:
+    the pin states for the given list of pins.
+
+ Definition at line 302 of file port.cpp.
+
+ References m_inputPins, and readFromRegister().
+
+ QStringList ParallelPort::ports 	(  	unsigned  	probeResult 	 )  	[static]
+  	
+
+ See also:
+    Port::ports
+
+ Reimplemented from Port.
+
+ Definition at line 445 of file port.cpp.
+
+ References probe().
+
+ Referenced by ParallelPortComponent::ParallelPortComponent(), and Port::ports().
+
+ uchar ParallelPort::readFromRegister 	(  	Register  	reg 	 )  	
+  	
+
+ Reads and stores the value in the given reigsters, and returns it.
+
+ Definition at line 351 of file port.cpp.
+
+ References m_file, and m_reg.
+
+ Referenced by pinState(), setControlState(), and setDataState().
+
+ void ParallelPort::setControlDirection 	(  	int  	pins,
+
+	
+        Direction  	dir
+
+        )  	
+  	
+
+ Sets the given pins to the given direction.
+
+ Definition at line 407 of file port.cpp.
+
+ References m_inputPins, m_outputPins, and setControlState().
+
+ void ParallelPort::setControlState 	(  	uchar  	pins,
+
+	
+        bool  	state
+
+        )  	
+  	
+
+ Sets the given pins to the given state in the Control register.
+
+ Definition at line 335 of file port.cpp.
+
+ References readFromRegister(), and writeToControl().
+
+ Referenced by setControlDirection(), and setPinState().
+
+ void ParallelPort::setDataDirection 	(  	Direction  	dir 	 )  	
+  	
+
+ Sets the (input / ouput) direction of the data pins.
+
+ Definition at line 390 of file port.cpp.
+
+ References m_inputPins, m_outputPins, and setPinState().
+
+ void ParallelPort::setDataState 	(  	uchar  	pins,
+
+	
+        bool  	state
+
+        )  	
+  	
+
+ Sets the given pins to the given state in the Data register.
+
+ Definition at line 322 of file port.cpp.
+
+ References readFromRegister(), and writeToData().
+
+ Referenced by setPinState().
+
+ void ParallelPort::setPinState 	(  	int  	pins,
+
+	
+        bool  	state
+
+        )  	
+  	
+
+ Parameters:
+
+    	pins 	A list of ParallelPort::Pin OR'd together.
+
+ Definition at line 289 of file port.cpp.
+
+ References m_outputPins, setControlState(), and setDataState().
+
+ Referenced by setDataDirection().
+
+ void ParallelPort::writeToControl 	(  	uchar  	value 	 )  	
+  	
+
+ Write the given value to the Control register (any input pins will be set to one).
+
+ Definition at line 379 of file port.cpp.
+
+ References m_inputPins, and writeToRegister().
+
+ Referenced by ParallelPortComponent::controlCallback(), and setControlState().
+
+ void ParallelPort::writeToData 	(  	uchar  	value 	 )  	
+  	
+
+ Write the given value to the Data register.
+
+ Definition at line 373 of file port.cpp.
+
+ References writeToRegister().
+
+ Referenced by ParallelPortComponent::dataCallback(), and setDataState().
+
+ void ParallelPort::writeToRegister 	(  	Register  	reg,
+
+	
+        uchar  	value
+
+        )  	[protected]
+  	
+
+ Writes the value to the given register.
+
+ Definition at line 363 of file port.cpp.
+
+ References m_file, and m_reg.
+
+ Referenced by writeToControl(), and writeToData().
+ The documentation for this class was generated from the following files:
+
+    * port.h
+    * port.cpp</text>
+    </revision>
+  </page>
+  <page>
+    <title>Small Device C Compiler</title>
+    <id>81</id>
+    <revision>
+      <id>171</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">&lt;b&gt;[http://sdcc.sourceforge.net/ SDCC]&lt;/b&gt; (Small Device C Compiler) is free open source, retargettable, optimizing ANSI-C compiler by Sandeep Dutta designed for 8 bit Microprocessors. The current version targets Intel MCS51 based Microprocessors (8031, 8032, 8051, 8052, etc.), Dallas DS80C390 variants, Freescale (formerly Motorola) HC08 and Zilog Z80 based MCUs. It can be retargeted for other microprocessors, support for Microchip PIC, Atmel AVR is under development. The entire source code for the compiler is distributed under GPL. SDCC uses ASXXXX and ASLINK,an open source retargetable assembler and linker. SDCC has extensive language extensions suitable for utilizing various microcontrollers and underlying hardware effectively.
+If you have some basic ideas about C programming it is easy to program the microcontroller using SDCC.Let us discuss about a small program to read data from PORTA and output it on PORTB.
+ /∗ Define processor and include header file. ∗/
+ define 16f84
+ include”pic/pic16f84.h”
+ int x;
+ void main(void)
+ {
+       TRISA =0x1F;
+       TRISB =0x00;
+       while(1)
+       {
+             x=PORTA;
+             PORTB = x;
+       }
+ }
+To compile the program use command sdcc -mpic14 -p16f84 filename.c. This will generate asm,hex and many releated code.To simulate this program using ktechlab double click on the pic and upload the program filename.cod.</text>
+    </revision>
+  </page>
+  <page>
+    <title>THE KTL HANDBOOK</title>
+    <id>84</id>
+    <revision>
+      <id>177</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">== TABLE OF CONTENTS ==
+
+*[[Preface]]
+*[[Authors]]
+*[[Whats KTechLab]]
+*[[Downloading &amp; Installing]]
+*[[The IDE]]
+*[[Documentation]]
+*[[Reference]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>User entered bugs</title>
+    <id>87</id>
+    <revision>
+      <id>183</id>
+      <timestamp>2010-02-08T21:10:58Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <minor/>
+      <comment>1 revision:&amp;#32;old ktechlab wiki, 2008 sept</comment>
+      <text xml:space="preserve">To the wiki admins: Please do not delete this page. I believe the wiki of this project needs a bugs section.
+
+== User Entered Bugs ==
+
+=== Crash clock signal 100 µS ===
+KTechLab crashes w/o any error message when trying to set the clock signal's high / low time to 100 µS.
+
+=== Wires gone ===
+KTechLab eats my wires when undoing. --[[User:Xoneca|xOneca]] 00:17, 27 November 2007 (CST)
+
+=== Crash when right clicking ===
+KTechLab sometimes crashes when right cliching a component or nothing.
+
+'''Backtrace:'''
+ Comprobación de la configuración del sistema en el arranque deshabilitado.
+ 
+ �[?1034hUsing host libthread_db library &quot;/lib/libthread_db.so.1&quot;.
+ [Thread debugging using libthread_db enabled]
+ [New Thread 0xb5de86d0 (LWP 23182)]
+ [KCrash handler]
+ #6  0xb6eed45f in KXMLGUI::ActionList::unplug ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #7  0xb6f8cb0c in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #8  0xb6f8cc46 in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #9  0xb6f8cc85 in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #10 0xb6f97fe7 in KXMLGUIFactory::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #11 0xb6f983a9 in KXMLGUIClient::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #12 0x08105e10 in ItemDocument::canvasRightClick ()
+ #13 0x080c4cd2 in CMRightClick::mousePressedInitial ()
+ #14 0x080cbeba in CMManager::mousePressEvent ()
+ #15 0x080fcab1 in ItemView::contentsMousePressEvent ()
+ #16 0xb6732711 in QScrollView::viewportMousePressEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #17 0xb672faa6 in QScrollView::eventFilter ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #18 0xb661d0cc in QObject::activate_filters ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #19 0xb661d13b in QObject::event () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #20 0xb66565cc in QWidget::event () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #21 0xb65bf0ac in QApplication::internalNotify ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #22 0xb65bffd3 in QApplication::notify () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #23 0xb6cf3ee2 in KApplication::notify () from /opt/kde3/lib/libkdecore.so.4
+ #24 0xb655e4fa in QETWidget::translateMouseEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #25 0xb655d2c6 in QApplication::x11ProcessEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #26 0xb656e070 in QEventLoop::processEvents ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #27 0xb65d5c30 in QEventLoop::enterLoop () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #28 0xb65d5ac6 in QEventLoop::exec () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #29 0xb65bec1f in QApplication::exec () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #30 0x082e1ceb in main ()
+
+--[[User:Xoneca|xOneca]] 15:49, 2 December 2007 (CST)</text>
+    </revision>
+  </page>
+</mediawiki>

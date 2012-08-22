@@ -1,0 +1,18 @@
+[[Category:Email]]
+{{Wiki Manual}}
+gentoo-wiki.com now has 2 mailing lists
+
+== Users Mailing List ==
+This is the mailing list most people will want to subscribe to, discuss tips articles and anything else. Anything goes related to KTechLab. Send an empty email to the following email address to subscribe.
+
+'''Subscribe:''' [mailto:users-subscribe@.com users-subscribe@.com]
+
+After subscribing, send your messages to [mailto:users@.com users@.com]
+
+== Archives ==
+Archives of the Gentoo-Wiki mailing lists are being made available at http://.com/
+Any issues with the archives should be sent to [[User:Kitchen|Kitchen]]
+== Also ==
+
+* All announcements will be posted to both mailing lists.
+* only subscribers may post to the list.

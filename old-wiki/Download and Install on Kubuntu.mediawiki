@@ -1,0 +1,31 @@
+==Overview==
+This guide describes how to install KtechLab (KTL) on Kubuntu linux using Adept.
+__TOC__
+==Installing KTL==
+Downloading and installing KTL is very simple in the Kubuntu OS.
+
+*Open Adept manager by clicking on K Menu-> System -> Adept Manager.
+
+*Type ''ktech'' or ''ktechlab'' in the search field as shown in the picture below so to filter undesired packages.
+
+[[Image:Adept_ktech.png]]
+
+*Click on the blue arrow ">" on the left of the package name. This should result in a screen as depicted below.
+
+[[Image:Adept_ktech1.png]]
+
+*Click on the "Request Install" button. Then, click on "Apply Changes" button [[Image:Apply_changes.png]] in the toolbar. Now sit back and watch: Ktechlab will be downloaded and installed to the computer as shown below.
+
+[[Image:Ktech_installing.png]]
+
+*After installation is complete, goto K menu -> Edutainment -> Science -> Ketechlab to launch KTL.
+
+[[Image:Ktech_installed1.png]]
+
+*KTL will then open and sould look like the picture below the first time it runs.
+
+[[Image:Ktl_firstlook.png]]
+
+'''Note:''' Universe repositories should be enabled for this method to work.
+==Conclusion==
+Enjoy working with KTL. We, the KTL team, will make sure to add lots of improvements in the future.

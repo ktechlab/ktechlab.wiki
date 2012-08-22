@@ -1,0 +1,13 @@
+== Analogic ==
+
+== Digital ==
+
+=== Combinational ===
+#Get a system that displayed the largest of two sets of 4 bits (nibbles). Download [[Media:Combinational-01.circuit|solution]].
+#Implement the fuction F(A,B,C,D) = Σ<sub>4</sub>(0,5,6,7,11,12,13) using a 8-to-1 mux. Download [[Media:Combinational-02.circuit|solution]].
+
+=== Sequential ===
+#Design a system that displays cyclically the following sequence: 0 1 2 3 4 5 4 3 2 1 0 1 2 3 4 5 4 3 ... Download [[Media:Sequential-01.circuit|solution]].
+
+== PIC ==
+#We want a program that shows by 4 LSB of the PB the denied the value created by the 4 LSB of the PA. Download [[Media:pic_01.circuit| circuit solution]] and [[Media:pic_01-asm.circuit|program solution]].

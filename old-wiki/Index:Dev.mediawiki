@@ -1,0 +1,21 @@
+{|style="width:100%"
+|style="width:48px;"|{{Click || image=general.png | link=DEVEL:Feature Request | width=48px | height=48px }} 
+|'''[[DEVEL:Feature Request|Feature Request]]''' <br/> Post a General Features Request
+|style="width:48px;"|{{Click || image=mp_usability.png | link=DEVEL:Usability_and_Appearance | width=48px | height=48px }} 
+|'''[[DEVEL:Usability and Appearance|Usability_and_Appearance]]''' <br/> Submit Your Ideas Here
+|-
+|style="width:48px;"|{{Click || image=translation.png | link=Index:Translation | width=48px | height=48px }} 
+|'''[[Index:Translation|Translation]]''' <br/> Translating Ktechlab
+|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[[Index:Wiki_Editing|Wiki_Editing]]''' <br/> Tips to edit the wiki
+|-
+|style="width:48px;"|{{Click || image=mp_man.png | link=Index:Wiki_Editing | width=48px | height=48px }} 
+|'''[http://www.ktechlab.org/doxygen/index.html Doxygen]''' <br/> Doxygen
+|style="width:48px;"|{{Click || image=mp_tips.png | link=DEVEL:Important API Classes | width=48px | height=48px }} 
+|'''[[DEVEL:Important API Classes|Important API Classes]]''' <br/> A few KTechLab API Definitions
+|}
+
+
+== Related pages ==
+
+[[Parallel Port Class]]

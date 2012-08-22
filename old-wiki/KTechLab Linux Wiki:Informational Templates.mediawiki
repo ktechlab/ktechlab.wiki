@@ -1,0 +1,174 @@
+{{Template Lists}}
+== Introduction ==
+Informational Templates are ones that provide some information to the user about what is happening to the article or what is planned to happen
+
+== Listing ==
+=== Headers ===
+'' Items that tell users if someting is wrong with the article or if it is incomplete
+<table border="1" cellpadding="2" width="100%" cellspacing="0">	 
+<tr>	 
+<td>[[Template:Under Development]]	 
+{{Under Development| [[User:Thrasher]] | a more complete article about X}}
+</td>	 
+<td>	 
+<nowiki>
+{{Under Development|~~~|a more complete article about X}}
+</nowiki>	 
+</td>	 
+</tr>	
+
+</table>
+
+=== Footers ===
+''General items to put at the bottom of a page''
+<table border="1" cellpadding="2" width="100%" cellspacing="0">	 
+<tr>	 
+<th>What it looks like</th>	 
+<th>What you type</th>	 
+</tr>	 
+	 
+	 
+<tr>	 
+<td>[[Template:Discussion]]	 
+{{Discussion}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Discussion}}	 
+</nowiki>	 
+</td>	 
+</tr>	 
+
+
+<tr>	 
+<td>[[Template:Stub]]	 
+{{Stub}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Stub}}	 
+</nowiki>	 
+</td>	 
+</tr>	
+
+</table>
+
+=== Infoboxes ===
+''Requests and informational boxes to place on pages''
+<table border="1" cellpadding="2" width="100%" cellspacing="0">	 
+<tr>	 
+<th>What it looks like</th>	 
+<th>What you type</th>	 
+</tr>	 
+	  
+<tr>	 
+<td>[[Template:Wikify]]
+{{Wikify}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Wikify}}
+</nowiki>	 
+</td>	 
+</tr>	 
+
+<tr>	 
+<td>[[Template:Cleanup]]
+{{Cleanup}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Cleanup}}	 
+</nowiki>	 
+</td>	 
+</tr>	
+
+<tr>	 
+<td>[[Template:Delete]]
+{{Delete|this page is a duplicate}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Delete|this page is a duplicate}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:Split]]
+{{split}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{split}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:Split_for_index]]
+{{split for index|index:index}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{split for index|index:index}}	  
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:Merge]]
+{{Merge|[[page1]], [[page2]]}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{Merge|[[page1]], [[page2]]}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:MergeFrom]]
+{{MergeFrom|[[page]]}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{MergeFrom|[[page]]}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:MergeTo]]
+{{MergeTo|[[page]]}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{MergeTo|[[page]]}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>	 
+<td>[[Template:reqimage]]
+{{reqimage}}	 
+</td>	 
+<td>	 
+<nowiki>	 
+{{reqimage}}	 
+</nowiki>	 
+</td>	 
+</tr>
+
+<tr>
+<td>[[Template:catredir]]
+{{catredir}}
+</td>
+<td>
+<nowiki>
+{{catredir|New category}}
+</nowiki>
+</td>
+</tr>
+
+</table>

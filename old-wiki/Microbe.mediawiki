@@ -1,0 +1,1 @@
+Microbe is a simple language which helps to program the microcontroller easily. Presently the microbe supports PIC 16F84, 16F628, 16F627 and 16F877.The language constructs are given in the next section.

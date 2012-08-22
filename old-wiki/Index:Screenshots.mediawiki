@@ -1,0 +1,3 @@
+== 2007-05-12 ==
+This is a shot of the development version, showing modifications to the scope area, level readings, and time stamps on the vertical marks.
+[[Image:Screenshot.png]]

@@ -1,0 +1,5 @@
+<CENTER>[[Image:basic_circuit.png|550px]]</CENTER>
+
+The above figure shows the basic circuit diagram of a PIC microcontroller(for any Pic series). A 4Mhz
+crystal is connected to the pin OSC 1 and OSC 2. MCLR is connected to the +5 volt supply through
+a 10 K Ohm resistance.

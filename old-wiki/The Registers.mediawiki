@@ -1,0 +1,75 @@
+<CENTER>[[Image:registerdiagram_pic84.png|300px]]</CENTER>
+
+First thing you will notice is that it is split into two - Bank 0 and Bank 1. Bank 1 is used to control the actual operation of the PIC, for example to tell the PIC which bits of Port A are input and which are output. Bank 0 is used to manipulate the data. An example is as follows: Let us say we want to make one bit on Port A high. First we need to go to Bank 1 to set the particular bit, or pin, on Port A as an output. We then come back to Bank 0 and send a logic 1 (bit 1) to that pin. 
+The most common registers in Bank 1 we are going to use are STATUS, TRISA and TRISB. The first allows us to come back to Bank 0, TRISA allows us to select which pins on Port A are output and which are input, TRISB allows us to select which pins on Port B are output and which are input. The SELECT register in Bank 0 allows us to switch to Bank 1. Let us take a closer look at these three registers,
+==Status==
+To change from Bank 0 to Bank 1 we tell the STAUS register. We do this by setting bit 5 of the STATUS register to 1. To switch back to Bank 0, we set bit 5 of the STATUS register to 0.
+==TRISA and TRISB==
+These are located at addresses 85h and 86h respectively. To program a pin to be an output or an input, we simply send a 0 or a 1 to the relevant bit in the register. Now, this can either be done in binary, or hex. I personally use both, as the binary does help visualize the port. If you are not conversant with converting from binary to hex and vice versa, then use a scientific calculator.
+So, on Port A we have 5 pins, and hence 5 bits. If I wanted to set one of the pins to input, I send a 1 to the relevant bit If I wanted to set one of the pins to an output, I set the relevant bit to 0. The bits are arranges in exactly the same way as the pins, in other words bit 0 is RA0, bit 1 is RA1, bit 2 is RA2 and so on. Lets take an example. If I wanted to set RA0, RA3 and RA4 as outputs, and RA1 and RA2 as inputs, I send this: 00110 (06h). Note that bit zero is on the right, as shown:
+
+<center>
+<table border="1">  
+<tr>  
+<td> PORTA Pins </td>  
+<td> RA4 </td> 
+<td> RA3 </td>
+<td> RA2 </td>
+<td> RA1 </td>
+<td> RA0 </td>
+</tr>  
+<tr>  
+<td> Bit Number </td>  
+<td> 4 </td> 
+<td> 3 </td>
+<td> 2 </td>
+<td> 1 </td>
+<td> 0 </td>
+</tr>  
+<tr>  
+<td> Binary </td>  
+<td> 0 </td> 
+<td> 0 </td>
+<td> 1 </td>
+<td> 1 </td>
+<td> 1 </td>
+</tr> 
+</table>
+</center>
+
+The same goes for TRISB
+
+<center>
+<table border="1">  
+<tr>  
+<td> PORTB Pins </td>  
+<td> RB7 </td> 
+<td> RB6 </td>
+<td> RB5 </td> 
+<td> RB4 </td>
+<td> RB3 </td>
+<td> RB2 </td>
+<td> RB1 </td>
+<td> RB0 </td>
+</tr>  
+<tr>  
+<td> Bit Number </td>  
+<td> 7 </td> 
+<td> 6 </td>
+<td> 5 </td>
+<td> 4 </td> 
+<td> 3 </td>
+<td> 2 </td>
+<td> 1 </td>
+<td> 0 </td>
+</tr>  
+</table>
+</center>
+
+==PORTA and PORTB==
+
+To send one of our output pins high, we simply send a 1 to the corresponding bit in our PORTA or PORTB register. The same format follows as for the TRISA and TRISB registers. To read if a pin is high or low on our port pins, we can perform a check to see if the particular corresponding bit is set to high (1) or set to low (0). Before I give an example code, I need to explain just two more register w and f.
+
+==W==
+
+The W register is a general register in which you can put any value that you wish. Once you have assigned a value to W, you can add it to another value, or move it. If you assign another value to W, its contents are overwritten.

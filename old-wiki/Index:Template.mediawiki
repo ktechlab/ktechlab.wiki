@@ -1,0 +1,20 @@
+{{Wiki Manual}}
+== What is a Template? ==
+A template is a piece of preformatted [[Wikipedia:Wikitext|wikitext]] for you to use.
+
+== Note ==
+If you use the equals sign (=) inside a template MediaWiki will break the template's output. You will have to surround the equals sign (or the whole block of text, if you have several) with &lt;nowiki&gt; tags like so: <nowiki>{{Commandline|do something&lt;nowiki&gt;your text here = something&lt;/nowiki&gt;}}</nowiki>. This is a technical limitation that you will have to keep in mind while using templates.
+
+This is a listing of all templates available for use:
+
+== Listing ==
+* [[Special:Allpages&from=&namespace=10|All Templates]] -- A listing with all templates without extra information
+* [[KTechLab Linux Wiki:Header Templates]] -- Templates used to prefix articles and provide relevant links pertaining to the current article
+* [[KTechLab Linux Wiki:Text Formatting Templates]] -- Templates to help format your articles
+* [[KTechLab Linux Wiki:Informational Templates]] -- Pieces of information you may want to relay to other readers of an article
+* [[KTechLab Linux Wiki:Discussion and Bugs Templates]] -- Templates for use on the talk pages
+* [[KTechLab Linux Wiki:Awards and Status]] -- Templates for use in giving a user an award or other status
+* [[KTechLab Linux Wiki:Other Templates]] -- Templates that don't fit categorization
+
+== Adding Templates ==
+To add a template please put it in the '''Template:''' name space and add it to this listing.  If you are unsure about how to add/edit a template please refer to [[Help:Templates|the templates help page]].

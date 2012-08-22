@@ -1,0 +1,17 @@
+<b>[http://sdcc.sourceforge.net/ SDCC]</b> (Small Device C Compiler) is free open source, retargettable, optimizing ANSI-C compiler by Sandeep Dutta designed for 8 bit Microprocessors. The current version targets Intel MCS51 based Microprocessors (8031, 8032, 8051, 8052, etc.), Dallas DS80C390 variants, Freescale (formerly Motorola) HC08 and Zilog Z80 based MCUs. It can be retargeted for other microprocessors, support for Microchip PIC, Atmel AVR is under development. The entire source code for the compiler is distributed under GPL. SDCC uses ASXXXX and ASLINK,an open source retargetable assembler and linker. SDCC has extensive language extensions suitable for utilizing various microcontrollers and underlying hardware effectively.
+If you have some basic ideas about C programming it is easy to program the microcontroller using SDCC.Let us discuss about a small program to read data from PORTA and output it on PORTB.
+ /∗ Define processor and include header file. ∗/
+ define 16f84
+ include”pic/pic16f84.h”
+ int x;
+ void main(void)
+ {
+       TRISA =0x1F;
+       TRISB =0x00;
+       while(1)
+       {
+             x=PORTA;
+             PORTB = x;
+       }
+ }
+To compile the program use command sdcc -mpic14 -p16f84 filename.c. This will generate asm,hex and many releated code.To simulate this program using ktechlab double click on the pic and upload the program filename.cod.

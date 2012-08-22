@@ -1,0 +1,60 @@
+To the wiki admins: Please do not delete this page. I believe the wiki of this project needs a bugs section.
+
+== User Entered Bugs ==
+
+=== Crash clock signal 100 µS ===
+KTechLab crashes w/o any error message when trying to set the clock signal's high / low time to 100 µS.
+
+=== Wires gone ===
+KTechLab eats my wires when undoing. --[[User:Xoneca|xOneca]] 00:17, 27 November 2007 (CST)
+
+=== Crash when right clicking ===
+KTechLab sometimes crashes when right cliching a component or nothing.
+
+'''Backtrace:'''
+ Comprobación de la configuración del sistema en el arranque deshabilitado.
+ 
+ �[?1034hUsing host libthread_db library "/lib/libthread_db.so.1".
+ [Thread debugging using libthread_db enabled]
+ [New Thread 0xb5de86d0 (LWP 23182)]
+ [KCrash handler]
+ #6  0xb6eed45f in KXMLGUI::ActionList::unplug ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #7  0xb6f8cb0c in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #8  0xb6f8cc46 in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #9  0xb6f8cc85 in KXMLGUI::ContainerNode::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #10 0xb6f97fe7 in KXMLGUIFactory::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #11 0xb6f983a9 in KXMLGUIClient::unplugActionList ()
+    from /opt/kde3/lib/libkdeui.so.4
+ #12 0x08105e10 in ItemDocument::canvasRightClick ()
+ #13 0x080c4cd2 in CMRightClick::mousePressedInitial ()
+ #14 0x080cbeba in CMManager::mousePressEvent ()
+ #15 0x080fcab1 in ItemView::contentsMousePressEvent ()
+ #16 0xb6732711 in QScrollView::viewportMousePressEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #17 0xb672faa6 in QScrollView::eventFilter ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #18 0xb661d0cc in QObject::activate_filters ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #19 0xb661d13b in QObject::event () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #20 0xb66565cc in QWidget::event () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #21 0xb65bf0ac in QApplication::internalNotify ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #22 0xb65bffd3 in QApplication::notify () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #23 0xb6cf3ee2 in KApplication::notify () from /opt/kde3/lib/libkdecore.so.4
+ #24 0xb655e4fa in QETWidget::translateMouseEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #25 0xb655d2c6 in QApplication::x11ProcessEvent ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #26 0xb656e070 in QEventLoop::processEvents ()
+    from /usr/lib/qt3/lib/libqt-mt.so.3
+ #27 0xb65d5c30 in QEventLoop::enterLoop () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #28 0xb65d5ac6 in QEventLoop::exec () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #29 0xb65bec1f in QApplication::exec () from /usr/lib/qt3/lib/libqt-mt.so.3
+ #30 0x082e1ceb in main ()
+
+--[[User:Xoneca|xOneca]] 15:49, 2 December 2007 (CST)

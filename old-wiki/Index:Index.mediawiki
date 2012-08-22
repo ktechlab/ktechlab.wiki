@@ -1,0 +1,25 @@
+[[Category: Indexes]]
+
+Other [[:Category:Indexes|Indexes]] that may be of use to you when looking for groupings of documents.
+
+== Indexes? ==
+The [[:Category:Indexes|Indexes]] are designed to help provide groups of articles that fit together,  or in the case of the major indexes, we list articles that don't really belong in any particular group.
+
+The other indexes are to allow for more atomic articles; so that information within the wiki is not repeated over and over again
+
+== Major Index Listing ==
+'' Major indexes are those which are listed in the Categories box in the navigation''
+* [[Index:HOWTO|HOWTO Index]]
+** Articles generally prefixed with '''HOWTO''' and containing [[Template:HOWTO Index|<nowiki>{{HOWTO Index}}</nowiki>]]
+* [[Index:TIP|TIP Index]]
+** Articles generally prefixed with '''TIP''' and containing [[Template:TIP Index|<nowiki>{{TIP Index}}</nowiki>]]
+* [[Index:MAN|MAN Index]]
+** Man pages listed on the wiki and are generally prefixed with '''MAN''', containing [[Template:MAN Index|<nowiki>{{MAN Index}}</nowiki>]] and using the <nowiki><man></nowiki> tags
+* [[Index:Hardware|Hardware Index]]
+** Hardware Related Articles generally prefixed with '''HARDWARE''' and containing [[Template:HARDWARE Index|<nowiki>{{HARDWARE Index}}</nowiki>]]
+* [[Index:Security|SECURITY Index]]
+** Articles generally prefixed with '''SECURITY''' and containing [[Template:SECURITY Index|<nowiki>{{SECURITY Index}}</nowiki>]]
+* [[Index:FAQ|FAQ Index]]
+** Articles generally prefixed with '''FAQ''' and containing [[Template:FAQ Index|<nowiki>{{FAQ Index}}</nowiki>]]
+* [[Index:Misc|Misc Index]]
+** Articles that don't really fit anywhere else; these come in many shapes and sizes and may contain [[Template:Misc_Index|<nowiki>{{Misc Index}}</nowiki>]]

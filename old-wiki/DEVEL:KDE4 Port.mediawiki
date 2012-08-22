@@ -1,0 +1,21 @@
+Placeholder page to track my work on porting KTechLab to KDE4.
+
+= Development hints =
+== Plasma-Data-Engines ==
+To provide an interface between our Data-Model and the GUI, there is an abstract class [http://api.kde.org/4.x-api/kdebase-workspace-apidocs/plasma/html/classPlasma_1_1DataEngine.html Plasma::DataEngine]. We have to create DataEngine subclasses for the data, the GUI should have access to.
+
+== Engines we need ==
+* DocumentDataEngine (work started) -- Class to access all kind of documents (i.e. circuits, flow-code,...)
+* SimulationDataEngine (not started yet) -- Class to access all simulator data (i.e. current/voltage,...)
+
+== Engines we have ==
+- none -
+
+= TODO and progress =
+== TODO ==
+* port main window gui
+* create plasma-engines to access data from the simulator
+* create oscilloscope widget, see: [[DEVEL:Feature_Request#Oscilloscope]]
+== Finished ==
+* provide first cmake infrastructure
+* cleanup icons
