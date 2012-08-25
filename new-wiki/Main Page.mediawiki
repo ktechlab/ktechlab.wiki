@@ -79,18 +79,18 @@ To generate a most recent version of the API documentation, run doxygen within t
 
 == Development ==
 
-=== [[Ideas about KDE4 port]] ===
-=== [[Getting the source]] ===
-=== [[Compiling the source]] ===
+=== Ideas about KDE4 port ===
+=== Getting the source ===
+=== Compiling the source ===
 
 [[Coding_with_KDevelop]]
 
-=== [[Usability and appearance]] ===
+=== Usability and appearance ===
 
 === Introduction to the source code ===
 === Main classes ===
 
-=== [[Important API classes]] ===
+=== Important API classes ===
 
 === Coding guidelines ===
 [http://techbase.kde.org/Policies/Library_Documentation_Policy Kde Library Documentation Policy], for Doxygen
