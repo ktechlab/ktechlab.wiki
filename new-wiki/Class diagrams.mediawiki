@@ -1,25 +1,25 @@
-The following class diagrams were created by using [http://bouml.free.fr/ Bouml]. 
+The following class diagrams were created by using [http://bouml.free.fr/ Bouml].
 
 In order to recreate the diagrams, create e new project in Bouml, select from the menu Languages -> C++ Management and default declaration. Then enter Tools -> Reverse C++, and select the ktechlab source directory. After that create new class diagrams and place there the classes of interest.
 
-= ktechlab, document, documentifaces, views, viewifaces = 
+= ktechlab, document, documentifaces, views, viewifaces =
 
-[[File:Architecture-document-ifaces.png|800px]]
+[[Architecture-document-ifaces.png|800px]]
 
-Here are 4 class categories: 
-* Document 
+Here are 4 class categories:
+* Document
 * DocumentIface
-* View 
+* View
 * ViewIface
 hierarchies.
 
 {{Note | (what are these good for?) they seem to be related to kde & dcop }}
 
-From each category there are 5 levels of abstraction: 
-* Document 
+From each category there are 5 levels of abstraction:
+* Document
 * TextDocument
 * ItemDocument
-** ICNDocument 
+** ICNDocument
 *** FlowICNDocument
 **** FlowCodeDocument
 *** CircuitDocument
@@ -31,11 +31,11 @@ From each category there are 5 levels of abstraction:
 
 = Circuit: circuitdocument, *node, connector,*item, component, element =
 
-[[File:Architecturi-circuit-document.png|800px]]
+[[Architecturi-circuit-document.png|800px]]
 
-Relations: 
+Relations:
 * an Item knows about ItemDocument
-* CNItem about ICNDocument 
+* CNItem about ICNDocument
 * Component about CircuitDocument
 
 A Connector connects two Nodes. There are separate connectors for circuits and for flow documents. ECNode is split into JunctionNode and PinNode.
@@ -50,13 +50,13 @@ And Mediawiki doesn't like == in template arguments.
 
 {{Problem | There are no clearly defined abstraction levels: the left side of the diagram looks like a spider’s net }}
 
-[[File:Circuit-node-connector.png]]
+[[Circuit-node-connector.png]]
 
 = Flowdocument: FlowPart, FPNode, FlowCodeDocument, FlowCode =
 
-[[File:Architecture-flowcode-document.png|800px]]
+[[Architecture-flowcode-document.png|800px]]
 
-This diagram is similar to the circuitdocument; the separation of abstraction levels is better. The product of this class structure is the FlowCode; the FlowPart class has a generateMicrobe virtual member. 
+This diagram is similar to the circuitdocument; the separation of abstraction levels is better. The product of this class structure is the FlowCode; the FlowPart class has a generateMicrobe virtual member.
 
- 
-[[File:Flow-node-connector.png]]
+
+[[Flow-node-connector.png]]
