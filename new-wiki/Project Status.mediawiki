@@ -1,0 +1,36 @@
+This page presents the status of the KTechLab project, including the tasks planned and completed for given milestones.
+
+= 0.3.7 =
+
+* depends on Qt3 and KDE3; both being deprecated
+* needs to clarify the multiple input XOR gate functioning
+* randomly crashes
+
+= 0.4 = 
+
+* Qt4 and KDE4 port
+
+== TODO ==
+
+* circuit
+** integrate with simulator
+** probe window
+** signal plots (maybe 0.4.1 ?)
+** new circuit
+** save circuit
+** SVGs for all the components
+* flowcode
+** porting the user interface
+** conversion between flowcode, C, ASM and binarty needs to be fixed; currently the algorithm is unnecessarily complicated
+** PicInfo* classes needs to be simplified -- there are too many of them
+*** try to make the list of supported PICs dynamically generated, in order to match the capabilities of the installed GPSIM
+* microbe
+** testing and documentation
+* simulator
+** port all components of the simulator
+
+== DONE ==
+
+* GUI framework -- based on KDevPlatform
+* basic plugin structure
+* port the simulator core

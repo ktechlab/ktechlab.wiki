@@ -1,0 +1,72 @@
+This section should contain the ideas about KDE4 port, discussed on the mailing list.
+
+= steps to follow =
+== move to kdevplatform ==
+<blockquote>KDevPlatform is a free, opensource set of libraries that can be used as a foundation for IDE-like programs. It is programing-language independent, and is planned to be used by programs like: KDevelop, Quanta, Kile, KTechLab ... etc.</blockquote> (copied from [http://kdevelop.org kdevelop.org]-website)
+
+Since KTechLab already implements it's own classes for project- and document-management (in a similar way KDevPlatform does), the porting should be quite easy. All related classes must implement it's KDevPlatform counterpart. This will remove a lot of code from the KTechLab code-base like DocManager, DocManagerIface and some code from the *Document* classes, that is not related to the specific document-type.
+
+Here is a list of classes that are affected and it's current status of porting:
+{| border="1" cellspacing="0" cellpadding="5"
+! class
+! action
+! status
+! new location
+! comment
+|-
+| colspan="5" align="center" | ''management classes''
+|-
+| DocManager
+| remove
+| WIP
+|-
+| DocManagerIface
+| remove
+| WIP
+|-
+| ProjectManager
+| port
+| WIP
+|-
+| colspan="5" align="center" | ''abstract document classes''
+|-
+| Document
+| port & simplify
+|-
+| DocumentIface
+| remove
+|-
+| ItemDocument
+| port & simplify
+|-
+| ICNDocument
+| port & simplify
+|-
+| colspan="5" align="center" | ''circuit document classes''
+|-
+| CircuitDocument
+| port
+|-
+| CircuitICNDocument
+| merge to CircuitDocument
+|-
+| colspan="5" align="center" | ''flowcode document classes''
+|-
+| FlowCodeDocument
+| port
+|-
+| FlowICNDocument
+| merge to FlowCodeDocument
+|-
+| colspan="5" align="center" | ''other document classes''
+|-
+| TextDocument
+| remove
+|
+|
+| should be handled by KDevPlatform & friends
+|}
+
+= Model View Controller =
+
+QCanvas -> QGraphicsView

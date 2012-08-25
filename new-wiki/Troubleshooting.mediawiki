@@ -1,0 +1,11 @@
+== I don't see any plugins in the Plugin configuration ==
+You need to run
+ kbuildsycoca4
+to update the plugin cache. Make sure all environment variables are set correctly, as described in [[Compiling the source]]
+
+== Files will only be opened as plain-text ==
+Plugins seem to be loaded, but are not used to open arbitrary files. I.e. you only see the XML content but no circuit, after opening a .circuit file.
+
+Seems the mime-types aren't registered. You need to run
+ update-mime-database
+as described in [[Compiling the source]]

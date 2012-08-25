@@ -1,0 +1,7 @@
+'''Screenshots'''
+
+This page contains various screenshots of KTechLab.
+
+== Development version (2011.11.02) ==
+
+[[File:2011.11.02-development-version.png|400px]]

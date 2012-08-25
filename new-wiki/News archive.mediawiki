@@ -1,0 +1,3 @@
+'''News archive'''
+
+This page contains all the news items not shown on the [[Main Page]] of the KTechLab wiki.
