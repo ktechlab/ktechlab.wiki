@@ -1,0 +1,1392 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.3/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.3/ http://www.mediawiki.org/xml/export-0.3.xsd" version="0.3" xml:lang="en">
+  <siteinfo>
+    <sitename>ktechlab</sitename>
+    <base>http://sourceforge.net/apps/mediawiki/ktechlab/index.php?title=Main_Page</base>
+    <generator>MediaWiki 1.15.1</generator>
+    <case>first-letter</case>
+    <namespaces>
+      <namespace key="-2">Media</namespace>
+      <namespace key="-1">Special</namespace>
+      <namespace key="0" />
+      <namespace key="1">Talk</namespace>
+      <namespace key="2">User</namespace>
+      <namespace key="3">User talk</namespace>
+      <namespace key="4">ktechlab</namespace>
+      <namespace key="5">ktechlab talk</namespace>
+      <namespace key="6">File</namespace>
+      <namespace key="7">File talk</namespace>
+      <namespace key="8">MediaWiki</namespace>
+      <namespace key="9">MediaWiki talk</namespace>
+      <namespace key="10">Template</namespace>
+      <namespace key="11">Template talk</namespace>
+      <namespace key="12">Help</namespace>
+      <namespace key="13">Help talk</namespace>
+      <namespace key="14">Category</namespace>
+      <namespace key="15">Category talk</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>Class diagrams</title>
+    <id>23</id>
+    <revision>
+      <id>82</id>
+      <timestamp>2010-01-09T16:05:46Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>/* Circuit: circuitdocument, *node, connector,*item, component, element */</comment>
+      <text xml:space="preserve">The following class diagrams were created by using [http://bouml.free.fr/ Bouml]. 
+
+In order to recreate the diagrams, create e new project in Bouml, select from the menu Languages -&gt; C++ Management and default declaration. Then enter Tools -&gt; Reverse C++, and select the ktechlab source directory. After that create new class diagrams and place there the classes of interest.
+
+= ktechlab, document, documentifaces, views, viewifaces = 
+
+[[File:Architecture-document-ifaces.png|800px]]
+
+Here are 4 class categories: 
+* Document 
+* DocumentIface
+* View 
+* ViewIface
+hierarchies.
+
+{{Note | (what are these good for?) they seem to be related to kde &amp; dcop }}
+
+From each category there are 5 levels of abstraction: 
+* Document 
+* TextDocument
+* ItemDocument
+** ICNDocument 
+*** FlowICNDocument
+**** FlowCodeDocument
+*** CircuitDocument
+**** CircuitICNDocument
+
+{{Further Development |  has *ICN* any meaning as an abstraction? Is it needed? }}
+
+{{ Problem |  the ItemDocumentData? class is flawed; there should be a class hierarhy – there are are lots of dynamic_cast -s in its implementation; also the objects should know to convert themselves to XML, to make the structure extensible }}
+
+= Circuit: circuitdocument, *node, connector,*item, component, element =
+
+[[File:Architecturi-circuit-document.png|800px]]
+
+Relations: 
+* an Item knows about ItemDocument
+* CNItem about ICNDocument 
+* Component about CircuitDocument
+
+A Connector connects two Nodes. There are separate connectors for circuits and for flow documents. ECNode is split into JunctionNode and PinNode.
+
+{{Problem | The creation of Components is messy and not extensible; the Component class has methods for creating Pins, Wires, … }}
+
+{{Problem | There is an ugly tyedef for Variant &lt;-&gt; Property and WireVector &lt;-&gt; WireList }}
+
+And Mediawiki doesn't like == in template arguments.
+
+{{Problem | General problem: there are multiple typedefs for ConnectorList, ItemList, NodeList, … }}
+
+{{Problem | There are no clearly defined abstraction levels: the left side of the diagram looks like a spider’s net }}
+
+[[File:Circuit-node-connector.png]]
+
+= Flowdocument: FlowPart, FPNode, FlowCodeDocument, FlowCode =
+
+[[File:Architecture-flowcode-document.png|800px]]
+
+This diagram is similar to the circuitdocument; the separation of abstraction levels is better. The product of this class structure is the FlowCode; the FlowPart class has a generateMicrobe virtual member. 
+
+ 
+[[File:Flow-node-connector.png]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Feature Requests</title>
+    <id>17</id>
+    <revision>
+      <id>55</id>
+      <timestamp>2009-12-04T19:19:21Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>create page for feature requests, import from old wiki</comment>
+      <text xml:space="preserve">{{From Old Wiki}}
+
+
+= Feature Request =
+Desired features can be posted here.
+== Context Help ==
+ 
+Embedding of tables? Not currently editable (using QTextEdit). 
+
+== Oscilloscope ==
+ 
+* Features of real digital storage oscilloscope (voltage/div, time/div, trigger, X-Y, add, FET, Bode plots, etc). 
+* Static (non-scrolling) view that resembles a proper oscilloscope's screen instead of a printed tape (in progress - electronerd). 
+* Automatic scaling of probe output to accommodate full data range. 
+* Screenshots (e.g. via right-click menu).
+
+ 
+== FlowCode ==
+
+== Statechart-based code generator ==
+ 
+== Debugging support. ==
+
+== Router ==
+ 
+A long term tool, but it would be very nice to have an integrated router to print PCBs from KTechLab 
+
+==KTechLAN==
+
+KTechLab Archive Network.  
+
+Like CPAN, but for KTechLab.  Basically, a server which stores uploaded subcircuits, and indexes them in some computer-generated way, so that KTechLab can have a button that says &quot;Download more components&quot;, and it will fetch them from the server.  
+
+Additionally, when you click &quot;Create SubCircuit&quot;, there should be a tickbox that says &quot;Share this with the world&quot;.  This should upload to KTechLAN, so that everyone can use it.  People should have to enter usernames and passwords to use KTechLAN.  Passwords for uploads are so we can track who does what, block idiots, etc.  Passwords for downloads are so that, when a user creates their own subcircuit, it's easy for them to upload.  This means that they're motivated to get the password so they can download; they might not be so motivated if it's just for them to share with others.  
+
+-- [[User:TimNelson|TimNelson]] 18:51, 5 March 2008 (CST)
+
+== Thermal simulation ==
+ 
+* display input/output power from components' ports 
+* basic thermal calculations basing on ambient temperature, thermal impedance of components and dissipated power 
+
+== Non-realtime simulation ==
+Classic simulation run (like spice), without realtime feedback, which produces a scrollable oscilloscope output.
+
+This is needed for circuits that cannot be simulated in real time (high frequency, fast transients ...)
+
+* With that, we could also create other data sources than parallel or serial port (as we have now). I imagine audio files as in- or output source. This could be done via phonon (KDE4 API), since it provides audio data as a stream of QVector (see [[http://developer.kde.org/documentation/library/cvs-api/kdelibs-apidocs/phonon/html/classPhonon_1_1AudioDataOutput.html]]).
+
+== Microbe ==
+Support shift operator (&lt;&lt;, &gt;&gt;). Currently the only way to simulate bit shifts is multiply by 2 or divide by 2.
+
+==Circuits==
+===Gate conversion===
+
+It would be cool if you could click on a gate, and have the context menu say &quot;Convert this gate to a ...&quot;.  I accidentally inserted a 4-input nor gate when it should've been a nand gate, and then I had to delete all its connections and start again.  If I could right-click, and choose &quot;Convert this to...&quot;.
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)  
+
+===Subcircuits===
+
+The subcircuits page has on it some questions which, if the things can't be done, could be considered feature requests.  
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+===More components===
+
+==== Support more PIC types ====
+Add some 8, 20, 28 and 40 pin chips.
+
+==== Add Programmable Logic Controls and Ladder Logic ====
+Add PLC's such as Allen Bradley SLC-500 and other of the more popular PLC's.  Maybe the base is an I/O rack with a CPU, each slot in a rack is selected from a list, and other components in the circuit simulator could link back.
+
+==== Common LCD Components ====
+Include HD44780 controlled LCD devices 2x20, 2x40, 4x20, 4x40
+
+==== AVR Support ====
+* Being worked on by kitts.
+* For help with implementation: look at GpsimProcessor, PICComponent, PICComponentPin for examples of gpsim. KTechlab has generally been designed to be microcontroller-neutral, even if it only has support for PICs at the moment. AVR support will also involve adding classes to the src/micro/ directory. 
+
+==== Speaker Output ====
+allow for an actual speaker component that outputs via the soundcard.
+(I want to HEAR the output of my wave generator!)
+
+==== 8051 Support ====
+8051 are the most 8bits microcontrollers available in the world , with a lot of second source ( that is not possible with AVR or PIC). It's the standard in a lot of vehicule industry for the next decade for inboard sensors. The development kits are cheap ( cf http://www.silabs.com/mcu ) . A lot of intelligent sensors have a 8051 in board. 
+s51 ( uCsim 0.5.4, Copyright (C) 1997 Daniel Drotos ) comes with SDCC , perharps we could add a support for it in ktechlab ( volunteer ?).
+
+====Relays====
+
+How do we do relays?
+-- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+==== Zener Diodes ====
+A zener model would be very useful.
+
+=== Tutorial Tool ===
+
+* For use in education, or just for those interested in learning about electronics. 
+* Lots of example circuits (already have many in the examples/ directory in svn trunk). These could also be accessible from the Help menu and from Context Help.
+
+=== Editing Circuits ===
+Imagine a connector similar to the &quot;External Connection&quot; for sub circuits, where all instances of that connector with the same name are logically connected together.  Just copy and paste an existing instance to somewhere on the diagram, or name a new instance.  For example, a connector named 'clock' could have an instance for every clock pin on a diagram with 10 identical IC's.  This should get rid of the mouse nest of connection lines.
+
+==File format==
+
+=== Components Defined in XML ===
+ 
+It would be wonderful to be able to define components in XML files, place them in a certain directory and have them show up in the component browser. As far as I understand, the way it is now you have to recompile all of KTechlab to add a new component. Maybe the XML system could be implemented through a standard master component?
+* I thought about that for a long time now. It would be really cool to have such a feature, but it won't be easy to implement it. The problem is the simulation part. Nevertheless it would be cool to create variants of a component and specify parameters in XML. Also the visible part of a component could easily be defined in XML. This would make it possible to create catalogues of components, such as different types of &quot;real-world&quot; transistors,...
+* Qt4.3 introduced a very nice feature in the [http://doc.trolltech.com/4.3/qtscript.html QtScript-Module]. This helps implementing the simulation part with ECMA-Script. It's also possible to register C++ functions and call them from the script. On PlanetKDE are some entries where devs write about their tests. I don't know if this will be fast enough for us here, but time-critical stuff can also be implemented in pure C++.
+
+=== File format ===
+I wonder if it would be more intuitive to just have one file for all your diagrams and code instead of having a .ktechlab file pointing to individual diagrams and code.
+*The project file pointing to other files seems fine. Maybe having a project package would file format would be good for transporting a project. The project files could be ziped all together in a sor of .zktlp (ziped ktechlab project file).
+
+: I also disagree with the original poster, and think the current setup is fine -- [[User:TimNelson|TimNelson]] 18:43, 5 March 2008 (CST)
+
+===Export===
+
+Export scheme to KiCad and GEDA
+
+_________________________
+
+whould it be possible to import circuit files from Ktechlab to KiCad? So you can simulate them before make the PCB. Or import schem files from KiCad to Ktechlab? It would be great to be able to simulate the same circuits you design.
+
+Sorry for my bad english and thanks for all!
+
+_________________________
+
+== Integration with External Editors and IDEs ==
+Integrate KTechlab with external editors and IDEs. For example option to edit source codes using [http://www.vim.org Vim] and option to develop PIC software using [http://piklab.sf.net Piklab]. 
+
+This might require some support by the external tool. For example (if I'm not wrong!) Piklab should have a KPart to be integrated into KTechlab. [[User:Ebrahim|Ebrahim]] 15:07, 9 June 2008 (CDT)
+
+_________________________
+
+== Windows version ==
+Compilation under Windows OS.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Important API classes</title>
+    <id>12</id>
+    <revision>
+      <id>46</id>
+      <timestamp>2009-11-30T12:51:30Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '{{From Old Wiki}}  If you want descriptions of any other classes not listed here, then add a section with the name of that class, and I'll write about it. If you want any descrip…'</comment>
+      <text xml:space="preserve">{{From Old Wiki}}
+
+If you want descriptions of any other classes not listed here, then add a section with the name of that class, and I'll write about it. If you want any descriptions expanded on, then write a comment to that effect.
+
+== Node, ECNode, FPNode ==
+ECNode (&quot;Electronic Component Node&quot;) and FPNode (&quot;FlowPart? Node&quot;) both inherit from Node, and are the visual representations of the component pins and flowpart arrows respectively. They handle drawing themselves, keeping track of where they are, etc, as well as what connectors are attached to them, and in the case of ECNode, what Pins they contain.
+
+== Item ==
+The most important of the three visible base objects in the work area (the others being Nodes and Connectors). Components, FlowParts? and DrawParts? (e.g. arrows and lines) all inherit from Item. It keeps track of internal properties (e.g. what value of resistance the user has selected for a resistor, or the colour of an LED). It can contain &quot;child&quot; items. It knows about its size and shape (which can be a basic rectangle or a complex polygon) - the size and shape are used internally for repainting changed areas of the work area and for determining what Items have been selected when the user draws a select-rectangle.
+
+== CNItem (inherits from Item) ==
+&quot;Connector-Node&quot; Item - an Item with extra functions for handling nodes and connectors (e.g. keeping track of them, telling the work area where the item is so that connectors can route around the Item, etc). It also has the ability to have various objects attached to the item (e.g. gui widgets and text), as well as functions for keeping the attached objects in sync with the item (e.g. the function updateAttachedPositioning() will update the positions and orientations of attached objects according to the Item's current position).
+
+== Pin ==
+Normally, an ECNode will contain one Pin object - this is what the simulator uses (not the graphical ECNode part). The Pin class is abstracted from the ECNode class as one ECNode may contain several Pins (such as in the Bus component). In the future (the KTechlab API is not ready for this just yet), the Pin class will also be able to have a separate existence from ECNodes, allowing embedding of circuits in Components.
+
+== Component (inherits from CNItem) ==
+This is the visual drawing of an electronic component. It has convenience functionality useful for components (such as creating several pins spread out over one side of the component, or creating a Dual-Inline-Package), and specifies how the Elements that it contains are connected up.
+
+== Element ==
+See Electronic Simulation.
+This is the simulation part of a component - the mathematical model behind electronic properties (like resistance or &quot;diodeness&quot;). Each component will connect together one or more Elements between the components pins to make a fully functioning component. The Element is connected to one or more Pins (e.g. the Resistance element is connected to two pins and the BJT element is connected to three pins).
+
+== CNode, CBranch ==
+See Electronic Simulation.
+
+* Areas of the circuit that are directly connected (e.g. pins connected with wires and switches) have the same voltage level, and are assigned a number (and a CNode - &quot;Circuit Node&quot; - object) for getting the previously calculated voltage (in iterative calculations or in setting the voltage level on wires, pins, etc that are associated with the CNode).
+* Voltage sources also have a Branch (an artifact of the mathematical circuit model). When solving the circuit equations, the current through each branch is calculated. 
+
+
+== Connector ==
+This is the visual representation of a connection (either a wire between ECNodes or connection between FPNodes). It has a start and end (necessary for calculating current direction in circuits, and for the direction of the linkage in flowcode). When used in a circuit, the Connector contains one or more Wires.
+
+== Wire ==
+A Wire is to a Connector as a Pin is to an ECNode. It is the non-visual part of an electronic connection. It is abstracted from the Connector class to allow several electronic connections in the same Connector, such as between Bus components. It defines how the pins are connected up.
+
+== Switch ==
+This class is somewhere between a Wire and an Element. It can be treated as an Element (for example, a Push-to-Make? will add a Switch between its pins in the same way that a Resistor will add a Resistance element between its pins). But, the simulator treats it as a wire when it is in the closed position.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Main Page</title>
+    <id>1</id>
+    <revision>
+      <id>140</id>
+      <timestamp>2011-11-02T18:05:53Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>add screenshots section</comment>
+      <text xml:space="preserve">&lt;big&gt;'''Welcome to the KTechlab Wiki'''&lt;/big&gt;
+
+This is the main Wiki page of the KTechLab project. KTechLab is a an IDE for microcontrollers and electronics. 
+It supports circuit simulation, program development for microcontrollers and simulating the programmed microcontroller together with its application circuit.
+
+== Get Involved ==
+
+You can help this project in many ways:
+* if you like to writing, you can create some tutorials about ktechlab
+* you can create some cool demos with ktechlab (also useful for bug-hunting)
+* help other users on forums
+* translate KTechlab 
+* edit / organize the wiki content
+* if you know C++, you could engage in implementing features requested by users, or improving the documentation of the code base
+
+Feel free to write to the [https://sourceforge.net/mailarchive/forum.php?forum_name=ktechlab-devel ktechlab-devel mailing list].
+
+==  News ==
+
+This section contains news about KTechLab project. Updates here will be posted on the developer mailing list, too. 
+
+
+=== KTechLab at Desktop Summit 2011, Berlin ===
+Two developers have been there, and had productive meeting, related to KTechLab activities.
+
+
+Old news entries are archived on the [[News archive]] page.
+
+== Screenshots ==
+
+Screenshots have a dedicated [[Screenshots]] wiki page.
+
+== Frequently Asked Questions ==
+
+=== Will there be a QT4 / KDE4 port of KTechlab ? ===
+
+Yes, it will be done. However, the progress is very slow, because the developers work on KTechlab in their spare time.
+
+== Bug reports, feature requests ==
+
+Bugs can be submitted to the [http://sourceforge.net/tracker/?group_id=143459&amp;atid=755588 bug tracker on sourceforge]. Note that the current stable version is 0.3.7. Also reporing problems on the mailing list can be useful. There are also forums available.
+
+Feature requests also can be filed in the [http://sourceforge.net/tracker/?group_id=143459&amp;atid=755591 feature-request tracker].
+
+[[Feature Requests|Feature Requests from the old wiki, to be reviewed]]
+
+== Roadmap ==
+
+* The most urgent thing to do is porting to KDE4. 
+* Also the codebase should be documented and made more maintainable.
+* All the appearing bugs should be fixed.
+
+Once the KDE4 port is completed, the focus should be on new features.
+
+The status of the work can be [[Project_Status|followed on the project status page]].
+
+Note that if somebody would like to implement a new feature, he will probabily get some help on the mailing list; if the results pass a subjective code quality check (no bugs, documented code, no hacks), then the enhancement could be added to the source tree.
+
+== Documentation ==
+=== User documentation ===
+
+[http://sourceforge.net/projects/ktechlab/files/ktechlab/user%20docs/Ktechlab.pdf/download User guide, English]
+
+[http://sourceforge.net/projects/ktechlab/files/ktechlab/user%20docs/KTechLab_es.pdf/download User guide, Spanish]
+
+[http://sourceforge.net/projects/ktechlab/files/ktechlab/user%20docs/Ktechlab_ru.pdf/download User guide, Russian]
+
+[http://sourceforge.net/projects/ktechlab/files/ktechlab/user%20docs/Epkr.pdf/download User guide, Turkish]
+
+=== Development documentation ===
+
+[[List of features]]
+
+[[Class diagrams]]
+
+[http://zoltan_padrah.users.sourceforge.net/ktechlab-doxygen/index.html Generated documentation by doxygen, close to the latest SVN version]
+
+To generate a most recent version of the API documentation, run doxygen within the source directory. Recent versions will create a set of html-files containing all information needed to start developing KTechLab.
+
+== Development ==
+
+=== [[Ideas about KDE4 port]] ===
+=== [[Getting the source]] ===
+=== [[Compiling the source]] ===
+
+[[Coding_with_KDevelop]]
+
+=== [[Usability and appearance]] ===
+
+=== Introduction to the source code ===
+=== Main classes ===
+
+=== [[Important API classes]] ===
+
+=== Coding guidelines ===
+[http://techbase.kde.org/Policies/Library_Documentation_Policy Kde Library Documentation Policy], for Doxygen
+[http://techbase.kde.org/Category:Policies Various KDE policies], including policies related to coding style, APIs, and other things
+
+=== Misc ===
+[http://doc.trolltech.com/4.4/qtestlib-tutorial.html QT4 testing framework tutorial], [http://doc.trolltech.com/4.4/qtest.html QT4 testing framework reference]
+
+[[Integration With Eigen]], currently suspended due performance problems.
+
+[[Troubleshooting]]
+
+== Wiki related ==
+
+=== Getting started ===
+
+Consult the [http://meta.wikimedia.org/wiki/Help:Contents User's Guide] for information on using the wiki software.
+
+* [http://www.mediawiki.org/wiki/Manual:Configuration_settings Configuration settings list]
+* [http://www.mediawiki.org/wiki/Manual:FAQ MediaWiki FAQ]
+* [http://lists.wikimedia.org/mailman/listinfo/mediawiki-announce MediaWiki release mailing list]
+
+=== Project Logo ===
+Click on the following image to upload a new version of the PNG logo image for your project:
+
+[[Image:MediaWikiSidebarLogo.png]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Project Status</title>
+    <id>42</id>
+    <revision>
+      <id>136</id>
+      <timestamp>2011-07-12T19:43:40Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>add suggenstion to PicInfo</comment>
+      <text xml:space="preserve">This page presents the status of the KTechLab project, including the tasks planned and completed for given milestones.
+
+= 0.3.7 =
+
+* depends on Qt3 and KDE3; both being deprecated
+* needs to clarify the multiple input XOR gate functioning
+* randomly crashes
+
+= 0.4 = 
+
+* Qt4 and KDE4 port
+
+== TODO ==
+
+* circuit
+** integrate with simulator
+** probe window
+** signal plots (maybe 0.4.1 ?)
+** new circuit
+** save circuit
+** SVGs for all the components
+* flowcode
+** porting the user interface
+** conversion between flowcode, C, ASM and binarty needs to be fixed; currently the algorithm is unnecessarily complicated
+** PicInfo* classes needs to be simplified -- there are too many of them
+*** try to make the list of supported PICs dynamically generated, in order to match the capabilities of the installed GPSIM
+* microbe
+** testing and documentation
+* simulator
+** port all components of the simulator
+
+== DONE ==
+
+* GUI framework -- based on KDevPlatform
+* basic plugin structure
+* port the simulator core</text>
+    </revision>
+  </page>
+  <page>
+    <title>Usability and appearance</title>
+    <id>15</id>
+    <revision>
+      <id>50</id>
+      <timestamp>2009-11-30T13:06:12Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '{{From Old Wiki}}   If you have any ideas for improvement, feel free to add them below!  ==Connections==  * Connect component pins when they touch after placement (like in cadsof…'</comment>
+      <text xml:space="preserve">{{From Old Wiki}}
+
+
+If you have any ideas for improvement, feel free to add them below!
+
+==Connections==
+
+* Connect component pins when they touch after placement (like in cadsoft/eagle). Should the pins remain connected if the pins are later dragged apart?
+** Yes, the pins should remain connected but the wires should be easily deleted. I use that method of connecting pins in Eagle and it would be hard to live without. 
+* Allow inserting a component into a wire, so that the wire is broken in two with the component connecting at either end.
+** That's not a trivial task. How should the wire behave, when the component has got more then two pins? I could imagine to manually split the wire to have to ends and connect them to the new component.
+* Some intelligent connect tool that will connect up pins between components - e.g. if the pins are dragged over each other, or horizontally next to each other.
+* Wires should be movable.
+** How should they be moved? Shift+(drag with mouse) seems a good option (doesn't conflict with anything else, and could be used for moving other stuff like when clicking on buttons).
+** does that include my suggestion from above to provide a tool to split a wire into 2 parts to insert a new component?
+* Wires should be deleteable, there is no easy way to get rid of a wrong wire.
+** Wires can be deleted by dragging a selection box across the wire (it will turn blue), then pressing delete.
+* Show a full-sized crosshair when routing so that the end of the wire can be aligned propertly.
+** as far as I know, it does that
+
+**set usb port Input/Out like a parallel an serial ports.
+
+==Subcircuits==
+* Choose placement of input/output connectors when generating a subcircuit.
+* A subcircuit should be able to have bus as input/output.
+
+
+==Convenience==
+
+* Raise appropriate item selector on switching document. Could this get annoying? Are there any instances where a user might not want the item selector to change?
+* &quot;Show All&quot; zoom action (zooms in / out to a level that shows everything in the work area).
+* Templates for different file types (e.g. template assembly files). 
+* Run/Stop Simulation button on toolbar
+* The ability to browse outside the boundaries of the circuit (i.e. to view more than just the absolute margins of the circuit).
+* Add possibility to flip/mirror a component on circuit editing
+* Being able to zoom in and out with Ctrl + Scroll Wheel would be very good. It is annoying to have to always go back to the toolbar to click the magnifier.
+
+==Appearance==
+
+* Soldering-iron picture for routing mode?
+* Grey-out differing properties in properties editor when the selection of Items has properties with different values. 
+
+
+==General Usability==
+
+* Allow creating a flowcontainer by dragging a rectangle (giving it the size and position of the rectangle).
+* Allow editing of embedded code in the FlowCode? element in a TextView?, instead of a popup dialog.
+* Be able to &quot;shake&quot; an item to get rid of attached connectors 
+** moving the mouse side-to-side while left-clicking the item will remove all wires after a while.
+* Resize work area when changing size of a resizable item (the same as for when dragging an item off the current limits of the work area).
+* Add &quot;Whats This?&quot; help to items in the settings dialog.
+* Get rid of true/false check boxes for item boolean properties and replace with a 2-item combo boxes. (e.g. for &quot;Use Toggle&quot; in Logic Input). 
+
+
+==Visual Feedback==
+
+* Indicate the direction of current flow in a wire when hovering the mouse over.
+**The direction of the current is arbitrary. I don't know how physically accurate would be to draw it.
+
+==Simulation==
+
+* There should be some kind of &quot;single step&quot; ÃÂ¢ï¿½,Âï¿½,ï¿½&quot; to understand whats going on biggrin
+** Single step should be visible in pic souce: microbe source line or flowcode marked eg. highlight 
+
+
+==Code Generation==
+
+* Export as asm file from microbe ans/or flowcode
+
+
+==Polarized Capacitors and transformers ==
+* What about polarized capacitors and transformers?
+
+
+==AC Voltage/Current Sources==
+* Ability to change the phase delay?
+
+
+==Flowcharts==
+* Providing blocks for array variables and for arithmetical operations (and, or, +, -,...)
+
+==New Essential Components==
+* Tri-state buffer
+
+
+==Usb Device== 
+* promgram in a usb port like a parrallel port
+
+==Poteniometers==
+* It would be nice if, Potentiometers were able to diplay their actuall resitance.
+
+==Compatibility==
+
+Whould it be possible to import circuit files from Ktechlab to KiCad? So you can simulate them before make the PCB. Or import schem files from KiCad to Ktechlab? It would be great to be able to simulate the same circuits you'll after make.
+
+Maybe it's easier to merge to programs like KiCAD and KThechLab than to develope both by separate.
+
+Sorry for my bad english and thanks for all!</text>
+    </revision>
+  </page>
+  <page>
+    <title>Coding with KDevelop</title>
+    <id>30</id>
+    <revision>
+      <id>127</id>
+      <timestamp>2010-07-06T18:03:17Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>/* Running the unit tests */</comment>
+      <text xml:space="preserve">This page should help people to set up development environment for KTechLab 0.4 by using KDevelop.
+
+= Installing KDevelop =
+
+{{Note | Add more distributions here}}
+
+== Ubuntu 10.04 LTS (Lucid Lynx) ==
+
+{{Note | Check this again, content might be inaccurate}}
+
+By default in the repositories of Ubuntu 10.04 only KDevPlatform 0.9.96 can be found [1]  and as of the beginning of June 2010, KDevelop is not available.
+
+There exists a PPA repository for KDevelop [https://launchpad.net/~daniele.domenichelli/+archive/kdevelop here]. After adding this repository, KDevelop 4.0 and KDevPlatform 1.0 will be available as installable package.
+
+In order to use GIT, the package kdevelop-plugin-playground-git has to be also installed. This plugin is not yet feature-complete. Due to this, it cannot be used efficiently.
+
+= Needed software =
+
+* kdevelop4
+
+* git 
+
+* git-gui
+
+= Setting up git =
+
+There are more cases which need special treatment, and also there are some limitations of git gui. Due to this, please check if the following conditions apply:
+* you intend to access password-protected repositories 
+** by default, Read/Write access on SourceForge requires this; the alternative is key based authentication
+* the port used by GIT protocol (9418) is blocked by a firewall, while SSH port is not
+	
+If none of the above applies to you, then skip to 3.1B, setup without password, else proceed to 3.1A, setup with password-based authentication.
+
+== A: Setting up git gui for password-based authentication. ==
+
+The problem that complicates the setup procedure is related to the password input on some systems. Ubuntu 10.04 and debian testing and unstable is known to be affected. git gui, when not started from a terminal, it cannot ask for a password, so it remains hung. If it is started from a terminal, then it asks for password in that terminal. See bug reports:
+	
+[https://launchpad.net/bugs/601595 on launchpad]
+	
+[http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=588103 at debian]
+	
+A simple workaround is to start git gui from a terminal, but doing this is not optimal from usability point of view. A better workaround is to use ssh-askpass-gnome, or possibly other, similar program; see the bug reports.
+	
+The workaround follows:
+
+1. install ssh-askpass-gnome, if it isn't already installed
+
+2. create a script or launcher for starting git-gui, with the contents:
+
+ #!/bin/sh
+ export SSH_ASKPASS=ssh-askpass 
+ git gui
+
+3. set executable permission for that script
+
+4. start git gui by using that script
+
+Proceed to step 3.3, Creating a new repository.
+
+== B: Setting up git gui without password-based authentication ==
+
+In this case,  git gui can be started in any way, it doesn't matter.
+
+== Creating a new repository ==
+
+Having git gui started, select &quot;create new repository&quot;
+
+
+[[image:git-gui-start.png|400px]]
+
+Select a location for the repository. This will be also the location of the kdevelop project; the folder can be moved without any problem later.
+
+
+[[image:git-gui-new-repo.png|400px]]
+
+Select create.
+
+== Adding remote branches ==
+
+Here is the main window of the git gui:
+	
+Select from the menu: Remote -&gt; Add
+	
+Based on your needs, see the introduction at step 2, the following locations can be added:
+	
+For case B, read-only, anonymous access, the following repositories are available. If you are not a KTechLab project member at sourceforge, use these:
+	
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktechlab
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-alonzotg
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-j_ohny_b
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-zoltan_p
+	
+	
+For case A, Read/Write access or no GIT port available, with authentication, the general form of the location is:
+	
+ ssh://USERNAME@ktechlab.git.sourceforge.net/gitroot/ktechlab/REPONAME
+	
+This means:
+ ssh://USERNAME@ktechlab.git.sourceforge.net/gitroot/ktechlab/ktechlab
+ ssh://USERNAME@ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-alonzotg
+ ssh://USERNAME@ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-j_ohny_b
+ ssh://USERNAME@ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-zoltan_p
+	
+Where USERNAME is your username at sourceforge. Note that you need to be a member of the project, with git access, in order to use these URLs.
+	
+
+[[image:Git-gui-add-remote.png|400px]]
+	
+Fill in the name and location for the repository, select a further action and click Add. Repeat for all the repositories you want to add.
+	
+In the case of SSH access, if fetch immediately is selected, you will be asked for a password.
+
+== Fetching repositories ==
+
+After setting up the remote repositories, if you haven't fetched the repositories when added them, it's time to fetch them now. Select Remote -&gt; Fetch from -&gt; REPO_NAME, where REPO_NAME is the name you given to the repository in step 2.3. Depending on the configuration, you might be asked for password.
+
+== Creating local branches ==
+
+For some reason, in some cases, git gui has to be restarted before it can see the remote branches. If in the dialog for creating local branches, no remote branches are listed, you need to close git gui, start it again (possibly by using the created shell script) and select the previously created repository.
+	
+In order to work on the code, local branches should be created. Such branches can track remote branches, from other repositories. This way the changes on the remote branch can be easily downloaded to the local repository.
+	
+In order to create a local, tracking branch, select Branch -&gt; Create... from the menu, at Starting Revision select Tracking Branch. Next select the branch which you want to work on, and the name for the local branch.
+
+[[image:git-gui-add-remote-branch.png|400px]]
+
+Notable branches are:
+* ktechlab repository: in sync with SVN, including branches 
+* ktl-j_ohny_b repository: 
+** master: same as ktechlab master 
+** kde4-port: the upcoming 0.4 version, for Qt4 and KDE4 
+** kde4-port_prebeta8: same as kde4-port, but uses older kdevplatform libs 
+** kde4-ktlproject: initial implementation of project management for kde4-port 
+** routing: initial implementation of connector routing 
+* ktl-zoltan_p repository: 
+** master: same as kde4-port 
+** simulationmananger: inital implementation of the simulator
+** testing-1: initial implementation of math testing code
+
+Generally, it's recommended to use the kde4-port branch.
+
+== Checking out the branch of interest ==
+
+The check out operation sets the contents of the repository to the files from a given branch of the repository. 
+
+Select Branch -&gt; Checkout... and select the branch you want to work on.
+
+[[image:git-gui-checkout.png|400px]]
+
+After this operation, the &quot;current branch: &quot; line in the git gui should change.
+
+If an error appears, saying that &quot;file level merge required&quot;, open a terminal, change the directory to the repository, and change manually the branch: &quot;git checkout &lt;branchname&gt;&quot;. After this, checkout in the gui should also work.
+
+== Setting up user name ==
+
+Finally, for the commits, the user name and email address should be set up.
+
+From Edit -&gt; Options... , complete the user name and email address fields.
+
+Now the git repository is set up and KDevelop can be used to edit the code.
+
+Committing can be done from git gui: first, select an unstaged file, then in the menu perform Commit -&gt; Stage To Commit in order to set it staged, enter a commit message and click Commit.
+
+[[image:23-git-gui-main.png|500px]]
+
+= Setting up kdevelop4 =
+
+== Create a new project ==
+
+Select Project -&gt; Open/Import ... and navigate to the git repository.
+
+[[image:kdevelop4-cmake-import.png|400px]]
+
+Select the CMakeLists.txt file, and click Next.
+		
+Give a name to the project and click Finish.
+		
+A cmake configuration dialog appears:
+
+[[image:kdevelop4-cmake-settings.png|400px]]
+
+Select the desired options; mostly the installation prefix is of interest, as it should be writable to the user.
+
+== Building the project ==
+
+Click on the Build Selection button on the toolbar. The project should be configured and built. In some cases, dependencies might be missing, but it shouldn't be a big problem.
+
+== Installing the application ==
+
+Due to the way kdevplatform handles plugins, KTechLab has to be installed, in order to detect its plugins. Installation should be done to a location where the user has writing permission. This can be set at Project -&gt; Open configuration..., and at CMake tab, give value to the variable CMAKE_INSTALL_PREFIX. This way the program will be installed to a writable location.
+
+[[image:kdevelop4-cmake-install-loc.png|400px]]
+
+Select Project -&gt; Configure Selection and Project -&gt; Build Selection; finally Project -&gt; Install Selection.
+
+== Running the application ==
+
+Select Run -&gt; Configure Launches.. from the menu.
+
+[[image:kdevelop4-launch-config.png|450px]]
+
+Enter a name, click on the Executable radio button, and selec the path of the installed ktechlab executable. Click OK.
+	
+Next, open a terminal and enter the commands:
+	
+ KDEDIRS=/CMAKE_INSTALL_PREFIX/:$KDEDIRS kbuildsycoca4
+	
+where CMAKE_INSTALL_PREFIX in the prefix used for installation.
+		
+Also 
+		
+ cp CMAKE_INSTALL_PREFIX/share/mime/packages/ktechlab.xml ~/.local/share/mime/packages/
+ update-mime-database ~/.local/share/mime/packages
+		
+where CMAKE_INSTALL_PREFIX is the same as above. The first command is needed to make ktechlab to find its plugins, while the following two are for telling ktechlab to open its files (.circuit, .flowcode, .microbe, .ktechlab).
+		
+Finally, clicking the Execute button on the kdevelop toolbar should launch ktechlab. One should be able to open .circuit documents with ktechlab.
+
+
+= Running the unit tests =
+
+This is not a trivial problem, as the unit tests need to find their plugins, but they are not installed, as the main application. In the following, a hack is described that allows running the tests under kdevelop, but the tests cannot be run directly in a debugger, because shell scripts are executed instead of the real application.
+
+Create a shell script with the following content:
+
+ #!/bin/sh
+ export PATH=~/usr/bin:$PATH
+ export LD_LIBRARY_PATH=~/usr/lib/kde4:~/usr/lib:$LD_LIBRARY_PATH
+ export XDG_DATA_DIRS=$HOME/usr/share:$XDG_DATA_DIRS
+ export QT_PLUGIN_PATH=~/usr/lib/kde4:$QT_PLUGIN_PATH
+ export KDEDIRS=~/usr:$KDEDIRS
+ kbuildsycoca4
+ update-mime-database $HOME/usr/share/mime
+ $@
+ 
+This script supposes that you have KTechLab installed in ~/usr/. It sets up several environmental variables, then updates the application and mime cache, and finally it launches the application given by its parameters.
+
+In KDevelop, select Run -&gt; Configure Launches..., there add a new launch configuration.
+Select Executable in the dialog, and enter the path of the above presented shell script, for example
+/home/user/usr/bin/my-lancher.sh. 
+As arguments, pass the built tests case application, for example /home/user/projects/ktechlab/build/tests/simulator/basictest.shell
+
+Click OK and execute the newly created launch. It won't be launched very fast, but at least it will work. The problem is that this way the test case cannot be debugged, because gdb doesn't know how to deal with shell scripts. Alternatives are using the terminal, and setting up the environment manually, or create some logic inside the test cases that let them load the plugins autonomously.
+
+= References =
+
+[1] http://packages.ubuntu.com/lucid/kdevplatform1-libs</text>
+    </revision>
+  </page>
+  <page>
+    <title>Getting the source</title>
+    <id>10</id>
+    <revision>
+      <id>128</id>
+      <timestamp>2010-08-15T15:43:51Z</timestamp>
+      <contributor>
+        <username>Jb-good</username>
+        <id>9</id>
+      </contributor>
+      <comment>update, because some branches where moved around and changed</comment>
+      <text xml:space="preserve">= SVN =
+These instructions are copied from [[Compiling the source#Development Versions]]. Note that the most of the development of 0.4 branch is done in the GIT repositories.
+
+The development svn snapshot can be downloaded via
+
+ svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/trunk ktechlab
+
+To build the version from trunk, just check it out and run
+
+ make -f Makefile.cvs
+
+in the projects root directory. This will generate the configure script and after that you can do
+
+ ./configure --prefix=$(kde-config --prefix)
+ make
+ su -c &quot;make install&quot; 
+
+as usual. 
+
+For sourceforge's more general instructions, see the [http://sourceforge.net/scm/?type=svn&amp;group_id=143459 sourceforge.net help page].
+
+== Organisation ==
+Main development takes place in a directory called ''trunk''. In this directory a bleeding-edge version of KTechLab can be found. The rule for every bleeding-edge software applies here, too: &quot;Beware of it, it might eat your kitten!&quot;. Anyway, you might find the latest code and new components in this part of our code, so if you are willing to test and don't mind some glitches (of course we try to keep trunk as stable as possible), we encourage you to do check it out.
+
+Besides ''trunk'' there are 2 directories. ''branches'' is used to develop a version (or branch) of KTechLab, where a special feature is implemented or a stable version is maintained there with bug-fixes or translation updates. ''tags'' is used to keep snapshots of different states of the source-code tree like stable versions.
+
+= GIT =
+Since we talked about switching source-code management to git for a long time, this section should clarify the benefits, we might get, when actually doing the switch. Since sourceforge.net now supports git repositories for hosted projects, one large argument against using git is no longer valid. You can find a short introduction on how to use the sourceforge.net git-service [http://sourceforge.net/apps/trac/sourceforge/wiki/Git here].
+
+== Getting the source from code repositories ==
+
+Currently there are four repositories in the project, their URLs are listed here:
+
+Main ktechlab repository:
+
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktechlab
+
+User repositories:
+
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-alonzotg
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-j_ohny_b
+ git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-zoltan_p
+
+Also in each repository, there are more branches. It's recommended to check [http://ktechlab.git.sourceforge.net/git/gitweb-index.cgi this page] to see what contains each repository. 
+The status as of march 2010 is:
+* ktechlab repository: in sync with SVN, including branches
+* ktl-j_ohny_b repository:
+** master: the upcoming 0.4 version, for Qt4 and KDE4
+** routing: initial implementation of connector routing 
+* ktl-zoltan_p repository:
+** master: same as ktl-j_ohny_b/master
+** simulationmanager: feature-branch to implement the simulation plugin
+** testing-1: initial implementation of math testing code
+
+It's recommended to test master branch, as that is somewhat stable and it will be released when it's completed.
+
+The following commands can be used to retrieve the code: 
+
+Note:
+the following expressions should be substituted with the appropriate values:
+ &lt;repository URL&gt;
+ &lt;repository name&gt;
+ &lt;branchname&gt;
+
+Clone a repository:
+ git clone &lt;repository URL&gt;
+This command should create a new directory, called as the repository.
+
+Change to the newly created directory:
+ cd &lt;repository name&gt;
+
+Create a local branch:
+ git branch --track &lt;branchname&gt; origin/&lt;branchname&gt;
+
+Checkout the local branch:
+ git checkout &lt;branchname&gt;
+
+Now the code can be found in the current directory. Now you can start [[Compiling the source]].
+
+=== An example: routing from ktl-j_ohny_b ===
+
+ git clone git://ktechlab.git.sourceforge.net/gitroot/ktechlab/ktl-j_ohny_b
+ cd ktl-j_ohny_b/
+ git checkout -b routing --track origin/kde4-port
+
+== Suggested organization ==
+We have multiple repositories within the KTechLab project. There is one repository, ''upstream'', which is used as the main repository. You will find the latest development code in here (known as the ''master''-branch) as well as stable branches and release tags.
+Only a limited group of developers has write-access to the ''upstream'' repository. Development of new features will be done in separate repositories, one for each developer. These repositories regularly pull the latest code from ''upstream'' to be in sync. After a new feature is ready for testing, a merge request can be sent to [http://sourceforge.net/mailarchive/forum.php?forum_name=ktechlab-devel ktechlab-devel]. Other developers can then pull the feature from the developers repository and review and test the patches. If the patches are okay, they will be merged into ''upstream''.
+
+Developer repositories don't need to be hosted on sourceforge.net. If you like to use other hosting services like gitorious.org or github.com, feel free to do so.
+
+== Hints for git users ==
+Git's commands are similar to those SVN uses. Sometimes their meaning is slightly different. For instance ''git commit'' won't submit any chances to the remote repository (remember, you have got a clone of that repository on your computer). Git ships with a very good documentation in form of man-pages. Use ''git help [command]'' to see a particular man-page. It's also recommended having a copy of one of the [http://git.or.cz/gitwiki/GitCheatSheet git-cheat-sheets] around, if you are new to git. This can prevent you from a lot of trouble ;) Don't be afraid to destroy something, or do ugly things to the repository. As long, as you don't push your changes after an emergency, everything will be all right. Find me (johnyb or jables) in IRC (#ktechlab on freenode) or drop a mail to ktechlab-devel, if you have any questions/problems.
+
+You should create a global .gitconfig file, if you have never used git. It stores information like your name and email and some configuration regarding git itself.
+
+&lt;pre&gt;
+git config --global user.email &quot;&lt;your.email@server.tld&gt;&quot;
+git config --global user.name &quot;&lt;your name&gt;&quot;
+git config --global user.signingkey &quot;&lt;your pgp-keyid&gt;&quot;
+&lt;/pre&gt;
+You should set these options in any case. Your name and email are used with every commit you do and you should make sure this information is correct. A signingkey is needed to digitally sign so called tags. Tags can also be created without signing them, but it's less secure, because anybody could put your name and email into the config and tag things in your name. (Just write access to the repository will limit the number of persons, able to do this).
+
+&lt;pre&gt;
+git config --global color.ui true
+git config --global pager &quot;less -FXRS&quot;
+&lt;/pre&gt;
+This will add nice colours to git's output to improve readability. Change the pager variable to start less with &quot;-FXRS&quot; to improve readability in diff-output, too. Unlike SVN, git pipes every output through $PAGER, to improve access to large output.
+
+&lt;pre&gt;
+git config --global alias.st status
+git config --global alias.ci commit
+git config --global alias.co checkout
+git config --global alias.lg &quot;log -p&quot;
+git config --global alias.br branch
+&lt;/pre&gt;
+If you are used to SVN command line, you might like these aliases.
+
+Another thing I learned to appreciate is to use the zsh in combination with it's .zshrc from [http://grml.org/zsh/ grml]. (Look for the wget command on this page, to find the file.) This config-file works fine in non-debian distributions. It has nice auto-completion features for most SCMs and if it detects the current directory to be managed by an SCM, it will show you the branch or the revision (in case of SVN), directly in the prompt. This feature will prevent most cases of &quot;committing to the wrong branch&quot;-errors.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Integration With Eigen</title>
+    <id>18</id>
+    <revision>
+      <id>58</id>
+      <timestamp>2009-12-04T19:46:05Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '== integrating Eigen ==  It would be useful to integrate Eigen library in ktechlab, because the following benefits: * less code to maintain * tested solution, actively developed …'</comment>
+      <text xml:space="preserve">== integrating Eigen ==
+
+It would be useful to integrate Eigen library in ktechlab, because the following benefits:
+* less code to maintain
+* tested solution, actively developed
+
+The proposed equation solving method is LU, see documentation here:
+http://eigen.tuxfamily.org/dox/TutorialAdvancedLinearAlgebra.html#TutorialAdvLU
+
+The decomposition is done at the construction of the LU. At this step it allocates memory for its data structures and performs LU decomposition in O(n^3^) operations. 
+
+When the solve method is called, is gives result in O(n^2^) operations.
+
+The problems with integration:
+* The caching algorithm is not clear to me, so I just skipped it. This has performance impact
+* For nonlinear circuits, the equations must be solved more than once per step. Because the LU must be rebuilt for each iteration, it allocates memory and frees it in each step many times.
+
+Probably an in-place LU solver would be better.
+
+Also the fact that the equations don't change very much in each step could be exploited. If A0 * X0 = B0 from the previous iteration, in the next step (A0 + A1)*X = B0 should be solved, wheree A1 is sparse and contains small valued elements.
+
+== tuning the CPU usage ==
+
+TODO: graphic here
+
+Internally the simulator runs 1000 steps in one second. Each step takes a number of operations. So if the CPU usage is too high, the number of ticks could be reduced, so the CPU usage could be reduced. 
+
+Another possible tuning parameter can be the elapsed time in the circuit between two simulator steps. This way we could set the tradeoff between the precision (and possible convergence problems) in the circuit and the length of time interval simulated. 
+
+== Still under construction ==</text>
+    </revision>
+  </page>
+  <page>
+    <title>Screenshots</title>
+    <id>44</id>
+    <revision>
+      <id>142</id>
+      <timestamp>2011-11-02T18:27:13Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>add a screenshot of a development version</comment>
+      <text xml:space="preserve">'''Screenshots'''
+
+This page contains various screenshots of KTechLab.
+
+== Development version (2011.11.02) ==
+
+[[File:2011.11.02-development-version.png|400px]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Compiling the source</title>
+    <id>16</id>
+    <revision>
+      <id>84</id>
+      <timestamp>2010-03-03T16:57:35Z</timestamp>
+      <contributor>
+        <username>Jb-good</username>
+        <id>9</id>
+      </contributor>
+      <comment>add update-mime-database information</comment>
+      <text xml:space="preserve">= Development Versions =
+
+The development svn snapshot can be downloaded via
+
+ &lt;nowiki&gt;svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/trunk ktechlab&lt;/nowiki&gt;
+
+To build the version from trunk, just check it out and run
+ make -f Makefile.cvs
+in the projects root directory. This will generate the configure script and after that you can do
+
+ ./configure --prefix=$(kde-config --prefix)
+ make
+ su -c &quot;make install&quot; 
+
+as usual.
+
+== Compiling a KDE4 branch ==
+Since KDE4, all Makefiles in KDE projects are generated using [http://www.cmake.org CMake]. After checking out the source (see [[Getting the source]]) of a KDE4 branch, here is how to compile and install the branch:
+
+Create and enter a build directory (assuming, you are in the top-level source-directory of the branch):
+ mkdir build &amp;&amp; cd build
+
+Run cmake to generate the Makefiles:
+ cmake .. -DCMAKE_BUILD_TYPE=debugfull -DCMAKE_INSTALL_PREFIX=~/usr/
+This command enables debug-symbols to be build and installs all files into a usr sub-directory in your home-directory. If cmake complains about any missing libraries, you need to install development versions for those. Make sure cmake finishes with no error until you proceed.
+
+Compiling and installing the source:
+ make install
+
+If you installed into a different prefix (like suggested in the cmake-command-line, above), you need to make sure, some environment variables are set:
+
+ export PATH=~/usr/bin:$PATH
+ export LD_LIBRARY_PATH=~/usr/lib/kde4:~/usr/lib:$LD_LIBRARY_PATH
+ export XDG_DATA_DIRS=~/usr/share:$XDG_DATA_DIRS
+ export QT_PLUGIN_PATH=~/usr/lib/kde4:$QT_PLUGIN_PATH
+ export KDEDIRS=~/usr:$KDEDIRS
+
+After installing new versions of .desktop files or other freedesktop.org-related files, you need to run:
+ kbuildsycoca4
+to update all caches to use these files. This is especially important when creating new plugins. They won't be loadable by (or even visible to) the KDE's plugin-system, until you ran kbuildsycoca4.
+
+On fresh builds, it's necessary to update the mime database. This will be done by the following command:
+ update-mime-database /path/to/mime
+Where /path/to/mime is the path, where the ktechlab.xml gets installed to. For example:
+ update-mime-database ~/usr/share/mime
+(there should be ~/usr/share/mime/packages/ktechlab.xml in this case)</text>
+    </revision>
+  </page>
+  <page>
+    <title>Ideas about KDE4 port</title>
+    <id>9</id>
+    <revision>
+      <id>37</id>
+      <timestamp>2009-11-18T08:02:02Z</timestamp>
+      <contributor>
+        <username>Jb-good</username>
+        <id>9</id>
+      </contributor>
+      <text xml:space="preserve">This section should contain the ideas about KDE4 port, discussed on the mailing list.
+
+= steps to follow =
+== move to kdevplatform ==
+&lt;blockquote&gt;KDevPlatform is a free, opensource set of libraries that can be used as a foundation for IDE-like programs. It is programing-language independent, and is planned to be used by programs like: KDevelop, Quanta, Kile, KTechLab ... etc.&lt;/blockquote&gt; (copied from [http://kdevelop.org kdevelop.org]-website)
+
+Since KTechLab already implements it's own classes for project- and document-management (in a similar way KDevPlatform does), the porting should be quite easy. All related classes must implement it's KDevPlatform counterpart. This will remove a lot of code from the KTechLab code-base like DocManager, DocManagerIface and some code from the *Document* classes, that is not related to the specific document-type.
+
+Here is a list of classes that are affected and it's current status of porting:
+{| border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;5&quot;
+! class
+! action
+! status
+! new location
+! comment
+|-
+| colspan=&quot;5&quot; align=&quot;center&quot; | ''management classes''
+|-
+| DocManager
+| remove
+| WIP
+|-
+| DocManagerIface
+| remove
+| WIP
+|-
+| ProjectManager
+| port
+| WIP
+|-
+| colspan=&quot;5&quot; align=&quot;center&quot; | ''abstract document classes''
+|-
+| Document
+| port &amp; simplify
+|-
+| DocumentIface
+| remove
+|-
+| ItemDocument
+| port &amp; simplify
+|-
+| ICNDocument
+| port &amp; simplify
+|-
+| colspan=&quot;5&quot; align=&quot;center&quot; | ''circuit document classes''
+|-
+| CircuitDocument
+| port
+|-
+| CircuitICNDocument
+| merge to CircuitDocument
+|-
+| colspan=&quot;5&quot; align=&quot;center&quot; | ''flowcode document classes''
+|-
+| FlowCodeDocument
+| port
+|-
+| FlowICNDocument
+| merge to FlowCodeDocument
+|-
+| colspan=&quot;5&quot; align=&quot;center&quot; | ''other document classes''
+|-
+| TextDocument
+| remove
+|
+|
+| should be handled by KDevPlatform &amp; friends
+|}
+
+= Model View Controller =
+
+QCanvas -&gt; QGraphicsView</text>
+    </revision>
+  </page>
+  <page>
+    <title>List of features</title>
+    <id>22</id>
+    <revision>
+      <id>70</id>
+      <timestamp>2010-01-09T11:40:38Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with 'Here is a list of ktechlab's features: = Features, overview = {{Note | Features, in &quot;rough lines&quot; }}  * reating, editing, saving projects  ** adding, removing files to/from proje…'</comment>
+      <text xml:space="preserve">Here is a list of ktechlab's features:
+= Features, overview =
+{{Note | Features, in &quot;rough lines&quot; }}
+
+* reating, editing, saving projects 
+** adding, removing files to/from project 
+* creating, editing, saving documents 
+*document types: 
+** circuit 
+*** can be simulated 
+** flowcode 
+*** set up pic to upload to 
+*** can be converted to microbe, hex, assemby 
+*** uploaded to pic 
+** text 
+*** hex 
+*** assembly 
+*** microbe 
+**** C 
+*****can be converted to some other formats and uploaded to the pic 
+*help can be read 
+** for each item there should be help
+
+= Features, detailed = 
+{{ Note | every feature should be listed here, useful for testing}}
+
+* creating, editing, saving projects 
+** adding, removing files to/from projekt 
+** creating subprojects 
+*creating, editing, saving documents 
+** zoom in/out 
+** cut/copy/paste 
+** undo/redo 
+** print 
+* document types: 
+** circuit 
+*** can be simulated 
+**flowcode 
+*** set up pic to upload to 
+*** can be converted to microbe, hex, assemby 
+*** uploaded to pic 
+** flowcode &amp; circuit 
+*** can be exportedas an image 
+**items can be : 
+*** placed on the document by drag and drop 
+*** deleted 
+*** selected 
+*** their properties can be edited 
+*** can be rotated 
+*** items can be connected 
+** text 
+*** hex 
+*** assembly 
+*** microbe 
+*** C 
+**** can be converted to some other formats and uploaded to the pic 
+*****can be exported as html
+
+{{Note |  here should come quite a few features / use cases }}</text>
+    </revision>
+  </page>
+  <page>
+    <title>News archive</title>
+    <id>43</id>
+    <revision>
+      <id>137</id>
+      <timestamp>2011-11-02T17:49:37Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>add news archive page</comment>
+      <text xml:space="preserve">'''News archive'''
+
+This page contains all the news items not shown on the [[Main Page]] of the KTechLab wiki.</text>
+    </revision>
+  </page>
+  <page>
+    <title>Troubleshooting</title>
+    <id>29</id>
+    <revision>
+      <id>86</id>
+      <timestamp>2010-03-03T18:05:36Z</timestamp>
+      <contributor>
+        <username>Jb-good</username>
+        <id>9</id>
+      </contributor>
+      <comment>create and add first hints</comment>
+      <text xml:space="preserve">== I don't see any plugins in the Plugin configuration ==
+You need to run
+ kbuildsycoca4
+to update the plugin cache. Make sure all environment variables are set correctly, as described in [[Compiling the source]]
+
+== Files will only be opened as plain-text ==
+Plugins seem to be loaded, but are not used to open arbitrary files. I.e. you only see the XML content but no circuit, after opening a .circuit file.
+
+Seems the mime-types aren't registered. You need to run
+ update-mime-database
+as described in [[Compiling the source]]</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:Further Development</title>
+    <id>21</id>
+    <revision>
+      <id>67</id>
+      <timestamp>2010-01-09T11:25:36Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with ' {| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #d9db32; background: #fbfbfb;&quot; |-  | | style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | For further …'</comment>
+      <text xml:space="preserve">
+{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #d9db32; background: #fbfbfb;&quot;
+|- 
+|
+| style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | For further development: {{{1}}}
+|}</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:Note</title>
+    <id>19</id>
+    <revision>
+      <id>65</id>
+      <timestamp>2010-01-09T11:22:57Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <text xml:space="preserve">{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #0dd533; background: #fbfbfb;&quot;
+|- 
+|
+| style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | Note: {{{1}}}
+|}</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:Problem</title>
+    <id>20</id>
+    <revision>
+      <id>66</id>
+      <timestamp>2010-01-09T11:24:05Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #e73410; background: #fbfbfb;&quot; |-  | | style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | Problem: {{{1…'</comment>
+      <text xml:space="preserve">{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #e73410; background: #fbfbfb;&quot;
+|- 
+|
+| style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | Problem: {{{1}}}
+|}</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:Boxtemplate</title>
+    <id>14</id>
+    <revision>
+      <id>48</id>
+      <timestamp>2009-11-30T12:56:00Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #1e90ff; background: #fbfbfb;&quot; |-  | | style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | {{{1}}} |}'</comment>
+      <text xml:space="preserve">{| style=&quot;margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #1e90ff; background: #fbfbfb;&quot;
+|- 
+|
+| style=&quot;padding: 0.25em 0.5em; width: 100%;&quot; | {{{1}}}
+|}</text>
+    </revision>
+  </page>
+  <page>
+    <title>Template:From Old Wiki</title>
+    <id>13</id>
+    <revision>
+      <id>47</id>
+      <timestamp>2009-11-30T12:53:33Z</timestamp>
+      <contributor>
+        <username>Zoltan padrah</username>
+        <id>7</id>
+      </contributor>
+      <comment>Created page with '{{Boxtemplate| This page is from the old Ktechlab wiki. It may contain inaccurate, or outdated information. Consider reviewing its contents.}}'</comment>
+      <text xml:space="preserve">{{Boxtemplate| This page is from the old Ktechlab wiki. It may contain inaccurate, or outdated information. Consider reviewing its contents.}}</text>
+    </revision>
+  </page>
+</mediawiki>
