@@ -1,0 +1,5 @@
+{| style="margin: -1px 10% 0px; border: 1px solid #aaa; border-left: 10px solid #e73410; background: #fbfbfb;"
+|- 
+|
+| style="padding: 0.25em 0.5em; width: 100%;" | Problem: {{{1}}}
+|}
