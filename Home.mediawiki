@@ -76,6 +76,8 @@ Note that if somebody would like to implement a new feature, he will probabily g
 
 To generate a most recent version of the API documentation, run doxygen within the source directory. Recent versions will create a set of html-files containing all information needed to start developing KTechLab.
 
+[[Main Page|Backup of the old KTechLab wiki]]
+
 == Development ==
 
 === Ideas about KDE4 port ===
