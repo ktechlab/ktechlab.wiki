@@ -1,0 +1,162 @@
+== Color conventions ==
+{{{
+#!div style="background-color:#33FF66"
+green background: comments, notes
+}}}
+
+{{{
+#!div style="background-color:#ff6699"
+red background: problem description
+}}}
+
+{{{
+#!div style="background-color:#ffff99"
+yellow background: notes for further development
+}}}
+
+== Features - overview ==
+{{{
+#!div style="background-color:#33FF66"
+(features in „rough lines”)
+}}}
+ * reating, editing, saving projects
+   * adding, removing files to/from project
+ * creating, editing, saving documents
+ * document types:
+   * circuit
+     * can be simulated
+   * flowcode
+     * set up pic to upload to
+     * can be converted to microbe, hex, assemby
+     * uploaded to pic
+   * text
+     * hex
+     * assembly
+     * microbe
+     * C
+     * can be converted to some other formats and uploaded to the pic
+ * help can be read
+   * for each item there should be help
+
+== Features - detailed ==
+
+{{{
+#!div style="background-color:#33FF66"
+(every feature should be listed here, useful for testing)
+}}}
+
+ * creating, editing, saving projects
+   * adding, removing files to/from projekt
+   * creating subprojects
+ * creating, editing, saving documents
+   * zoom in/out
+   * cut/copy/paste
+   * undo/redo
+ * print
+ * document types:
+   * circuit
+     * can be simulated
+   * flowcode
+     * set up pic to upload to
+     * can be converted to microbe, hex, assemby
+     * uploaded to pic
+   * flowcode & circuit
+     * can be exportedas an image
+     * items can be :
+       * placed on the document by drag and drop
+       * deleted
+       * selected
+       * their properties can be edited
+       * can be rotated
+     * items can be connected
+   * text
+     * hex
+     * assembly
+     * microbe
+     * C
+     * can be converted to some other formats and uploaded to the pic
+       * can be exported as html
+
+{{{
+#!div style="background-color:#33FF66"
+( here should come quite a few features / use cases )
+}}}
+== Class Diagrams ==
+
+=== ktechlab, document, documentifaces, views, viewifaces ===
+
+[[Image(architecture-doc-00.png, 700px)]]
+
+Here are 4 class categories:
+ * Document
+ * DocumentIface
+ * View
+ * ViewIface
+hierarchies.
+{{{
+#!div style="background-color:#33FF66"
+(what are these good for?) they seem to be related to kde & dcop
+}}}
+
+From each category there are 4 levels of abstraction:
+ * Document
+   * TextDocument
+   * ItemDocument
+     * ICNDocument
+       * FlowCodeDocument
+       * CircuitDocument
+
+{{{
+#!div style="background-color:#ffff99"
+( has ICN* any meaning as an abstraction? Is it needed? )
+}}}
+{{{
+#!div style="background-color:#ff6699"
+( the ItemDocumentData class is flawed; there should be a class hierarhy – there are are lots of dynamic_cast -s in its implementation; also the objects should know to convert themselves to XML, to make the structure extensible )
+}}}
+=== Circuit: circuitdocument, *node, connector,*item, component, element ===
+
+[[Image(architecture-doc-00-documents.png, 700px)]]
+
+Relations:
+ * an Item knows about ItemDocument
+ * CNItem about ICNDocument
+ * Component about CircuitDocument
+
+A Connector connects two Nodes.
+There are separate connectors for circuits and for flow documents.
+ECNode is split into JunctionNode and PinNode.
+
+See also class members wiki:KtechlabCircuitDocumentMembers
+
+{{{
+#!div style="background-color:#ff6699"
+The creation of Components is messy and not extensible; the Component class has methods for creating Pins, Wires, …
+}}}
+{{{
+#!div style="background-color:#ff6699"
+There is an ugly tyedef for Variant == Property; WireVector == WireList
+}}}
+{{{
+#!div style="background-color:#ff6699"
+General problem: there are multiple typedefs for ConnectorList, ItemList, NodeList, …
+}}}
+{{{
+#!div style="background-color:#ff6699"
+There are no clearly defined abstraction levels: the left side of the diagram looks like a spider’s net
+}}}
+
+[[Image(architecture-doc-00-circuit-illustration.png)]]
+
+=== Flowdocument: FlowPart, FPNode, FlowCodeDocument, FlowCode ===
+
+[[Image(architecture-doc-00-flowcode.png, 700px)]]
+
+This diagram is similar to the circuitdocument; the separation of abstraction levels is better. The product of this class structure is the FlowCode; the FlowPart class has a generateMicrobe virtual member.
+
+[[Image(architecture-doc-00-flowcode-illustration.png)]]
+{{{
+#!div style="background-color:#33FF66"
+(here should come other diagrams, covering each class at least once)
+(diagrams were created by the Bouml UML modeler, which can load the entire ktechlab code, without becoming unusably slow)
+}}}

@@ -1,0 +1,8 @@
+Eigen integration
+
+should be done, but there are some technical issues
+
+ see wiki:KtechlabSimulatorProposed#integratingEigen
+Attachments
+eigen-result-09.10.12-patch (38.3 KB) - added by zoltan_padrah 3 years ago.
+ Status of the Eigen integration

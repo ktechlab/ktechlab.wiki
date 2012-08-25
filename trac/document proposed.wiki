@@ -1,0 +1,253 @@
+The Qt4 port's architectuire should be here
+
+Note that these modules depend only on QT4 features, so theoretically it's possible to create kde4-less GUI to them.
+
+= CircuitDocument =
+
+[[Image(circuit-1.png, 800px)]]
+
+= FlowCodeDocument =
+
+[[Image(flowcode-2.png, 800px)]]
+
+= Some Code =
+
+{{{
+#!cpp
+/* generic pin interface
+    this is a pin of a model */
+class IPin {
+    float voltage() = 0;
+    // TODO float or double?
+
+    /* the ISimulator parameter exists to underline
+        the fact that this method should be used only in the simulator */
+    void setVoltage(float, ISimulator *) = 0;
+
+    float currentIn() = 0;
+    void setCurrentIn(float, ISimulator *) = 0; /* see comment at setVoltage */
+
+    bool isLogicPin(void) = 0;  /* analog or digital? */
+};
+
+/* correspons to the component */
+class IElectronicModel {
+
+    int numberOfPins() = 0;
+
+    IPin * pinNumber(int) = 0;  /* get a given pin */
+
+    // types of models
+    bool isNonLinear() = 0; /* needs iterative solving */
+    bool isReactive() = 0;  /* or does it have "memory" ? */
+
+
+    /* equation describing methods, for getting the coefficients of the equations;
+       - this section is performance-critical
+       - we can't have memory copy of coefficients, as these values will be stored in
+            a bigger matrix */
+     // TODO what kind of matrixes do we want to have?
+     float eqA(int,int);    // a given element on given position
+
+};
+
+/* corresp. to wire */
+class IWire {
+
+    /* get a pin on one end of the wire; can be null */
+   IPin * oneEnd() = 0; // better names are always welcome...
+
+   /* the other end */
+   IPin * otherEnd() = 0;
+
+   /* FIXME this interface looks nice, but we will have a mess when we want to connect two connectors.
+      -  better with UUID-s, of pins of connectos?
+      - give other 2 methods, which tell is the wire is between a pin or other wire?
+    */
+};
+
+// FIXME these interfaces don't look extraodrinary well. who should query who? Simulator vs Document
+
+class ISimulatedDocument {
+    // get the informations of the circuit
+
+    int numberOfWires()=0; // == number of connectors
+    IWire * wireNumber(int)=0;
+
+    int numberOfModels()=0; // == number of components
+    IModel * modelNumber(int)=0;
+};
+
+/* this interface should be implemented by the actual simulator */
+class ISimulator {
+    /* attach the simulator to a specified document, preferably in a consturctor */
+    ISimulator(ISimulatedDocument)=0;
+
+    /* called when the configuration / connections in the circuit have changed */
+    void circuitChanged() = 0;
+
+    /* get/set the value of ( time in the program ) / (time elapsed in the circuit ) ratio */
+    float timeDownscaleFactor() = 0; // FIXME better name?
+    void setTimeDownscaleFactor(float) = 0;
+
+    /* get/set the maximal size of a time step in the simulation */
+    float maxTimeStep() = 0;
+    void setMaxTimeStep(float) = 0;
+
+    /* other useful commands here */
+    void reset() = 0;
+    void pause()=0;
+    void unpause()=0;
+};
+
+}}}
+
+= Second version =
+
+{{{
+#!cpp
+
+/* generic pin interface
+    this is a pin of a model */
+class IPin {
+    double voltage() = 0;
+
+    /* the ISimulator parameter exists to underline
+        the fact that this method should be used only in the simulator */
+    void setVoltage(double, ISimulator *) = 0;
+
+    double currentIn() = 0;
+    void setCurrentIn(double, ISimulator *) = 0; /* see comment at setVoltage */
+
+    /* logic input or logic output or analog */
+    bool isLogicIn(void) = 0;   /* infinite input impedance; acts as comparator at input */
+    bool isLogicOut(void) = 0;  /* small output impedance, 2 possible output values */
+        // FIXME how do we model 3 state logic? as analog?
+};
+
+/* correspons to the component */
+class IElectronicModel {
+
+    // --- analog part of the model
+
+    int numberOfAnalogPins() = 0;
+
+    IPin * analogPinNumber(int) = 0;  /* get a given pin */
+
+    // types of models
+    bool isNonLinear() = 0; /* needs iterative solving */
+
+    /* equation describing methods, for getting the coefficients of the equations;
+       - this section is performance-critical
+       - we can't have memory copy of coefficients, as these values will be stored in
+            a bigger matrix */
+     // TODO what kind of matrixes do we want to have?
+     double eqA(int,int);    // a given element on given position
+
+    // --- digital part of the model
+
+    int numberOfDigitalPins() = 0;
+
+    IPin * digitalPinNumber(int) = 0;
+
+    /* makes the model to calculate the voltage on its digital pins */
+    double digitalOutputVoltage(int) = 0;
+        // NOTE 3-state pins should be considered analog
+
+    /* this splitting might help to create the sibcircuit model in a more cleaner way:
+        - digital nodes can be handled by model
+        - analog models added to the main circuit's matrix  */
+
+    // ------
+
+    // looks like a hack, but might come handy in some extreme cases; GPsimProcessors come to my mind
+    void onSimulationStep() = 0;
+};
+
+
+/* corresp. to wire */
+class IWire {
+
+    /* get a pin on one end of the wire; can be null */
+   IPin * oneEnd() = 0; // better names are always welcome...
+
+   /* the other end */
+   IPin * otherEnd() = 0;
+
+   /* value of current flowing from "oneEnd" to "otherEnd" */
+   double currentThroughWire() = 0;
+
+   /* FIXME this interface looks nice, but we will have a mess when we want to connect two connectors.
+      -  better with UUID-s, of pins of connectos?
+      - give other 2 methods, which tell is the wire is between a pin or other wire?
+    */
+};
+
+// FIXME these interfaces don't look extraodrinary well. who should query who? Simulator vs Document
+
+class ISimulatedDocument {
+    // get the informations of the circuit
+
+    int numberOfWires()=0; // == number of connectors
+    IWire * wireNumber(int)=0;
+
+    int numberOfModels()=0; // == number of components
+    IModel * modelNumber(int)=0;
+};
+
+/* this interface should be implemented by the actual simulator */
+class ISimulator {
+    /* attach the simulator to a specified document, preferably in a consturctor */
+    ISimulator(ISimulatedDocument)=0;
+
+    /* called when the configuration / connections in the circuit have changed */
+    void circuitChanged() = 0;
+        /* on circuit change:
+            - query the list of wires, pins, models
+            - split document in circuits (==independent, non-connected parts)
+            - on each circuit:
+                - group pins together, based on connections
+                - decide if a node group (we currently have such class in ktechlab...) is
+                    a digital group (1 digital output and many digital inputs)
+                - search for a ground node (if there is no explicit ground, then the situation
+                    becomes interesting; algorithms needed...)
+                - allocate positions in analog matrix
+                - create list of reactive elements
+                - decide if the system is liniar or nonliniar
+                - create map of (matrix solutions) -> (pins)
+                - list all branches that contain more than one element in parallel
+                - create graph of element currents, so wire currents can be found faster
+
+        */
+        /* on 1 simulation step:
+            - for each circuit:
+                - run "onSimulatorStep" on all models
+                - run through the logic node graph, and get all the needed logical output voltages
+                - solve the analog matrix
+                    - if iterative solving is needed, do that way
+                    - else linear, faster solving
+                - on each non-obvious branch (more elements in parallel)
+                    - calculate the currents through each element
+                    - map the currents to wires (kirchoff current law: apply and verify)
+                - from the found voltages, map back to pin voltages
+        */
+
+    // the current time in simulation != time in program
+    double timeInSimulation() = 0;
+    // value of the last time step
+    double lastTimeStep() = 0;
+
+    /* get/set the value of ( time in the program ) / (time elapsed in the circuit ) ratio */
+    double timeDownscaleFactor() = 0; // FIXME better name?
+    void setTimeDownscaleFactor(double) = 0;
+
+    /* get/set the maximal size of a time step in the simulation */
+    double maxTimeStep() = 0;
+    void setMaxTimeStep(double) = 0;
+
+    /* other useful commands here */
+    void reset() = 0;
+    void pause()=0;
+    void unpause()=0;
+};
+}}}

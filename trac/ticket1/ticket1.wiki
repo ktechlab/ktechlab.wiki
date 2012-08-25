@@ -1,0 +1,75 @@
+quoting the readme:
+
+ As i have little experience with patches i will explain you how i did and how it works for me,
+ not sure if this is the proper way, if you think it should be made in another way please tell me.
+ I made this diff patch this way:
+
+ diff -crB src src2 > ktl_src_0.3.7.patch
+
+ Aply to the src folder, then run it just from the upper level.
+ This is the way that works for me to aply the patch:
+ 1\u00ba try the patch without doing nothing:
+
+ patch --dry-run -p0 -c -i ktl_src_0.3.7.patch
+
+ if output is ok aply the patch:
+
+ patch -p0 -c -i ktl_src_0.3.7.patch
+
+
+
+ The changes are in several files, involving parallel port, gpsimprocessor, simulator and support for some pics.
+
+ PIC SIMULATION:
+
+ Now the simulation run in two diferent ways:
+
+ -When runed from the circuit button (play), simulation goes at real time,
+ registers are not updated, breakpoints doesn't have effect, it's just like powering the pic.
+
+ -When running from the code (execute), it run slower and updates registers view every 25 ms
+ and every cicle when step-by-step, breakpoints and any other debug feature works here.
+
+ There is a property in pic components that allow to select the clock speed,
+ this is needed for the real-time aproach.
+
+ The way that this value is coded to be accesible from simulator.cpp perhaps is not the best:
+
+ piccomponent.cpp calls gpsimproccesor.cpp::SetClockSpeed?() to set the value in
+ the variable Clock_Mhz; and simulator calls gpsimproccesor.cpp::ClockSpeed?()
+ to read the actual value and proceed to the cicles skip when needed.
+
+
+ i made a 5x loop inside logic update to run the pic at 5e6, this keep the cpu not too high,
+ but pic output is only undated to the circuit at 1e6... just a first try.
+ Inside this loop works the clock speed stuff, skiping cicles depending on the clock speed.
+
+ The principal change made in gpsimprocessor is very simple:
+ in gpsimproccesor.cpp::executeNext() is used the gpsim function step_one(false)
+ that is a "low level" one and ktechlab tryes to take care about interrupts,
+ i just changed to: step(1, false) that is a higher lever gpsim function
+ that take cares itself about interrupts and some other stuff,
+ then ktl run faster and the cpu ussage goes down a lot.
+
+ All the other stuff is to manage clock speed and to run in different mode when
+ running from the play button is the circuit document or from the the code document.
+ In both modes step(1, false) is used, but when runned from the circuit document
+ no registers update is done.
+
+ PARALLEL PORT:
+
+ For the parallel port there was one register[] to manage all port registers: data, status, control.
+ I divided in 3, one for each port register, this way each one can be configured as input or output.
+ There was also an error: inputs bit-values were readed this way: bit_value = 1<<pos or readed_value...
+ then bit-value will allways be 1, i just changed to bit-value = 1<<pos and readed-value.
+ That's all.
+
+ This is not a deninitive patch... there are somethings to be cleaned, and i don't know if this will be accepted to be included in the next release.
+ I see that in the trunk there are a lot of changes, then this patch onlu work for 0.3.7 branch.
+
+ Then i don't know if a 0.3.7 versi\u00f3n will be released or it will go directly to 0.4
+ If the 0.4 will be the next release, i will not do more work in 0.3.7 but try to do it from the last trunk revision or what you want.
+
+ Then you can tell me what of these changes do you really want to be included in what version and some other corrections and i will do a clean patch with your instructions.
+
+ Regards.

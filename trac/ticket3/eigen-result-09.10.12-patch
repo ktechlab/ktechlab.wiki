@@ -1,0 +1,1099 @@
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.cpp	(working copy)
+@@ -44,6 +44,19 @@
+ 	m_inMap = 0;
+ }
+ 
++double& Matrix::g(CUI i, CUI j) 
++{
++    const unsigned int mapped_i = m_inMap[i];
++    if(mapped_i < max_k) max_k = mapped_i;
++
++    if(j < max_k) max_k = j;
++
++        // I think I need the next line...
++    if(max_k > 0) max_k--;
++
++    return(*m_mat)[mapped_i][j];
++}
++        
+ void Matrix::swapRows(CUI a, CUI b)
+ {
+ 	if(a == b) return;
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/Makefile.am	(working copy)
+@@ -14,5 +14,5 @@
+ libtechmath_la_LIBADD =
+ 
+ 
+-noinst_HEADERS = matrix.h qmatrix.h qvector.h
++noinst_HEADERS = matrix.h matrix_eigen.h qmatrix.h qvector.h vector_eigen.h
+ libtechmath_la_LDFLAGS = -no-undefined
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.h
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.h	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/math/matrix.h	(working copy)
+@@ -87,26 +87,20 @@
+          * @param i 
+          * @param j 
+          * @return 
++         * 
++         * It seems this function is used to get / set elements in the matrix
+          */
+-        double &g(CUI i, CUI j) {
+-                const unsigned int mapped_i = m_inMap[i];
+-                if(mapped_i < max_k) max_k = mapped_i;
++        double &g(CUI i, CUI j);
+ 
+-                if(j < max_k) max_k = j;
+-
+-                // I think I need the next line...
+-                if(max_k > 0) max_k--;
+-
+-                return(*m_mat)[mapped_i][j];
+-        }
+-
+         /**
+          * @todo DOCUMENT THIS 2
+          * @param i 
+          * @param j 
+          * @return 
+          */
++        /*
+         double  g(CUI i, CUI j) const { return m_mat->at(m_inMap[i], j); }
++        */
+ 
+         /**
+         * Multiplies this matrix by the Vector rhs, and places the result
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/flowparts/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/flowparts/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/flowparts/Makefile.am	(working copy)
+@@ -1,6 +1,6 @@
+ INCLUDES = -I$(top_srcdir)/src -I$(top_srcdir)/src/electronics \
+ 	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/gui -I$(top_srcdir)/src/languages \
+-	-I$(top_srcdir)/src/micro $(all_includes)
++	-I$(top_srcdir)/src/micro -I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 $(all_includes)
+ METASOURCES = AUTO
+ noinst_LTLIBRARIES =  libflowparts.la
+ noinst_HEADERS = callsub.h delay.h end.h flowconnector.h flowconnectorlist.h \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/Makefile.am	(working copy)
+@@ -10,7 +10,7 @@
+ 	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/electronics/models \
+ 	-I$(top_srcdir)/src/electronics/simulation -I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui \
+ 	-I$(top_srcdir)/src/gui/itemeditor -I$(top_srcdir)/src/languages -I$(top_srcdir)/src/mechanics \
+-	-I$(top_srcdir)/src/micro $(all_includes)
++	-I$(top_srcdir)/src/micro -I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 $(all_includes)
+ 
+ # the library search path. 
+ 
+@@ -76,7 +76,7 @@
+ rc_DATA = ktechlabui.rc ktechlabcircuitui.rc \
+ 	ktechlabflowcodeui.rc ktechlabitemviewui.rc ktechlabmechanicsui.rc ktechlabtextui.rc ktechlabkateui.rc
+  
+-SUBDIRS = contexthelp core drawparts math electronics flowparts gui languages \
++SUBDIRS = contexthelp core drawparts electronics flowparts gui languages math \
+ 	mechanics micro
+ 
+ #iconsdir = $(kde_datadir)/ktechlab/icons
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/electronicconnector.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/electronicconnector.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/electronicconnector.cpp	(working copy)
+@@ -36,10 +36,12 @@
+ 
+ ElectronicConnector::~ElectronicConnector()
+ {
+-/* Something else is deleting wires, FIXME, figure out what the deal is. 
++/* Something else is deleting wires, FIXME, figure out what the deal is.  */
++    // CircuitICNDocument::flushDelecteList deletes the wires ?
++    //
+ 	for (unsigned i = 0; i < m_wires.size(); i++)
+ 		delete m_wires[i];
+-*/
++
+ 	m_wires.resize(0);
+ }
+ 
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/components/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/components/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/components/Makefile.am	(working copy)
+@@ -1,7 +1,7 @@
+-INCLUDES = -I$(top_srcdir)/src \
+-	-I$(top_srcdir)/src/electronics -I$(top_srcdir)/src/electronics/components \
+-	-I$(top_srcdir)/src/electronics/simulation -I$(top_srcdir)/src/gui -I$(top_srcdir)/src/languages \
+-	-I$(top_srcdir)/src/micro $(glib_cflags) $(all_includes)
++INCLUDES = -I$(top_srcdir)/src -I$(top_srcdir)/src/electronics \
++	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/electronics/simulation -I$(top_srcdir)/src/gui \
++	-I$(top_srcdir)/src/languages -I$(top_srcdir)/src/micro -I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 \
++	$(all_includes) $(glib_cflags)
+ 
+ METASOURCES = AUTO
+ noinst_HEADERS = ecdiode.h ecsevensegment.h eckeypad.h ec555.h \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/wire.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/wire.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/wire.cpp	(working copy)
+@@ -115,7 +115,7 @@
+ {
+ 	double temp;
+ 	if((temp = m_pStartPin->voltage() - m_pEndPin->voltage()) && Simulator::self()->isSimulating()) {
+-		kdError() << k_funcinfo << "Wire voltage error: " << temp << endl;
++		// kdError() << k_funcinfo << "Wire voltage error: " << temp << endl;
+ 	}
+ 
+ 	return m_pStartPin->voltage();
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/circuitdocument.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/circuitdocument.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/circuitdocument.cpp	(working copy)
+@@ -425,6 +425,8 @@
+ 		}
+ 	}
+ 
++        kdDebug() << k_funcinfo << "Number of unassignedPins = " << unassignedPins.size() << "\n";
++        
+ 	m_wireList.clear();
+ 
+ 	const ConnectorList::const_iterator connectorListEnd = m_connectorList.end();
+@@ -453,6 +455,8 @@
+ 		splitIntoCircuits(&*it);
+ 
+ 	// Stage 3: Initialize the circuits
++        kdDebug() << k_funcinfo << "number of circuits: " << m_circuitList.size() << "\n";
++        
+ 	const CircuitList::iterator circuitListEnd = m_circuitList.end();
+ 	for (CircuitList::iterator it = m_circuitList.begin(); it != circuitListEnd; ++it)
+ 		(*it)->init();
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.cpp	(working copy)
+@@ -11,6 +11,8 @@
+ #include <cmath>
+ #include <map>
+ 
++#include <kdebug.h>
++
+ #include "circuit.h"
+ #include "circuitdocument.h"
+ #include "element.h"
+@@ -167,6 +169,7 @@
+ 		}
+ 
+ 		if (nodes.size() > 0) {
++                    kdDebug() << k_funcinfo << "Associated nodes to an equation: " << associated.size() << "\n";
+ 			eqs.insert(std::make_pair(associated.size(), nodes));
+ 		}
+ 	}
+@@ -176,6 +179,11 @@
+ 	delete m_pLogicCacheBase;
+ 	m_pLogicCacheBase = 0;
+ 
++        kdDebug() << k_funcinfo << 
++                " number of pins = " << m_pinList.size() <<
++                "  cnodeCount = " << cnodeCount << 
++                "  branchCount = " << branchCount << "\n";
++        
+ // ### ##########################################################
+ 	delete m_elementSet;
+ 	m_elementSet = new ElementSet(this, cnodeCount, branchCount);
+@@ -330,8 +338,8 @@
+ 		} else 	node = node->addOrGetLow();
+ 	}
+ 
+-	QuickVector *data = node->getData();
+-	if (data && data->size() == (m_elementSet->cnodeCount() + m_elementSet->cbranchCount())) {
++	Eigen::VectorXd *data = node->getData();
++	if (data && ( data->size() == (m_elementSet->cnodeCount() + m_elementSet->cbranchCount()) )) {
+ 		m_elementSet->loadX(data);
+ 		m_elementSet->updateInfo();
+ 		return;
+@@ -373,8 +381,11 @@
+ 		return;
+ 
+ 	if (m_bCanCache) {
++                // FIXME cacheing
+ 		if (!m_elementSet->bChanged() && !m_elementSet->AChanged())
+ 			return;
++         //   kdDebug() << k_funcinfo << "bChanged: " << m_elementSet->bChanged() 
++         //           << "Achanged: " << m_elementSet->AChanged() << "\n";
+ 
+ 		cacheAndUpdate();
+ 		updateNodalVoltages();
+@@ -464,7 +475,7 @@
+ /*!
+     \fn LogicCacheNode::*GetData()
+  */
+-QuickVector *LogicCacheNode::getData() const
++Eigen::VectorXd *LogicCacheNode::getData() const
+ {
+ 	return data;
+ }
+@@ -474,7 +485,7 @@
+  */
+ void LogicCacheNode::setData(const ElementSet *aSet)
+ {
+-	const QuickVector *newData = aSet->xForCache();
++	const Eigen::VectorXd *newData = aSet->xForCache();
+ 
+ 	if(data) {
+ 		if(data->size() == newData->size()) {
+@@ -483,7 +494,7 @@
+ 		} else delete data;
+ 	}
+ 
+-	data = new QuickVector(newData);
++	data = new Eigen::VectorXd( *newData );
+ }
+ //END class LogicCacheNode
+ 
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.h
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.h	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.h	(working copy)
+@@ -13,8 +13,10 @@
+ 
+ #include <set>
+ #include <cassert>
+-#include "math/matrix.h"
+ 
++#include "Eigen/Core"
++#include "Eigen/LU"
++
+ class CBranch;
+ class Circuit;
+ class CNode;
+@@ -27,6 +29,7 @@
+ typedef std::set<NonLinear*> NonLinearList;
+ typedef std::set<LogicIn*> LogicInSet;
+ 
++// FIXME documentation doens't reflect current status
+ /**
+ Steps in simulation of a set of elements:
+ (1) Create this class with given number of nodes "n" and voltage sources "m"
+@@ -52,11 +55,13 @@
+ 	 * the ground nodes, before adding any elements.
+ 	 */
+ 	ElementSet(Circuit *circuit, const int n, const int m);
++        
+ 	/**
+ 	 * Destructor. Note that only the matrix and supporting data is deleted.
+ 	 * i.e. Any elements added to the circuit will not be deleted.
+ 	 */
+ 	~ElementSet();
++        
+ 	Circuit *circuit() const {
+ 		return m_pCircuit;
+ 	}
+@@ -64,18 +69,32 @@
+ 	void addElement(Element *e);
+ 	void setCacheInvalidated();
+ 
+-	inline bool AChanged() const { return p_A->isChanged();    }
+-	inline double &Ag(CUI i, CUI j) { return p_A->g(i, j); }
++	inline bool AChanged() const // { return p_A->isChanged();    }
++            { return m_A_changed; }
++        
++        // this kind of interface sucks, since we can't know if A has actually changed
++	double & Ag(const unsigned int i, const unsigned int j) // { return p_A->g(i, j); }
++            { return (*mp_A)(i,j); }
+ 
+-	inline bool bChanged() const { return p_b->isChanged();    }
+-	inline void bUnchanged() const {      p_b->setUnchanged(); }
+-	inline double &bValue(unsigned int index) { return (*p_b)[index]; }
++	inline bool bChanged() const //{ return p_b->isChanged();    }
++            { return m_b_changed; }
++        
++	inline void bUnchanged() // const {      p_b->setUnchanged(); }
++            { m_b_changed = false; }
++        
++	double &bValue(unsigned int index) // { return (*p_b)[index]; }
++            { return (*mp_b)(index); }
+ 
+-	inline void setXLoc(CUI loc, double val) { (*p_x)[loc] = val; }
+-	inline double &xValue(unsigned int index) { return (*p_x)[index]; }
+-	void loadX(const QuickVector *other);
++	void setXLoc(const unsigned int loc, double val) // { (*p_x)[loc] = val; }
++            { (*mp_x)(loc) = val; } 
++        
++	double &xValue(unsigned int index) // { return (*p_x)[index]; }
++            { return (*mp_x)(index); }
++        
++	void loadX(const Eigen::VectorXd *other);
++        
+ 	/** special function to cache our x vector, use only for that! */
+-	inline QuickVector *xForCache() const { return p_x; }
++	inline Eigen::VectorXd *xForCache() const { return mp_x; }
+ 
+ 	/**
+ 	 * @return if we have any nonlinear elements (e.g. diodes, tranaistors).
+@@ -122,9 +141,18 @@
+ 
+ private:
+ // calc engine stuff
+-	Matrix *p_A;
+-	QuickVector *p_x;
+-	QuickVector *p_b;
++    // TODO make these simple members
++    Eigen::LU<Eigen::MatrixXd> *mp_lu; // member pointer -> should be freed by this class
++    Eigen::MatrixXd *mp_A;
++    Eigen::VectorXd *mp_x;
++    Eigen::VectorXd *mp_b;
++    bool m_A_changed;
++    bool m_b_changed;
++    
++    // old stuff
++    /* Matrix *p_A;
++    QuickVector *p_x;
++    QuickVector *p_b; */
+ // end calc engine stuff.
+ 
+ 	ElementList m_elementList;
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.cpp	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/elementset.cpp	(working copy)
+@@ -21,10 +21,13 @@
+ #include <iostream>
+ #include <cassert>
+ 
++// TODO: fix caching
++
+ ElementSet::ElementSet(Circuit *circuit, const int n, const int m)
+ 		:  m_cb(m), m_cn(n), m_pCircuit(circuit) {
+ 	int tmp = m_cn + m_cb;
+ 
++        /*
+ 	if (tmp) {
+ 		p_A = new Matrix(tmp);
+ 		p_b = new QuickVector(tmp);
+@@ -33,6 +36,24 @@
+ 		p_A = 0;
+ 		p_x = p_b = 0;
+ 	}
++        */
++        if( tmp ) {
++            mp_A = new Eigen::MatrixXd(tmp, tmp);
++            mp_b = new Eigen::VectorXd(tmp);
++            mp_x = new Eigen::VectorXd(tmp);
++            // hack?
++            mp_A->setZero(tmp, tmp);
++            mp_b->setZero(tmp);
++            mp_x->setZero(tmp);
++        } else {
++            mp_A = NULL;
++            mp_b = NULL;
++            mp_x = NULL;
++        }
++        mp_lu = NULL;
++        
++        m_A_changed = true;
++        m_b_changed = true;
+ 
+ 	m_cnodes = new CNode*[m_cn];
+ 	for (uint i = 0; i < m_cn; i++) {
+@@ -64,12 +85,20 @@
+ 	delete[] m_cnodes;
+ 	delete m_ground;
+ 
++        /*
+ 	if (p_A) delete p_A;
+ 	p_A = 0; 
+ 	if (p_b) delete p_b;
+ 	p_b = 0;
+ 	if (p_x) delete p_x;
+ 	p_x = 0;
++        */
++        if( mp_A ) delete mp_A;
++        mp_A = NULL;
++        if( mp_b ) delete mp_b;
++        mp_b = NULL;
++        if( mp_x ) delete mp_x;
++        mp_x = NULL;
+ }
+ 
+ void ElementSet::setCacheInvalidated() {
+@@ -91,7 +120,14 @@
+ }
+ 
+ void ElementSet::doNonLinear(const int maxIterations, const double maxErrorV, const double maxErrorI) {
+-	QuickVector *p_x_prev = new QuickVector(p_x);
++    
++    // FIXME cleanup here 2
++    
++    // FIXME no caching done (yet)
++    // FIXME can be done the x_prev and x only changed with pointer operations?
++    // TODO make p_x_prev member of ElementSet
++    
++	Eigen::VectorXd *p_x_prev = new Eigen::VectorXd(*mp_x);
+ 
+ 	// And now tell the cnodes and cbranches about their new voltages & currents
+ 	updateInfo();
+@@ -104,12 +140,12 @@
+ 		for (NonLinearList::iterator it = m_cnonLinearList.begin(); it != end; ++it)
+ 			(*it)->update_dc();
+ 
+-		*p_x = *p_b;  // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
++		// *mp_x = *mp_b;  // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+ 
+-if(!p_A->validate()) {
++/* if(!p_A->validate()) {
+ std::cout << "ERROR: invalid matrix!!!" << std::endl;
+ break;
+-}
++} 
+ 
+ // we burn most of our CPU cycles when we make these calls.
+ 		p_A->performLU();
+@@ -119,14 +155,32 @@
+ 
+ 		p_A->fbSub(p_x);
+ // #########################
++*/
++                // solve the equation using Eigen
++                if( m_A_changed || m_b_changed ) {
++                    // invalidate the LU
++                    if( mp_lu )
++                        delete mp_lu;
++                    mp_lu = new Eigen::LU<Eigen::MatrixXd>( *mp_A );
++                //    m_A_changed = false;
++                    
++                }
++                    // this is a workaround for Eigen bug (?), as it stops the application
++                    // see: http://bitbucket.org/eigen/eigen2/issue/34/lu-solve-assertion-faliure
++                    // bug fixed in newest trunk -- import that and remove the check
++                if( mp_lu->rank() != 0  ){
++                    mp_lu->solve( *mp_b, mp_x );
++                } else
++                    kdError() << k_funcinfo << "No (unique) solution for the circuit!\n";
++                
++                
++	//	updateInfo();
+ 
+-		updateInfo();
+-
+ 		// Now, check for convergence
+ 		bool converged = true;
+ 
+ 		for (unsigned i = 0; i < m_cn; ++i) {
+-			double diff = std::abs((*p_x_prev)[i] - (*p_x)[i]);
++			double diff = std::abs((*p_x_prev)(i) - (*mp_x)(i));
+ 
+ 			if (diff > maxErrorI) {
+ 				converged = false;
+@@ -136,7 +190,7 @@
+ 
+ 		if (converged) {
+ 			for (unsigned i = m_cn; i < m_cn + m_cb; ++i) {
+-				double diff = std::abs((*p_x_prev)[i] - (*p_x)[i]);
++				double diff = std::abs((*p_x_prev)(i) - (*mp_x)(i));
+ 
+ 				if (diff > maxErrorV) {
+ 					converged = false;
+@@ -145,50 +199,82 @@
+ 			}
+ 		}
+ 
+-		*p_x_prev = *p_x; // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
++		*p_x_prev = *mp_x; // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+ 
+ 		if (converged) break;
+ 	} while (++k < maxIterations);
+ 
+ 	delete p_x_prev;
++        
++    updateInfo();
++
+ }
+ 
+-void ElementSet::loadX(const QuickVector *other) {
+-	assert(other->size() == p_x->size());
++void ElementSet::loadX(const Eigen::VectorXd *other) {
++	assert(other->size() == mp_x->size());
+ 	
+-	*p_x = *other;
++	*mp_x = *other;
+ }
+ 
+ bool ElementSet::doLinear(bool performLU) {
+-	if(!m_cnonLinearList.empty() || !p_b->isChanged() || !p_A->validate())
++    // FIXME cleanup here 1
++	if(!m_cnonLinearList.empty() ) // || m_b_changed ) //|| !p_A->validate())
+ 		return false;
+ 
+-	if (performLU) {
+-		p_A->performLU();
+-// if this test fails, the calculation engine under the simulator is broken =( -- and it is.
+-//assert(p_A->validateLU() < 1e-4); 
+-	}
++	if (performLU || (mp_lu == NULL) || (m_A_changed)) {
++		// p_A->performLU();
++            if( mp_lu )
++                delete mp_lu;
++            mp_lu = new Eigen::LU<Eigen::MatrixXd>( *mp_A );
++            m_A_changed = false;
++        }
++        
++            
++	// *p_x = *p_b;   // <<< why does this code work, when I try it, I always get the default shallow copy.
+ 
+-	*p_x = *p_b;   // <<< why does this code work, when I try it, I always get the default shallow copy.
++        // test before try to solve
++        //displayEquations();
++        //kdDebug() << k_funcinfo << "LU isSurjective: " << mp_lu->isSurjective() <<
++        //            "\n\tLU isInjective: " << mp_lu->isInjective() <<
++        //            "\n\tLU isInvertible: " << mp_lu->isInvertible() << 
++        //            "\n\t rank of the matrix: " << mp_lu->rank() << "\n" ;
++            
++            
++	// p_A->fbSub(p_x);
++        // if( mp_lu->isInvertible() ){
++        
++        // this is a workaround for Eigen bug (?), as it stops the application
++        // see: http://bitbucket.org/eigen/eigen2/issue/34/lu-solve-assertion-faliure
++        // bug fixed in newest trunk -- import that and remove the check
++        if( mp_lu->rank() != 0 ) 
++            mp_lu->solve( *mp_b, mp_x);
++        else
++            kdError() << k_funcinfo << "No (unique) solution for the circuit!\n";
+ 
+-	p_A->fbSub(p_x);
+-
++        //for(int i=0; i < mp_x->size(); i++)
++        //    kdDebug() << k_funcinfo << "mp_x( " << i << ") = " << (*mp_x)(i) << "\n";
++        // std::cout << "  x = " << *mp_x << "\n";
++        
+ 	updateInfo();
+-	p_b->setUnchanged();
++	// p_b->setUnchanged();
+ 
+ 	return true;
+ }
+ 
+ void ElementSet::updateInfo() {
++    
++    //for(int i = 0; i< mp_x->size(); i++)
++    //    kdDebug() << "pre: mp_x(" << i << ") = " << (*mp_x)(i) << "\n";
++    
+ 
+ //update voltage
+ 	for (uint i = 0; i < m_cn; i++) {
+-		const double v = (*p_x)[i];
++		const double v = (*mp_x)(i);
+ 
+ 		if (std::isfinite(v)) {
+ 			m_cnodes[i]->setVoltage(v);
+ 		} else {
+-			(*p_x)[i] = 0.;
++			(*mp_x)(i) = 0.;
+ 			m_cnodes[i]->setVoltage(0);
+ 		}
+ 	}
+@@ -196,13 +282,13 @@
+ // update current.
+ 	for (uint i = 0; i < m_cb; i++) {
+ 		// NOTE: I've used lowercase and uppercase "I" here, so be careful!
+-		const double I = (*p_x)[i + m_cn];
++		const double I = (*mp_x)(i + m_cn);
+ 
+ 		if (std::isfinite(I)) {
+ 			m_cbranches[i]->setCurrent(I);
+ 		} else {
+ // TODO: More advanced error checking, I think this is where our circuits stall out.
+-			(*p_x)[i + m_cn] = 0.;
++			(*mp_x)(i + m_cn) = 0.;
+ 			m_cbranches[i]->setCurrent(0);
+ 		}
+ 	}
+@@ -214,6 +300,10 @@
+ 		(*i)->check();
+ 	}
+ 	}
++        
++        // log X voltage
++        //for(int i = 0; i< m_cn; i++)
++        //    kdDebug() << "cn voltage (" << i << ") = " << m_cnodes[i]->voltage() << "\n";
+ }
+ 
+ void ElementSet::displayEquations() {
+@@ -226,18 +316,22 @@
+ 		std::cout << "( ";
+ 
+ 		for (uint j = 0; j < m_cn + m_cb; j++) {
+-			const double value = p_A->g(i, j);
++			const double value = (*mp_A)(i, j);
+ // 			if	( value > 0 ) cout <<"+";
+ // 			else if ( value == 0 ) cout <<" ";
+ 			std::cout.width(10);
+ 			std::cout << value << " ";
+ 		}
+ 
+-		std::cout << ") ( " << (*p_x)[i] << " ) = ( ";
+-		std::cout << (*p_b)[i] << " )" << std::endl;
++		std::cout << ") ( " << (*mp_x)[i] << " ) = ( ";
++		std::cout << (*mp_b)[i] << " )" << std::endl;
+ 	}
+ 
+ 	std::cout << "A_LU:" << std::endl;
+-	p_A->displayLU(std::cout);
++	// p_A->displayLU(std::cout);
++        if( mp_lu == NULL)
++            std::cout << mp_lu->matrixLU() << std::endl;
++        else
++            std::cout << "(null)\n";
+ }
+ 
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.h
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.h	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/circuit.h	(working copy)
+@@ -33,13 +33,13 @@
+ 	~LogicCacheNode();
+ 	LogicCacheNode *addOrGetHigh();
+ 	LogicCacheNode *addOrGetLow();
+-	QuickVector *getData() const;
++	Eigen::VectorXd *getData() const;
+ 	void setData(const ElementSet *newData);
+ 
+ private: 
+ 	LogicCacheNode *high;
+ 	LogicCacheNode *low;
+-	QuickVector *data;
++	Eigen::VectorXd *data;
+ };
+ 
+ /**
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/simulation/Makefile.am	(working copy)
+@@ -1,4 +1,5 @@
+-INCLUDES = -I$(top_srcdir)/src -I$(top_srcdir)/src/electronics $(all_includes)
++INCLUDES = -I$(top_srcdir)/src -I$(top_srcdir)/src/electronics \
++	-I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 $(all_includes)
+ METASOURCES = AUTO
+ noinst_LTLIBRARIES =  libelements.la
+ libelements_la_SOURCES = cccs.cpp ccvs.cpp circuit.cpp currentsource.cpp \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/electronics/Makefile.am	(working copy)
+@@ -2,11 +2,12 @@
+ 	-I$(top_srcdir)/src/drawparts -I$(top_srcdir)/src/electronics \
+ 	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/electronics/simulation \
+ 	-I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui -I$(top_srcdir)/src/languages \
+-	-I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro $(all_includes) $(glib_cflags)
++	-I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro -I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 \
++	$(all_includes) $(glib_cflags)
+ 
+ METASOURCES = AUTO
+ 
+-SUBDIRS = simulation models components
++SUBDIRS = components models simulation
+ 
+ noinst_LTLIBRARIES = libelectronics.la
+ 
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/propertyeditor.h
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/propertyeditor.h	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/propertyeditor.h	(working copy)
+@@ -14,6 +14,7 @@
+ #define PROPERTYEDITOR_H
+ 
+ #include <qvariant.h>
++#include <qguardedptr.h>
+ #include <qdict.h>
+ 
+ #include <klistview.h>
+@@ -28,109 +29,111 @@
+ //! A list view to edit any type of properties
+ 
+ class PropertyEditor : public KListView {
+-	Q_OBJECT
++    Q_OBJECT
+ 
+-public:
++    public:
+ 	/*! Creates an empty PropertyEditor with \a parent as parent widget.
+-	*/
+-	PropertyEditor(QWidget * parent = 0, const char * name = 0);
+-	virtual ~PropertyEditor();
++         */
++        PropertyEditor(QWidget * parent = 0, const char * name = 0);
++        virtual ~PropertyEditor();
+ 
+ 	/*! Reset the list, ie clears all items in the list.
+-	   if \a editorOnly is true, then only the current editor will be cleared, not the whole list.
+-	*/
+-	void reset();
++        if \a editorOnly is true, then only the current editor will be cleared, not the whole list.
++         */
++        void reset();
+ 
+ 	/**
+-	 * Updates the list of Property editors from the items selected in
+-	 * \a itemGroup.
+-	 */
+-	void create(ItemGroup * itemGroup);
++         * Updates the list of Property editors from the items selected in
++         * \a itemGroup.
++         */
++        void create(ItemGroup * itemGroup);
+ 
+-	virtual QSize sizeHint() const;
++        virtual QSize sizeHint() const;
+ 	/**
+-	 * @internal used by PropertySubEditor and PropertyEditor.
+-	 */
+-	bool handleKeyPress(QKeyEvent* ev);
++         * @internal used by PropertySubEditor and PropertyEditor.
++         */
++        bool handleKeyPress(QKeyEvent* ev);
+ 	/**
+-	 * Updates the default button for the current editor.
+-	 */
+-	void updateDefaultsButton();
++         * Updates the default button for the current editor.
++         */
++        void updateDefaultsButton();
+ 
+-public slots:
+-	/**
+-	 * On focus:
+-	 * \li previously focused editor is activated
+-	 * \li first visible item is activated if no item was active
+-	*/
+-	virtual void setFocus();
++    public slots:
++    /**
++     * On focus:
++     * \li previously focused editor is activated
++     * \li first visible item is activated if no item was active
++     */
++        virtual void setFocus();
+ 
+-protected slots:
+-	/**
+-	 * This slot resets the value of an item, using Property::oldValue().
+-	 * It is called when pressing the "Revert to defaults" button
+-	 */
+-	void resetItem();
+-	/**
+-	 * This slot updates the positions of current editor and revert button.
+-	 * It is called when double-clicking list's header.
+-	 */
+-	void moveEditor();
+-	/**
+-	 * Fills the list with an item for each property in the buffer.
+-	 * You shouldn't need to call this, as it is automatically called in create().
+-	 */
+-	void fill();
+-	/**
+-	 * This slot updates editor and revert buttons position and size when
+-	 * the columns are resized.
+-	 */
+-	void slotColumnSizeChanged(int section, int oldS, int newS);
+-	void slotColumnSizeChanged(int section);
+-	/**
+-	 * This slot is called when the user clicks the list view. It takes care
+-	 * of deleting current editor and creating a new editor for the newly
+-	 * selected item.
+-	 */
+-	void slotClicked(QListViewItem *item);
+-	/**
+-	 * Used to fix selection when unselectable item was activated.
+-	 */
+-	void slotCurrentChanged(QListViewItem *);
++    protected slots:
++        /**
++        * This slot resets the value of an item, using Property::oldValue().
++        * It is called when pressing the "Revert to defaults" button
++        */
++        void resetItem();
++        /**
++         * This slot updates the positions of current editor and revert button.
++         * It is called when double-clicking list's header.
++         */
++        void moveEditor();
++        /**
++         * Fills the list with an item for each property in the buffer.
++         * You shouldn't need to call this, as it is automatically called in create().
++         */
++        void fill();
++        /**
++         * This slot updates editor and revert buttons position and size when
++         * the columns are resized.
++         */
++        void slotColumnSizeChanged(int section, int oldS, int newS);
++        void slotColumnSizeChanged(int section);
++        /**
++         * This slot is called when the user clicks the list view. It takes care
++         * of deleting current editor and creating a new editor for the newly
++         * selected item.
++         */
++        void slotClicked(QListViewItem *item);
++        /**
++         * Used to fix selection when unselectable item was activated.
++         */
++        void slotCurrentChanged(QListViewItem *);
++    
++        void slotExpanded(QListViewItem *item);
++        void slotCollapsed(QListViewItem *item);
+ 
+-	void slotExpanded(QListViewItem *item);
+-	void slotCollapsed(QListViewItem *item);
+-
+-protected:
++    protected:
++        /**
++         * Creates an editor for the list item \a i in the rect \a geometry, and
++         * displays revert button if property is modified (ie
++         * PropertyEditorItem::modified() == true). The editor type depends on
++         * Property::type() of the item's property.
++         */
++        void createEditor(PropertyEditorItem *i);//, const QRect &geometry);
+ 	/**
+-	 * Creates an editor for the list item \a i in the rect \a geometry, and
+-	 * displays revert button if property is modified (ie
+-	 * PropertyEditorItem::modified() == true). The editor type depends on
+-	 * Property::type() of the item's property.
+-	*/
+-	void createEditor(PropertyEditorItem *i);//, const QRect &geometry);
+-	/**
+-	 * Reimplemented from KListView to update editor and revert button
+-	 * position.
+-	 */
+-	void resizeEvent(QResizeEvent *ev);
+-	void showDefaultsButton(bool show);
++         * Reimplemented from KListView to update editor and revert button
++         * position.
++         */
++        void resizeEvent(QResizeEvent *ev);
++        void showDefaultsButton(bool show);
+ 
+-	int baseRowHeight() const { return m_baseRowHeight; }
++        int baseRowHeight() const {
++            return m_baseRowHeight;
++        }
+ 
+-	ItemGroup *m_pItemGroup;
+-	PropertySubEditor *m_currentEditor;
+-	PropertyEditorItem *m_editItem;
+-	PropertyEditorItem *m_topItem; //The top item is used to control the drawing of every branches.
+-	KPushButton *m_defaults; // "Revert to defaults" button
+-	PropertyEditorItem::Dict m_items;
+-	int m_baseRowHeight;
++        QGuardedPtr<ItemGroup> m_pItemGroup;
++        QGuardedPtr<PropertySubEditor> m_currentEditor;
++        PropertyEditorItem *m_editItem;
++        PropertyEditorItem *m_topItem; //The top item is used to control the drawing of every branches.
++        KPushButton *m_defaults; // "Revert to defaults" button
++        PropertyEditorItem::Dict m_items;
++        int m_baseRowHeight;
+ 	//! Used in setFocus() to prevent scrolling to previously selected item on mouse click
+ 
+-	bool justClickedItem;
++        bool justClickedItem;
+ 
+-	friend class PropertyEditorItem;
+-	friend class PropertySubEditor;
++        friend class PropertyEditorItem;
++        friend class PropertySubEditor;
+ };
+ 
+ #endif
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/orientationwidget.h
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/orientationwidget.h	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/orientationwidget.h	(working copy)
+@@ -10,6 +10,7 @@
+ #ifndef ORIENTATIONWIDGET_H
+ #define ORIENTATIONWIDGET_H
+ 
++#include <qguardedptr.h>
+ #include <qwidget.h>
+ 
+ class CNItem;
+@@ -21,38 +22,38 @@
+ 
+ /**
+ @author David Saxton
+-*/
++ */
+ class OrientationWidget : public QWidget
+ {
+-	Q_OBJECT
+-	public:
+-		OrientationWidget( QWidget *parent = 0l, const char *name = 0l );
+-		~OrientationWidget();
++    Q_OBJECT
++    public:
++        OrientationWidget( QWidget *parent = 0l, const char *name = 0l );
++        ~OrientationWidget();
+ 
+-	public slots:
+-		void slotUpdate( CNItemGroup * itemGroup );
+-		void slotClear();
++    public slots:
++        void slotUpdate( CNItemGroup * itemGroup );
++        void slotClear();
+ 	
+-	signals:
+-		void orientationSelected( uint orientation );
++    signals:
++        void orientationSelected( uint orientation );
+ 		
+-	protected slots:
+-		void slotButtonClicked();
+-		/**
+-		 * Updates which button is indented depending on the current orientation
+-		 * of the item(s) being edited.
+-		 */
+-		void updateShownOrientation();
++    protected slots:
++        void slotButtonClicked();
++        /**
++         * Updates which button is indented depending on the current orientation
++         * of the item(s) being edited.
++         */
++        void updateShownOrientation();
+ 	
+-	protected:
+-		void initFromComponent( Component * component );
+-		void initFromFlowPart( FlowPart * flowPart );
++    protected:
++        void initFromComponent( Component * component );
++        void initFromFlowPart( FlowPart * flowPart );
+ 	
+-		QPushButton *m_toolBtn[2][4];
+-		FlowPart *m_pFlowPart;
+-		Component *m_pComponent;
+-		CNItem *m_pCNItem; // Either the flowpart or component
+-		bool m_bHaveSameOrientation; // Whether the items had the same orientation when last updated
++        QPushButton *m_toolBtn[2][4];
++        QGuardedPtr<FlowPart> m_pFlowPart;
++        Component *m_pComponent;
++        QGuardedPtr<CNItem> m_pCNItem; // Either the flowpart or component
++        bool m_bHaveSameOrientation; // Whether the items had the same orientation when last updated
+ };
+ 
+-#endif
++#endif
+\ No newline at end of file
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/itemeditor/Makefile.am	(working copy)
+@@ -3,7 +3,7 @@
+ 	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/electronics/simulation \
+ 	-I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui -I$(top_srcdir)/src/gui/itemeditor \
+ 	-I$(top_srcdir)/src/languages -I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro \
+-	-I$(top_srcdir)/gpsim-interface $(all_includes)
++	-I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 $(all_includes) -I$(top_srcdir)/gpsim-interface
+ METASOURCES = AUTO
+ noinst_LTLIBRARIES = libitemeditor.la
+ libitemeditor_la_SOURCES = itemeditor.cpp orientationwidget.cpp \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/gui/Makefile.am	(working copy)
+@@ -2,7 +2,7 @@
+ 	-I$(top_srcdir)/src/electronics -I$(top_srcdir)/src/electronics/components \
+ 	-I$(top_srcdir)/src/electronics/simulation -I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui \
+ 	-I$(top_srcdir)/src/languages -I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro \
+-	-I$(top_srcdir)/gpsim-interface $(all_includes)
++	-I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 $(all_includes) -I$(top_srcdir)/gpsim-interface
+ METASOURCES = AUTO
+ noinst_LTLIBRARIES = libgui.la
+ libgui_la_SOURCES = asmformattingwidget.ui colorcombo.cpp contexthelp.cpp \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/src/languages/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/src/languages/Makefile.am	(revision 447)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/src/languages/Makefile.am	(working copy)
+@@ -1,8 +1,8 @@
+-INCLUDES = -I$(top_srcdir)/src \
+-	-I$(top_srcdir)/src/electronics -I$(top_srcdir)/src/electronics/components \
+-	-I$(top_srcdir)/src/electronics/simulation -I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui \
+-	-I$(top_srcdir)/src/languages -I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro -Igui \
+-	$(all_includes)
++INCLUDES = -I$(top_srcdir)/src -I$(top_srcdir)/src/electronics \
++	-I$(top_srcdir)/src/electronics/components -I$(top_srcdir)/src/electronics/simulation \
++	-I$(top_srcdir)/src/flowparts -I$(top_srcdir)/src/gui -I$(top_srcdir)/src/languages \
++	-I$(top_srcdir)/src/mechanics -I$(top_srcdir)/src/micro -I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2 \
++	$(all_includes) -Igui
+ METASOURCES = AUTO
+ noinst_LTLIBRARIES = liblanguages.la
+ liblanguages_la_SOURCES = language.cpp languagemanager.cpp microbe.cpp \
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/subdirs
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/subdirs	(revision 439)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/subdirs	(working copy)
+@@ -1,4 +1,3 @@
+-admin
+ doc
+ examples
+ icons
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/testing/Makefile.am
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/testing/Makefile.am	(revision 439)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/testing/Makefile.am	(working copy)
+@@ -1,8 +1,11 @@
+-INCLUDES = -I$(top_srcdir)/src/math
++INCLUDES = -I$(top_srcdir)/src/math \
++	-I/mnt/Data-ext3/zolee/ktechlab/eigen/eigen2
+ METASOURCES = AUTO
+-noinst_PROGRAMS = mathtest
++noinst_PROGRAMS = eigentest mathtest
+ mathtest_SOURCES = mathtest.cpp
+ mathtest_LDADD = $(top_builddir)/src/math/libtechmath.la \
+ 	-lkutils
+ 	
+ mathtest_LDFLAGS = $(KDE_RPATH) $(all_libraries)
++eigentest_LDFLAGS = $(all_libraries)
++eigentest_SOURCES = lu-strange.cpp
+Index: /mnt/Data-ext3/zolee/ktechlab/trunk/testing/mathtest.cpp
+===================================================================
+--- /mnt/Data-ext3/zolee/ktechlab/trunk/testing/mathtest.cpp	(revision 439)
++++ /mnt/Data-ext3/zolee/ktechlab/trunk/testing/mathtest.cpp	(working copy)
+@@ -19,7 +19,7 @@
+ int main(int argc, char **argv) {
+ 
+ // default to 100 and 1e-6
+-	unsigned int size = 100; 
++	unsigned int size = 5; 
+ 	double epsilon = 1e-6;
+ 
+ // check arguments for [matrix size] and [error tolerance]
+@@ -38,10 +38,23 @@
+ 	for(unsigned i = 0; i < size; i++) {
+ 		b->atPut(i, i);
+ 	}
++		
+ 
+ // create LU for A. 
+ 	A->performLU();
+ 
++	// dump the matrix
++	cout << "The matrix: \n";
++	A->displayMatrix(cout);
++
++	cout << "The LU: \n";
++	A->displayLU(cout);
++	
++	cout << "Validate: \n";
++	A->validateLU();
++	
++	cout.flush();
++			
+ // solve for x:  Ax = b
+ 	QuickVector *x = new QuickVector(b);
+ 	A->fbSub(x);

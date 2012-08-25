@@ -1,0 +1,11 @@
+Here the genaral things to do with ktechlab should be described
+
+ * development process
+   * website content
+   * bugtracker -- on sourceforge?
+   * wiki -- where?
+   * svn: change executable permission on some files, as creating configure fails
+ * code cleanup
+  * documentation with doxygen
+ * creation of user components
+ * plotting waveforms

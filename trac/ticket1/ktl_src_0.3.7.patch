@@ -1,0 +1,2068 @@
+diff -crB src/electronics/components/parallelportcomponent.cpp src02/electronics/components/parallelportcomponent.cpp
+*** src/electronics/components/parallelportcomponent.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/components/parallelportcomponent.cpp	2009-09-17 12:53:50.000000000 +0100
+***************
+*** 45,92 ****
+  	: Component( icnDocument, newItem, id ? id : "parallel_port" )
+  {
+  	m_name = i18n("Parallel Port");
+! 	
+  	QPointArray pa( 4 );
+  	pa[0] = QPoint( -32, -112 );
+  	pa[1] = QPoint( 32, -104 );
+  	pa[2] = QPoint( 32, 104 );
+  	pa[3] = QPoint( -32, 112 );
+  	setItemPoints( pa );
+! 	
+  	m_pParallelPort = new ParallelPort();
+! 	
+! 	for ( unsigned i = 0; i < 24; ++i )
+! 		m_pLogic[i] = 0;
+! 	
+  	ECNode * pin = 0;
+! 	
+  	//BEGIN Data register
+  	for ( int i = 0; i < 8; ++i )
+  	{
+  		QString id = QString("D%1").arg(i);
+  		QString name = id;
+! 		
+  		pin = createPin( -40, -80 + 16*i, 0, id );
+  		addDisplayText( id, QRect( -28, -88 + 16*i, 28, 16 ), name, true, Qt::AlignLeft | Qt::AlignVCenter );
+! 		
+! 		m_pLogic[i] = createLogicOut( pin, false );
+! 		m_pLogic[i]->setCallback( this, (CallbackPtr)(&ParallelPortComponent::dataCallback) );
+  	}
+  	//END Data register
+! 	
+! 	
+  	//BEGIN Status register
+  	QString statusNames[] = { "ERR", "ON", "PE", "ACK", "BUSY" };
+! 	
+  	// The statusIDs are referenced in the save file and must not change
+  	QString statusIDs[] = { "ERROR", "ONLINE", "PE", "ACK", "BUSY" };
+! 	
+  	// Bits 0...2 in the Status register are not used
+  	for ( int i = 3; i < 8; ++i )
+  	{
+  		QString id = statusIDs[i-3];
+  		QString name = statusNames[i-3];
+! 		
+  		// Bit 3 (pin 15) doesn't not follow the same positioning pattern as
+  		// the other pins in the Status register.
+  		if ( i == 3 )
+--- 45,98 ----
+  	: Component( icnDocument, newItem, id ? id : "parallel_port" )
+  {
+  	m_name = i18n("Parallel Port");
+! 
+  	QPointArray pa( 4 );
+  	pa[0] = QPoint( -32, -112 );
+  	pa[1] = QPoint( 32, -104 );
+  	pa[2] = QPoint( 32, 104 );
+  	pa[3] = QPoint( -32, 112 );
+  	setItemPoints( pa );
+! 
+  	m_pParallelPort = new ParallelPort();
+! 
+! 	for ( unsigned i = 0; i < 8; ++i )
+! 		m_pLogicdata[i] = 0;
+! 
+! 	for ( unsigned i = 0; i < 5; ++i )
+! 		m_pLogicstatus[i] = 0;
+! 
+! 	for ( unsigned i = 0; i < 4; ++i )
+! 		m_pLogiccontrol[i] = 0;
+! 
+  	ECNode * pin = 0;
+! 
+  	//BEGIN Data register
+  	for ( int i = 0; i < 8; ++i )
+  	{
+  		QString id = QString("D%1").arg(i);
+  		QString name = id;
+! 
+  		pin = createPin( -40, -80 + 16*i, 0, id );
+  		addDisplayText( id, QRect( -28, -88 + 16*i, 28, 16 ), name, true, Qt::AlignLeft | Qt::AlignVCenter );
+! 
+! 		m_pLogicdata[i] = createLogicIn( pin );
+! 		m_pLogicdata[i]->setCallback( this, (CallbackPtr)(&ParallelPortComponent::dataCallback) );
+  	}
+  	//END Data register
+! 
+! 
+  	//BEGIN Status register
+  	QString statusNames[] = { "ERR", "ON", "PE", "ACK", "BUSY" };
+! 
+  	// The statusIDs are referenced in the save file and must not change
+  	QString statusIDs[] = { "ERROR", "ONLINE", "PE", "ACK", "BUSY" };
+! 
+  	// Bits 0...2 in the Status register are not used
+  	for ( int i = 3; i < 8; ++i )
+  	{
+  		QString id = statusIDs[i-3];
+  		QString name = statusNames[i-3];
+! 
+  		// Bit 3 (pin 15) doesn't not follow the same positioning pattern as
+  		// the other pins in the Status register.
+  		if ( i == 3 )
+***************
+*** 99,122 ****
+  			pin = createPin( -40, -16 + 16*i, 0, id );
+  			addDisplayText( id, QRect( -28, -24 + 16*i, 28, 16 ), name, true, Qt::AlignLeft | Qt::AlignVCenter );
+  		}
+! 		
+! 		m_pLogic[i+8] = createLogicOut( pin, false );
+  	}
+  	//END Status register
+! 	
+! 	
+  	//BEGIN Control register
+  	QString controlNames[] = { "STR", "AUT", "INIT", "SEL" };
+! 	
+  	// The controlIDs are referenced in the save file and must not change
+  	QString controlIDs[] = { "STROBE", "AUTO", "INIT", "SELECT" };
+! 	
+  	// Bits 4..7 are not used (well; bit 5 is, but not as a pin)
+  	for ( int i = 0; i < 4; ++i )
+  	{
+  		QString id = controlIDs[i];
+  		QString name = controlNames[i];
+! 		
+  		if ( i == 0 )
+  		{
+  			pin = createPin( -40, -96, 0, id );
+--- 105,128 ----
+  			pin = createPin( -40, -16 + 16*i, 0, id );
+  			addDisplayText( id, QRect( -28, -24 + 16*i, 28, 16 ), name, true, Qt::AlignLeft | Qt::AlignVCenter );
+  		}
+! 
+! 		m_pLogicstatus[i-3] = createLogicOut( pin, false );
+  	}
+  	//END Status register
+! 
+! 
+  	//BEGIN Control register
+  	QString controlNames[] = { "STR", "AUT", "INIT", "SEL" };
+! 
+  	// The controlIDs are referenced in the save file and must not change
+  	QString controlIDs[] = { "STROBE", "AUTO", "INIT", "SELECT" };
+! 
+  	// Bits 4..7 are not used (well; bit 5 is, but not as a pin)
+  	for ( int i = 0; i < 4; ++i )
+  	{
+  		QString id = controlIDs[i];
+  		QString name = controlNames[i];
+! 
+  		if ( i == 0 )
+  		{
+  			pin = createPin( -40, -96, 0, id );
+***************
+*** 132,144 ****
+  			pin = createPin( 40, -88 + i*16, 180, id );
+  			addDisplayText( id, QRect( 0, -96 + i*16, 28, 16 ), name, true, Qt::AlignRight | Qt::AlignVCenter );
+  		}
+! 		
+! 		m_pLogic[i+16] = createLogicOut( pin, false );
+! 		m_pLogic[i+16]->setCallback( this, (CallbackPtr)(&ParallelPortComponent::controlCallback) );
+  	}
+  	//END Control register
+! 	
+! 	
+  #if 0
+  	// And make the rest of the pins ground
+  	for ( int i = 0; i < 8; ++i )
+--- 138,150 ----
+  			pin = createPin( 40, -88 + i*16, 180, id );
+  			addDisplayText( id, QRect( 0, -96 + i*16, 28, 16 ), name, true, Qt::AlignRight | Qt::AlignVCenter );
+  		}
+! 
+! 		m_pLogiccontrol[i] = createLogicIn( pin );
+! 		m_pLogiccontrol[i]->setCallback( this, (CallbackPtr)(&ParallelPortComponent::controlCallback) );
+  	}
+  	//END Control register
+! 
+! 
+  #if 0
+  	// And make the rest of the pins ground
+  	for ( int i = 0; i < 8; ++i )
+***************
+*** 147,153 ****
+  		pin->pin()->setGroundType( Pin::gt_always );
+  	}
+  #endif
+! 	
+  	Variant * v = createProperty( "port", Variant::Type::Combo );
+  	v->setAllowed( ParallelPort::ports( Port::ExistsAndRW ) );
+  	v->setCaption( i18n("Port") );
+--- 153,159 ----
+  		pin->pin()->setGroundType( Pin::gt_always );
+  	}
+  #endif
+! 
+  	Variant * v = createProperty( "port", Variant::Type::Combo );
+  	v->setAllowed( ParallelPort::ports( Port::ExistsAndRW ) );
+  	v->setCaption( i18n("Port") );
+***************
+*** 156,161 ****
+--- 162,168 ----
+  
+  ParallelPortComponent::~ParallelPortComponent()
+  {
++     m_pParallelPort->closePort();
+  	delete m_pParallelPort;
+  }
+  
+***************
+*** 173,179 ****
+  		m_pParallelPort->closePort();
+  		return;
+  	}
+! 	
+  	if ( ! m_pParallelPort->openPort( port ) )
+  	{
+  		p_itemDocument->canvas()->setMessage( i18n("Could not open port %1").arg( port ) );
+--- 180,186 ----
+  		m_pParallelPort->closePort();
+  		return;
+  	}
+! 
+  	if ( ! m_pParallelPort->openPort( port ) )
+  	{
+  		p_itemDocument->canvas()->setMessage( i18n("Could not open port %1").arg( port ) );
+***************
+*** 186,194 ****
+  {
+  	uchar value = 0;
+  	for ( unsigned i = 0; i < 8; ++ i )
+! 		value |= m_pLogic[ i + 0 ]->isHigh() ? 0 : (1 << i);
+! 	
+! 	m_pParallelPort->writeToData( value );
+  }
+  
+  
+--- 193,201 ----
+  {
+  	uchar value = 0;
+  	for ( unsigned i = 0; i < 8; ++ i )
+! 		value |= m_pLogicdata[ i + 0 ]->isHigh() ? 0 : (1 << i);
+! 
+! 	m_pParallelPort->writeToData( value xor 255 );
+  }
+  
+  
+***************
+*** 196,204 ****
+  {
+  	uchar value = 0;
+  	for ( unsigned i = 0; i < 4; ++ i )
+! 		value |= m_pLogic[ i + 16 ]->isHigh() ? 0 : (1 << i);
+! 	
+! 	m_pParallelPort->writeToControl( value );
+  }
+  
+  
+--- 203,211 ----
+  {
+  	uchar value = 0;
+  	for ( unsigned i = 0; i < 4; ++ i )
+! 		value |= m_pLogiccontrol[ i + 0 ]->isHigh() ? 0 : (1 << i);
+! 
+! 	m_pParallelPort->writeToControl( value xor 255 );
+  }
+  
+  
+***************
+*** 207,213 ****
+  	uchar status = m_pParallelPort->readFromRegister( ParallelPort::Status );
+  	// Bits 0...2 in the Status register are not used
+  	for ( int i = 3; i < 8; ++i )
+! 		m_pLogic[i + 8]->setHigh( status | (1 << i) );
+  }
+  
+  
+--- 214,220 ----
+  	uchar status = m_pParallelPort->readFromRegister( ParallelPort::Status );
+  	// Bits 0...2 in the Status register are not used
+  	for ( int i = 3; i < 8; ++i )
+! 		m_pLogicstatus[i -3]->setHigh( status & (1 << i) );  //1 | (status >> i)
+  }
+  
+  
+diff -crB src/electronics/components/parallelportcomponent.h src02/electronics/components/parallelportcomponent.h
+*** src/electronics/components/parallelportcomponent.h	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/components/parallelportcomponent.h	2009-09-15 17:07:54.000000000 +0100
+***************
+*** 40,46 ****
+  		void controlCallback( bool );
+  		
+  		/// Registers: { Data[0...7], Status[0...5], 0[6...7], Control[0...4], 0[5...7] }
+! 		LogicOut * m_pLogic[24];
+  		
+  		ParallelPort * m_pParallelPort;
+  };
+--- 40,48 ----
+  		void controlCallback( bool );
+  		
+  		/// Registers: { Data[0...7], Status[0...5], 0[6...7], Control[0...4], 0[5...7] }
+! 		LogicIn * m_pLogicdata[8];
+! 		LogicOut * m_pLogicstatus[5];
+! 		LogicIn * m_pLogiccontrol[4];
+  		
+  		ParallelPort * m_pParallelPort;
+  };
+diff -crB src/electronics/components/piccomponent.cpp src02/electronics/components/piccomponent.cpp
+*** src/electronics/components/piccomponent.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/components/piccomponent.cpp	2009-09-20 00:43:09.000000000 +0100
+***************
+*** 86,91 ****
+--- 86,98 ----
+  	
+  	createProperty( "program", Variant::Type::FileName );
+  	property("program")->setCaption( i18n("Program") );
++ 	createProperty("clock_mhz", Variant::Type::Int);
++ 	property("clock_mhz")->setCaption(i18n("Clock Mhz"));
++ 	property("clock_mhz")->setMinValue(4);
++ 	property("clock_mhz")->setMaxValue(20);
++ 	property("clock_mhz")->setValue(20);
++ 	property("clock_mhz")->setAdvanced(true);
++ 	
+  	QString filter;
+  	filter = QString("*.flowcode *.asm *.cod *.basic|%1").arg(i18n("All Supported Files"));
+  	filter += QString("\n*.flowcode|FlowCode (*.flowcode)");
+***************
+*** 126,131 ****
+--- 133,139 ----
+  
+  void PICComponent::dataChanged()
+  {
++ 	m_pGpsim->SetClockSpeed( dataInt("clock_mhz") );
+  	initPIC(false);
+  }
+  
+***************
+*** 313,318 ****
+--- 321,327 ----
+  	
+  	if ( id == "reload" )
+  	{
++ 		m_pGpsim->setRuncircuit(false);
+  		programReload();
+  		return;
+  	}
+***************
+*** 321,333 ****
+--- 330,349 ----
+  		return;
+  	
+  	if ( id == "run" )
++ 	{
++ 		m_pGpsim->setRuncircuit(true);
+  		m_pGpsim->setRunning(true);
++ 	}
+  	
+  	else if ( id == "pause" )
++ 	{
++ 		m_pGpsim->setRuncircuit(false);
+  		m_pGpsim->setRunning(false);
++ 	}
+  	
+  	else if ( id == "reset" )
+  	{
++ 		m_pGpsim->setRuncircuit(false);
+  		m_pGpsim->reset();
+  		
+  		// Set all pin outputs to low
+***************
+*** 429,434 ****
+--- 445,459 ----
+  	canvas()->setChanged( button("reload")->boundingRect() );
+  }
+  
++ //void PICComponent::stepNonLogic()
++ //{
++ //	const PICComponentPinMap::iterator end = m_picComponentPinMap.end();
++ //	for ( PICComponentPinMap::iterator it = m_picComponentPinMap.begin(); it != end; ++it )
++ //		it.data()->Set_Vth(3.3);
++  //m_picpinNode->pin()->voltage();
++ 		//if (m_pStimulusNode)
++ 			//m_pStimulusNode->update();
++ //}
+  
+  #include "piccomponent.moc"
+  
+diff -crB src/electronics/components/piccomponent.h src02/electronics/components/piccomponent.h
+*** src/electronics/components/piccomponent.h	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/components/piccomponent.h	2009-09-19 19:33:09.000000000 +0100
+***************
+*** 58,63 ****
+--- 58,66 ----
+  		 * loaded yet).
+  		 */
+  		void initPackage( MicroInfo * info );
++ 
++ 		//virtual void stepNonLogic();
++ 		//virtual bool doesStepNonLogic() const { return true; }
+  	
+  	public slots:
+  		void slotUpdateFileList();
+diff -crB src/electronics/components/piccomponentpin.h src02/electronics/components/piccomponentpin.h
+*** src/electronics/components/piccomponentpin.h	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/components/piccomponentpin.h	2009-09-19 17:41:21.000000000 +0100
+***************
+*** 14,19 ****
+--- 14,20 ----
+  #include "config.h"
+  #ifndef NO_GPSIM
+  
++ #include "component.h"
+  #include "logic.h"
+  #include "gpsim/stimuli.h"
+  
+***************
+*** 49,68 ****
+  		 */
+  		void resetOutput();
+  		
+  		virtual double get_Vth();
+  		
+  	protected:
+  		// Conductance of pin in different configurations
+  		double m_gOutHigh;
+  		double m_gOutLow;
+- 		
+  		PicPin m_picPin;
+  		IOPIN * m_pIOPIN;
+  		LogicOut * m_pLogicOut;
+  		LogicIn * m_pLogicIn;
+  		PICComponent * m_pPICComponent;
+  		Stimulus_Node * m_pStimulusNode;
+  		const QString m_id;
+  };
+  
+  #endif
+--- 50,75 ----
+  		 */
+  		void resetOutput();
+  		
++ 		void Set_Vth(double vthval);
++ 		
+  		virtual double get_Vth();
+  		
++ 		//virtual void stepNonLogic();
++ 		//virtual bool doesStepNonLogic() const { return true; }
++ 		
+  	protected:
+  		// Conductance of pin in different configurations
+  		double m_gOutHigh;
+  		double m_gOutLow;
+  		PicPin m_picPin;
+  		IOPIN * m_pIOPIN;
+  		LogicOut * m_pLogicOut;
+  		LogicIn * m_pLogicIn;
+  		PICComponent * m_pPICComponent;
+  		Stimulus_Node * m_pStimulusNode;
++ 		ECNode *m_picpinNode;
+  		const QString m_id;
++ 		
+  };
+  
+  #endif
+diff -crB src/electronics/gpsimprocessor.cpp src02/electronics/gpsimprocessor.cpp
+*** src/electronics/gpsimprocessor.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/gpsimprocessor.cpp	2009-09-20 11:37:53.000000000 +0100
+***************
+*** 33,38 ****
+--- 33,39 ----
+  #include <qtimer.h>
+  
+  #include "gpsim/cod.h"
++ //#include "gpsim/breakpoints.h"
+  #include "gpsim/interface.h"
+  #include "gpsim/gpsim_classes.h"
+  #include "gpsim/pic-processor.h"
+***************
+*** 43,48 ****
+--- 44,51 ----
+  
+  bool bDoneGpsimInit = false;
+  bool bUseGUI = true;
++ bool run_circuit = false;
++ int Clock_Mhz = 20;
+  // extern "C" void initialize_gpsim();
+  // void initialize_gpsim(void);
+  extern void initialize_commands();
+***************
+*** 78,87 ****
+  	{
+  		initialize_gpsim_core();
+  		initialization_is_complete();
+! 		
+  		bDoneGpsimInit = true;
+  	}
+! 	
+  	m_bCanExecuteNextCycle = true;
+  	m_bIsRunning = false;
+  	m_pPicProcessor = 0l;
+--- 81,90 ----
+  	{
+  		initialize_gpsim_core();
+  		initialization_is_complete();
+! 
+  		bDoneGpsimInit = true;
+  	}
+! 
+  	m_bCanExecuteNextCycle = true;
+  	m_bIsRunning = false;
+  	m_pPicProcessor = 0l;
+***************
+*** 89,98 ****
+  	m_pRegisterMemory = 0l;
+  	m_debugMode = GpsimDebugger::AsmDebugger;
+  	m_pDebugger[0] = m_pDebugger[1] = 0l;
+! 	
+  	Processor * tempProcessor = 0l;
+  	const char * fileName = symbolFile.ascii();
+! 	
+  #ifdef GPSIM_0_21_4
+  	switch ( (cod_errors)load_symbol_file( &tempProcessor, fileName ) )
+  	{
+--- 92,101 ----
+  	m_pRegisterMemory = 0l;
+  	m_debugMode = GpsimDebugger::AsmDebugger;
+  	m_pDebugger[0] = m_pDebugger[1] = 0l;
+! 
+  	Processor * tempProcessor = 0l;
+  	const char * fileName = symbolFile.ascii();
+! 
+  #ifdef GPSIM_0_21_4
+  	switch ( (cod_errors)load_symbol_file( &tempProcessor, fileName ) )
+  	{
+***************
+*** 124,132 ****
+  	else
+  		m_codLoadStatus = ( ProgramFileTypeList::GetList().LoadProgramFile( & tempProcessor, fileName, pFile ) ) ? CodSuccess : CodFailure;
+  #endif
+! 	
+  	m_pPicProcessor = dynamic_cast<pic_processor*>(tempProcessor);
+! 	
+  	if ( codLoadStatus() == CodSuccess )
+  	{
+  		m_pRegisterMemory = new RegisterSet( m_pPicProcessor );
+--- 127,135 ----
+  	else
+  		m_codLoadStatus = ( ProgramFileTypeList::GetList().LoadProgramFile( & tempProcessor, fileName, pFile ) ) ? CodSuccess : CodFailure;
+  #endif
+! 
+  	m_pPicProcessor = dynamic_cast<pic_processor*>(tempProcessor);
+! 
+  	if ( codLoadStatus() == CodSuccess )
+  	{
+  		m_pRegisterMemory = new RegisterSet( m_pPicProcessor );
+***************
+*** 134,139 ****
+--- 137,143 ----
+  		m_pDebugger[1] = new GpsimDebugger( GpsimDebugger::HLLDebugger, this );
+  		Simulator::self()->attachGpsimProcessor(this);
+  		DebugManager::self()->registerGpsim(this);
++ 		
+  	}
+  }
+  
+***************
+*** 142,148 ****
+  {
+  	Simulator::self()->detachGpsimProcessor(this);
+  	delete m_pRegisterMemory;
+! 	
+  	if ( m_pDebugger[0] )
+  		m_pDebugger[0]->deleteLater();
+  	if ( m_pDebugger[1] )
+--- 146,152 ----
+  {
+  	Simulator::self()->detachGpsimProcessor(this);
+  	delete m_pRegisterMemory;
+! 
+  	if ( m_pDebugger[0] )
+  		m_pDebugger[0]->deleteLater();
+  	if ( m_pDebugger[1] )
+***************
+*** 191,197 ****
+  QStringList GpsimProcessor::sourceFileList()
+  {
+  	QStringList files;
+! 	
+  	// Work around nasty bug in gpsim 0.21.4 where nsrc_files value might be used uninitiazed
+  	int max = m_pPicProcessor->files.nsrc_files();
+  #ifdef GPSIM_0_21_4
+--- 195,201 ----
+  QStringList GpsimProcessor::sourceFileList()
+  {
+  	QStringList files;
+! 
+  	// Work around nasty bug in gpsim 0.21.4 where nsrc_files value might be used uninitiazed
+  	int max = m_pPicProcessor->files.nsrc_files();
+  #ifdef GPSIM_0_21_4
+***************
+*** 203,212 ****
+  	{
+  		if ( !m_pPicProcessor->files[i] )
+  			continue;
+! 		
+  		files << sanitizeGpsimFile( m_pPicProcessor->files[i]->name().c_str() );
+  	}
+! 	
+  	return files;
+  }
+  
+--- 207,216 ----
+  	{
+  		if ( !m_pPicProcessor->files[i] )
+  			continue;
+! 
+  		files << sanitizeGpsimFile( m_pPicProcessor->files[i]->name().c_str() );
+  	}
+! 
+  	return files;
+  }
+  
+***************
+*** 218,261 ****
+  }
+  
+  
+  void GpsimProcessor::setRunning( bool run )
+  {
+  	if ( m_bIsRunning == run )
+  		return;
+! 	
+  	m_bIsRunning = run;
+  	emit runningStatusChanged(run);
+  }
+  
+  
+  void GpsimProcessor::executeNext()
+  {
+  	if ( !m_bIsRunning )
+  		return;
+! 	
+  	if ( !m_bCanExecuteNextCycle )
+  	{
+  		m_bCanExecuteNextCycle = true;
+  		return;
+  	}
+! 	
+  	unsigned long long beforeExecuteCount = get_cycles().get();
+! 	
+! 	if(get_bp().have_interrupt())
+! 	{
+! 		m_pPicProcessor->interrupt();
+! 	}
+! 	else
+! 	{
+! 		m_pPicProcessor->step_one(false); // Don't know what the false is for; gpsim ignores its value anyway
+!  
+! 		// Some instructions take more than one cycle to execute, so ignore next cycle if this was the case
+  		if ( (get_cycles().get() - beforeExecuteCount) > 1 )
+  			m_bCanExecuteNextCycle = false;
+! 	}
+! 	
+  	currentDebugger()->checkForBreak();
+! 	
+  	// Let's also update the values of RegisterInfo every 25 milliseconds
+  	if ( (beforeExecuteCount % 10000) == 0 )
+  		registerMemory()->update();
+--- 222,292 ----
+  }
+  
+  
++ int GpsimProcessor::ClockSpeed()
++ {
++     return Clock_Mhz;
++ }
++ 
++ void GpsimProcessor::SetClockSpeed( int clkspd )
++ {
++     Clock_Mhz = clkspd;
++ }
++ 
+  void GpsimProcessor::setRunning( bool run )
+  {
+  	if ( m_bIsRunning == run )
+  		return;
+! 
+  	m_bIsRunning = run;
+  	emit runningStatusChanged(run);
++ 	//m_pPicProcessor->run(false);
+  }
+  
++ void GpsimProcessor::setRuncircuit( bool runcirc )
++ {
++ 	run_circuit = runcirc;
++ }
+  
+  void GpsimProcessor::executeNext()
+  {
+  	if ( !m_bIsRunning )
+  		return;
+! 
+! 	if ( run_circuit ){
+! 		m_pPicProcessor->step(1, false);
+! 		return;
+! 	}
+  	if ( !m_bCanExecuteNextCycle )
+  	{
+  		m_bCanExecuteNextCycle = true;
+  		return;
+  	}
+! 
+  	unsigned long long beforeExecuteCount = get_cycles().get();
+! 
+! 	//if(get_bp().have_interrupt())
+! 	//{
+! 	//	m_pPicProcessor->interrupt();
+! 	//}
+! 	//else
+! 	//{
+! 		//m_pPicProcessor->step_one(false); // Don't know what the false is for;
+! 		//gpsim ignores its value anyway
+! 
+! 
+! 		//lets gpsim do the work ------------------- Santiago
+! 		m_pPicProcessor->step(1, false);
+! 
+! 
+! 		// Some instructions take more than one cycle to execute,
+! 		//so ignore next cycle if this was the case
+! 
+  		if ( (get_cycles().get() - beforeExecuteCount) > 1 )
+  			m_bCanExecuteNextCycle = false;
+! 	//}
+! 
+  	currentDebugger()->checkForBreak();
+! 
+  	// Let's also update the values of RegisterInfo every 25 milliseconds
+  	if ( (beforeExecuteCount % 10000) == 0 )
+  		registerMemory()->update();
+***************
+*** 281,287 ****
+  		kdWarning() << k_funcinfo << " m_pPicProcessor == NULL" << endl;
+  		return 0l;
+  	}
+! 	
+  	return MicroLibrary::self()->microInfoWithID( m_pPicProcessor->name().c_str() );
+  }
+  
+--- 312,318 ----
+  		kdWarning() << k_funcinfo << " m_pPicProcessor == NULL" << endl;
+  		return 0l;
+  	}
+! 
+  	return MicroLibrary::self()->microInfoWithID( m_pPicProcessor->name().c_str() );
+  }
+  
+***************
+*** 308,326 ****
+  {
+  	if ( !KStandardDirs::exists(programFile) )
+  		return DoesntExist;
+! 	
+  	QString extension = programFile.right( programFile.length() - programFile.findRev('.') - 1 ).lower();
+! 	
+  	if ( extension == "flowcode" ||
+  			extension == "asm" ||
+  			extension == "cod" ||
+  			extension == "basic" || extension == "microbe" ||
+  	   		extension == "c" )
+  		return Valid;
+! 	
+  	if ( extension == "hex" && QFile::exists( QString(programFile).replace(".hex",".cod") ) )
+  		return Valid;
+! 	
+  	return IncorrectType;
+  }
+  
+--- 339,357 ----
+  {
+  	if ( !KStandardDirs::exists(programFile) )
+  		return DoesntExist;
+! 
+  	QString extension = programFile.right( programFile.length() - programFile.findRev('.') - 1 ).lower();
+! 
+  	if ( extension == "flowcode" ||
+  			extension == "asm" ||
+  			extension == "cod" ||
+  			extension == "basic" || extension == "microbe" ||
+  	   		extension == "c" )
+  		return Valid;
+! 
+  	if ( extension == "hex" && QFile::exists( QString(programFile).replace(".hex",".cod") ) )
+  		return Valid;
+! 
+  	return IncorrectType;
+  }
+  
+***************
+*** 329,337 ****
+  {
+  	if ( !isValidProgramFile(fileName) )
+  		return QString::null;
+! 	
+  	QString extension = fileName.right( fileName.length() - fileName.findRev('.') - 1 ).lower();
+! 	
+  	if ( extension == "cod" )
+  	{
+  		QTimer::singleShot( 0, receiver, successMember );
+--- 360,368 ----
+  {
+  	if ( !isValidProgramFile(fileName) )
+  		return QString::null;
+! 
+  	QString extension = fileName.right( fileName.length() - fileName.findRev('.') - 1 ).lower();
+! 
+  	if ( extension == "cod" )
+  	{
+  		QTimer::singleShot( 0, receiver, successMember );
+***************
+*** 343,349 ****
+  		// We've already checked for the existance of the ".cod" file in GpsimProcessor::isValidProgramFile
+  		return QString(fileName).replace(".hex",".cod");
+  	}
+! 	
+  	else if ( extension == "basic" || extension == "microbe" )
+  	{
+  		compileMicrobe( fileName, receiver, successMember, failMember );
+--- 374,380 ----
+  		// We've already checked for the existance of the ".cod" file in GpsimProcessor::isValidProgramFile
+  		return QString(fileName).replace(".hex",".cod");
+  	}
+! 
+  	else if ( extension == "basic" || extension == "microbe" )
+  	{
+  		compileMicrobe( fileName, receiver, successMember, failMember );
+***************
+*** 352,365 ****
+  	else if ( extension == "flowcode" )
+  	{
+  		const QString hexFile = KTempFile( QString::null, ".hex" ).name();
+! 		
+  		ProcessOptions o;
+  		o.b_addToProject = false;
+  		o.setTargetFile( hexFile );
+  		o.setInputFiles( fileName );
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::FlowCode_Program );
+! 		
+  		ProcessChain * pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+--- 383,396 ----
+  	else if ( extension == "flowcode" )
+  	{
+  		const QString hexFile = KTempFile( QString::null, ".hex" ).name();
+! 
+  		ProcessOptions o;
+  		o.b_addToProject = false;
+  		o.setTargetFile( hexFile );
+  		o.setInputFiles( fileName );
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::FlowCode_Program );
+! 
+  		ProcessChain * pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+***************
+*** 368,374 ****
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 		
+  		return QString(hexFile).replace( ".hex", ".cod" );
+  	}
+  	else if ( extension == "asm" )
+--- 399,405 ----
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 
+  		return QString(hexFile).replace( ".hex", ".cod" );
+  	}
+  	else if ( extension == "asm" )
+***************
+*** 379,385 ****
+  		o.setInputFiles(fileName);
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::path( ProcessOptions::guessMediaType(fileName), ProcessOptions::ProcessPath::Program ) );
+! 		
+  		ProcessChain *pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+--- 410,416 ----
+  		o.setInputFiles(fileName);
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::path( ProcessOptions::guessMediaType(fileName), ProcessOptions::ProcessPath::Program ) );
+! 
+  		ProcessChain *pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+***************
+*** 388,394 ****
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 		
+  		return QString(fileName).replace(".asm",".cod");
+  	}
+  	else if ( extension == "c" )
+--- 419,425 ----
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 
+  		return QString(fileName).replace(".asm",".cod");
+  	}
+  	else if ( extension == "c" )
+***************
+*** 399,405 ****
+  		o.setInputFiles(fileName);
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::C_Program );
+! 		
+  		ProcessChain *pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+--- 430,436 ----
+  		o.setInputFiles(fileName);
+  		o.setMethod( ProcessOptions::Method::Forget );
+  		o.setProcessPath( ProcessOptions::ProcessPath::C_Program );
+! 
+  		ProcessChain *pc = LanguageManager::self()->compile(o);
+  		if (receiver)
+  		{
+***************
+*** 408,417 ****
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 		
+  		return QString(fileName).replace(".c",".cod");
+  	}
+! 	
+  	if ( failMember )
+  		QTimer::singleShot( 0, receiver, failMember );
+  	return QString::null;
+--- 439,448 ----
+  			if (failMember)
+  				connect( pc, SIGNAL(failed()), receiver, failMember );
+  		}
+! 
+  		return QString(fileName).replace(".c",".cod");
+  	}
+! 
+  	if ( failMember )
+  		QTimer::singleShot( 0, receiver, failMember );
+  	return QString::null;
+***************
+*** 449,457 ****
+  	m_addressToLineMap = 0l;
+  	m_stackLevelLowerBreak = -1;
+  	m_addressSize = 0;
+! 	
+  	connect( m_pGpsim, SIGNAL(runningStatusChanged(bool )), this, SLOT(gpsimRunningStatusChanged(bool )) );
+! 	
+  	if ( type == HLLDebugger )
+  	{
+  		const QStringList sourceFileList = m_pGpsim->sourceFileList();
+--- 480,488 ----
+  	m_addressToLineMap = 0l;
+  	m_stackLevelLowerBreak = -1;
+  	m_addressSize = 0;
+! 
+  	connect( m_pGpsim, SIGNAL(runningStatusChanged(bool )), this, SLOT(gpsimRunningStatusChanged(bool )) );
+! 
+  	if ( type == HLLDebugger )
+  	{
+  		const QStringList sourceFileList = m_pGpsim->sourceFileList();
+***************
+*** 462,468 ****
+  			p.parse(this);
+  		}
+  	}
+! 	
+  	initAddressToLineMap();
+  }
+  
+--- 493,499 ----
+  			p.parse(this);
+  		}
+  	}
+! 
+  	initAddressToLineMap();
+  }
+  
+***************
+*** 470,490 ****
+  GpsimDebugger::~GpsimDebugger()
+  {
+  	QValueList<DebugLine*> debugLinesToDelete;
+! 	
+  	for ( unsigned i = 0; i < m_addressSize; ++i )
+  	{
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || dl->markedAsDeleted() )
+  			continue;
+! 		
+  		dl->markAsDeleted();
+  		debugLinesToDelete += dl;
+  	}
+! 	
+  	const QValueList<DebugLine*>::iterator end = debugLinesToDelete.end();
+  	for ( QValueList<DebugLine*>::iterator it = debugLinesToDelete.begin(); it != end; ++it )
+  		delete *it;
+! 	
+  	delete [] m_addressToLineMap;
+  }
+  
+--- 501,521 ----
+  GpsimDebugger::~GpsimDebugger()
+  {
+  	QValueList<DebugLine*> debugLinesToDelete;
+! 
+  	for ( unsigned i = 0; i < m_addressSize; ++i )
+  	{
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || dl->markedAsDeleted() )
+  			continue;
+! 
+  		dl->markAsDeleted();
+  		debugLinesToDelete += dl;
+  	}
+! 
+  	const QValueList<DebugLine*>::iterator end = debugLinesToDelete.end();
+  	for ( QValueList<DebugLine*>::iterator it = debugLinesToDelete.begin(); it != end; ++it )
+  		delete *it;
+! 
+  	delete [] m_addressToLineMap;
+  }
+  
+***************
+*** 507,522 ****
+  		kdWarning() << k_funcinfo << "Invalid lines: assemblyLine="<<assemblyLine<<" sourceLine="<<sourceLine<<endl;
+  		return;
+  	}
+! 	
+  	SourceLine hllSource = SourceLine( sourceFile, sourceLine );
+  	SourceLine asmSource = SourceLine( assemblyFile, assemblyLine );
+! 	
+  	if ( m_sourceLineMap.contains(asmSource) )
+  	{
+  		kdWarning() << k_funcinfo << "Already have an association for assembly (\""<<assemblyFile<<"\","<<assemblyLine<<")"<<endl;
+  		return;
+  	}
+! 	
+  	m_sourceLineMap[asmSource] = hllSource;
+  }
+  
+--- 538,553 ----
+  		kdWarning() << k_funcinfo << "Invalid lines: assemblyLine="<<assemblyLine<<" sourceLine="<<sourceLine<<endl;
+  		return;
+  	}
+! 
+  	SourceLine hllSource = SourceLine( sourceFile, sourceLine );
+  	SourceLine asmSource = SourceLine( assemblyFile, assemblyLine );
+! 
+  	if ( m_sourceLineMap.contains(asmSource) )
+  	{
+  		kdWarning() << k_funcinfo << "Already have an association for assembly (\""<<assemblyFile<<"\","<<assemblyLine<<")"<<endl;
+  		return;
+  	}
+! 
+  	m_sourceLineMap[asmSource] = hllSource;
+  }
+  
+***************
+*** 524,534 ****
+  void GpsimDebugger::initAddressToLineMap()
+  {
+  	m_addressSize = m_pGpsim->programMemorySize();
+! 	
+  	delete [] m_addressToLineMap;
+  	m_addressToLineMap = new DebugLine*[m_addressSize];
+  	memset( m_addressToLineMap, 0, m_addressSize * sizeof(DebugLine*) );
+! 	
+  	if ( m_type == AsmDebugger )
+  	{
+  		for ( unsigned i = 0; i < m_addressSize; ++i )
+--- 555,565 ----
+  void GpsimDebugger::initAddressToLineMap()
+  {
+  	m_addressSize = m_pGpsim->programMemorySize();
+! 
+  	delete [] m_addressToLineMap;
+  	m_addressToLineMap = new DebugLine*[m_addressSize];
+  	memset( m_addressToLineMap, 0, m_addressSize * sizeof(DebugLine*) );
+! 
+  	if ( m_type == AsmDebugger )
+  	{
+  		for ( unsigned i = 0; i < m_addressSize; ++i )
+***************
+*** 536,542 ****
+  			int line = m_pGpsim->picProcessor()->pma->get_src_line(i) - 1;
+  			int fileID = m_pGpsim->picProcessor()->pma->get_file_id(i);
+  			FileContext * fileContext = m_pGpsim->picProcessor()->files[fileID];
+! 		
+  			if (fileContext)
+  				m_addressToLineMap[i] = new DebugLine( sanitizeGpsimFile( fileContext->name().c_str() ), line );
+  		}
+--- 567,573 ----
+  			int line = m_pGpsim->picProcessor()->pma->get_src_line(i) - 1;
+  			int fileID = m_pGpsim->picProcessor()->pma->get_file_id(i);
+  			FileContext * fileContext = m_pGpsim->picProcessor()->files[fileID];
+! 
+  			if (fileContext)
+  				m_addressToLineMap[i] = new DebugLine( sanitizeGpsimFile( fileContext->name().c_str() ), line );
+  		}
+***************
+*** 548,561 ****
+  		{
+  			SourceLineMap::const_iterator next = it;
+  			++next;
+! 		
+  			int asmToLine = ((next == slmEnd) || (next.key().fileName() != it.key().fileName())) ? -1 : next.key().line() - 1;
+! 		
+  			QString asmFile = it.key().fileName();
+  			int asmFromLine = it.key().line();
+  			SourceLine sourceLine = it.data();
+! 			
+! 			
+  			std::string stdAsmFile( asmFile.ascii() );
+  			int fileID = m_pGpsim->picProcessor()->files.Find( stdAsmFile );
+  			if ( fileID == -1 )
+--- 579,592 ----
+  		{
+  			SourceLineMap::const_iterator next = it;
+  			++next;
+! 
+  			int asmToLine = ((next == slmEnd) || (next.key().fileName() != it.key().fileName())) ? -1 : next.key().line() - 1;
+! 
+  			QString asmFile = it.key().fileName();
+  			int asmFromLine = it.key().line();
+  			SourceLine sourceLine = it.data();
+! 
+! 
+  			std::string stdAsmFile( asmFile.ascii() );
+  			int fileID = m_pGpsim->picProcessor()->files.Find( stdAsmFile );
+  			if ( fileID == -1 )
+***************
+*** 563,581 ****
+  				kdWarning() << k_funcinfo << "Could not find FileContext (asmFile=\""<<asmFile<<"\")"<<endl;
+  				continue;
+  			}
+! 	
+  			if ( asmToLine == -1 )
+  				asmToLine = m_pGpsim->picProcessor()->files[fileID]->max_line() - 2;
+! 	
+  			if ( (asmFromLine < 0) || (asmToLine < asmFromLine) )
+  			{
+  				kdWarning() << k_funcinfo << "Invalid lines: asmFromLine="<<asmFromLine<<" asmToLine="<<asmToLine<<endl;
+  				continue;
+  			}
+! 	
+  			DebugLine * debugLine = new DebugLine( sourceLine.fileName(), sourceLine.line() );
+  			bool used = false;
+! 	
+  			for ( int i = asmFromLine; i <= asmToLine; ++i )
+  			{
+  #ifdef GPSIM_0_21_4
+--- 594,612 ----
+  				kdWarning() << k_funcinfo << "Could not find FileContext (asmFile=\""<<asmFile<<"\")"<<endl;
+  				continue;
+  			}
+! 
+  			if ( asmToLine == -1 )
+  				asmToLine = m_pGpsim->picProcessor()->files[fileID]->max_line() - 2;
+! 
+  			if ( (asmFromLine < 0) || (asmToLine < asmFromLine) )
+  			{
+  				kdWarning() << k_funcinfo << "Invalid lines: asmFromLine="<<asmFromLine<<" asmToLine="<<asmToLine<<endl;
+  				continue;
+  			}
+! 
+  			DebugLine * debugLine = new DebugLine( sourceLine.fileName(), sourceLine.line() );
+  			bool used = false;
+! 
+  			for ( int i = asmFromLine; i <= asmToLine; ++i )
+  			{
+  #ifdef GPSIM_0_21_4
+***************
+*** 589,595 ****
+  					m_addressToLineMap[address] = debugLine;
+  				}
+  			}
+! 	
+  			if (!used)
+  				delete debugLine;
+  		}
+--- 620,626 ----
+  					m_addressToLineMap[address] = debugLine;
+  				}
+  			}
+! 
+  			if (!used)
+  				delete debugLine;
+  		}
+***************
+*** 604,610 ****
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || dl->fileName() != path )
+  			continue;
+! 		
+  		dl->setBreakpoint( lines.contains( dl->line() ) );
+  	}
+  }
+--- 635,641 ----
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || dl->fileName() != path )
+  			continue;
+! 
+  		dl->setBreakpoint( lines.contains( dl->line() ) );
+  	}
+  }
+***************
+*** 616,622 ****
+  	{
+  		if ( !m_addressToLineMap[i] )
+  			continue;
+! 		
+  		if ( (m_addressToLineMap[i]->fileName() == path) &&
+  					( line == m_addressToLineMap[i]->line() ) )
+  			m_addressToLineMap[i]->setBreakpoint(isBreakpoint);
+--- 647,653 ----
+  	{
+  		if ( !m_addressToLineMap[i] )
+  			continue;
+! 
+  		if ( (m_addressToLineMap[i]->fileName() == path) &&
+  					( line == m_addressToLineMap[i]->line() ) )
+  			m_addressToLineMap[i]->setBreakpoint(isBreakpoint);
+***************
+*** 640,649 ****
+  void GpsimDebugger::emitLineReached()
+  {
+  	SourceLine currentAt = currentLine();
+! 	
+  	if ( currentAt == m_previousAtLineEmit )
+  		return;
+! 	
+  	m_previousAtLineEmit = currentAt;
+  	m_pGpsim->registerMemory()->update();
+  	emit lineReached(currentAt);
+--- 671,680 ----
+  void GpsimDebugger::emitLineReached()
+  {
+  	SourceLine currentAt = currentLine();
+! 
+  	if ( currentAt == m_previousAtLineEmit )
+  		return;
+! 
+  	m_previousAtLineEmit = currentAt;
+  	m_pGpsim->registerMemory()->update();
+  	emit lineReached(currentAt);
+***************
+*** 654,664 ****
+  {
+  	DebugLine * currentLine = m_addressToLineMap[ m_pGpsim->picProcessor()->pc->get_value() ];
+  	int currentStackLevel = int( m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask );
+! 	
+  	bool ontoNextLine = m_pBreakFromOldLine != currentLine;
+  	bool lineBreakpoint = currentLine ? currentLine->isBreakpoint() : false;
+  	bool stackBreakpoint = m_stackLevelLowerBreak >= currentStackLevel;
+! 		
+  	if ( ontoNextLine && (lineBreakpoint || stackBreakpoint) )
+  		m_pGpsim->setRunning(false);
+  }
+--- 685,695 ----
+  {
+  	DebugLine * currentLine = m_addressToLineMap[ m_pGpsim->picProcessor()->pc->get_value() ];
+  	int currentStackLevel = int( m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask );
+! 
+  	bool ontoNextLine = m_pBreakFromOldLine != currentLine;
+  	bool lineBreakpoint = currentLine ? currentLine->isBreakpoint() : false;
+  	bool stackBreakpoint = m_stackLevelLowerBreak >= currentStackLevel;
+! 
+  	if ( ontoNextLine && (lineBreakpoint || stackBreakpoint) )
+  		m_pGpsim->setRunning(false);
+  }
+***************
+*** 671,680 ****
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || (dl->line() != line) || (dl->fileName() != path) )
+  			continue;
+! 		
+  		return i;
+  	}
+! 	
+  	return -1;
+  }
+  
+--- 702,711 ----
+  		DebugLine * dl = m_addressToLineMap[i];
+  		if ( !dl || (dl->line() != line) || (dl->fileName() != path) )
+  			continue;
+! 
+  		return i;
+  	}
+! 
+  	return -1;
+  }
+  
+***************
+*** 698,721 ****
+  {
+  	if ( m_pGpsim->isRunning() )
+  		return;
+! 	
+  	int initialStack = (m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask) + dl;
+  	DebugLine * initialLine = currentDebugLine();
+! 	
+  	if ( initialStack < 0 )
+  		initialStack = 0;
+! 	
+  	// Reset any previous stackStep, and step
+  	m_pBreakFromOldLine = 0l;
+  	m_stackLevelLowerBreak = -1;
+  	m_pGpsim->picProcessor()->step_one(false);
+! 	
+  	int currentStack = m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask;
+  	DebugLine * currentLine = currentDebugLine();
+! 	
+  	if ( (initialStack >= currentStack) && (initialLine != currentLine) )
+  		emitLineReached();
+! 	
+  	else
+  	{
+  		// Looks like we stepped into something or haven't gone onto the next
+--- 729,752 ----
+  {
+  	if ( m_pGpsim->isRunning() )
+  		return;
+! 
+  	int initialStack = (m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask) + dl;
+  	DebugLine * initialLine = currentDebugLine();
+! 
+  	if ( initialStack < 0 )
+  		initialStack = 0;
+! 
+  	// Reset any previous stackStep, and step
+  	m_pBreakFromOldLine = 0l;
+  	m_stackLevelLowerBreak = -1;
+  	m_pGpsim->picProcessor()->step_one(false);
+! 
+  	int currentStack = m_pGpsim->picProcessor()->stack->pointer & m_pGpsim->picProcessor()->stack->stack_mask;
+  	DebugLine * currentLine = currentDebugLine();
+! 
+  	if ( (initialStack >= currentStack) && (initialLine != currentLine) )
+  		emitLineReached();
+! 
+  	else
+  	{
+  		// Looks like we stepped into something or haven't gone onto the next
+***************
+*** 741,747 ****
+  		m_registers[i] = info;
+  		m_nameToRegisterMap[ info->name() ] = info;
+  	}
+! 	
+  	RegisterInfo * info = new RegisterInfo( picProcessor->W );
+  	m_registers.append( info );
+  	m_nameToRegisterMap[ info->name() ] = info;
+--- 772,778 ----
+  		m_registers[i] = info;
+  		m_nameToRegisterMap[ info->name() ] = info;
+  	}
+! 
+  	RegisterInfo * info = new RegisterInfo( picProcessor->W );
+  	m_registers.append( info );
+  	m_nameToRegisterMap[ info->name() ] = info;
+***************
+*** 766,781 ****
+  	// First try the name as case sensitive, then as case insensitive.
+  	if ( m_nameToRegisterMap.contains( name ) )
+  		return m_nameToRegisterMap[ name ];
+! 	
+  	QString nameLower = name.lower();
+! 	
+  	RegisterInfoMap::iterator end = m_nameToRegisterMap.end();
+  	for ( RegisterInfoMap::iterator it = m_nameToRegisterMap.begin(); it != end; ++ it )
+  	{
+  		if ( it.key().lower() == nameLower )
+  			return it.data();
+  	}
+! 	
+  	return 0l;
+  }
+  
+--- 797,812 ----
+  	// First try the name as case sensitive, then as case insensitive.
+  	if ( m_nameToRegisterMap.contains( name ) )
+  		return m_nameToRegisterMap[ name ];
+! 
+  	QString nameLower = name.lower();
+! 
+  	RegisterInfoMap::iterator end = m_nameToRegisterMap.end();
+  	for ( RegisterInfoMap::iterator it = m_nameToRegisterMap.begin(); it != end; ++ it )
+  	{
+  		if ( it.key().lower() == nameLower )
+  			return it.data();
+  	}
+! 
+  	return 0l;
+  }
+  
+***************
+*** 796,802 ****
+  	m_pRegister = reg;
+  	m_type = Invalid;
+  	m_prevEmitValue = 0;
+! 	
+  	switch ( m_pRegister->isa() )
+  	{
+  		case Register::GENERIC_REGISTER:
+--- 827,833 ----
+  	m_pRegister = reg;
+  	m_type = Invalid;
+  	m_prevEmitValue = 0;
+! 
+  	switch ( m_pRegister->isa() )
+  	{
+  		case Register::GENERIC_REGISTER:
+***************
+*** 815,821 ****
+  			m_type = Invalid;
+  			break;
+  	}
+! 		
+  	m_name = m_pRegister->baseName().c_str();
+  }
+  
+--- 846,852 ----
+  			m_type = Invalid;
+  			break;
+  	}
+! 
+  	m_name = m_pRegister->baseName().c_str();
+  }
+  
+***************
+*** 843,862 ****
+  	{
+  		case Generic:
+  			return i18n("Generic");
+! 			
+  		case File:
+  			return i18n("File");
+! 			
+  		case SFR:
+  			return i18n("SFR");
+! 			
+  		case Breakpoint:
+  			return i18n("Breakpoint");
+! 			
+  		case Invalid:
+  			return i18n("Invalid");
+  	}
+! 	
+  	return i18n("Unknown");
+  }
+  //END class RegisterInfo
+--- 874,893 ----
+  	{
+  		case Generic:
+  			return i18n("Generic");
+! 
+  		case File:
+  			return i18n("File");
+! 
+  		case SFR:
+  			return i18n("SFR");
+! 
+  		case Breakpoint:
+  			return i18n("Breakpoint");
+! 
+  		case Invalid:
+  			return i18n("Invalid");
+  	}
+! 
+  	return i18n("Unknown");
+  }
+  //END class RegisterInfo
+diff -crB src/electronics/gpsimprocessor.h src02/electronics/gpsimprocessor.h
+*** src/electronics/gpsimprocessor.h	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/gpsimprocessor.h	2009-09-17 17:28:24.000000000 +0100
+***************
+*** 293,303 ****
+--- 293,318 ----
+  		 */
+  		QStringList sourceFileList();
+  		/**
++ 		 * 
++ 		 * Returns actual clock speed for the processor.
++ 		 */
++ 		int ClockSpeed();
++ 		/**
++ 		 * 
++ 		 * Sets the value of clock speed for the processor.
++ 		 */
++ 		void SetClockSpeed( int clkspd );
++ 		/**
+  		 * Set whether or not to run gpsim. (i.e. whether or not the step
+  		 * function should do anything when called with force=false).
+  		 */
+  		void setRunning( bool run );
+  		/**
++ 		 * Set whether or not to run gpsim. without updating registers
++ 		 * This mode is set when running from the circuit instead of debbuguing.
++ 		 */
++ 		void setRuncircuit( bool runcirc );
++ 		/**
+  		 * Returns true if running (currently simulating), else gpsim is paused.
+  		 */
+  		bool isRunning() const { return m_bIsRunning; }
+diff -crB src/electronics/port.cpp src02/electronics/port.cpp
+*** src/electronics/port.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/electronics/port.cpp	2009-09-15 18:03:44.000000000 +0100
+***************
+*** 300,305 ****
+--- 300,306 ----
+  
+  ParallelPort::~ParallelPort()
+  {
++ 	closePort();
+  }
+  
+  
+***************
+*** 388,394 ****
+  	
+  // 	uchar value = inb( m_lpBase + reg ) ^ INVERT_MASK[reg];
+  	uchar value = 0;
+! 	if ( ioctl( m_file, IOCTL_REG_READ[reg], &value ) )
+  		kdError() << k_funcinfo << "errno=" << errno << endl;
+  	else
+  		m_reg[reg] = value;
+--- 389,395 ----
+  	
+  // 	uchar value = inb( m_lpBase + reg ) ^ INVERT_MASK[reg];
+  	uchar value = 0;
+! 	if ( ioctl( m_file, IOCTL_REG_READ[reg], &value ) == -1 )
+  		kdError() << k_funcinfo << "errno=" << errno << endl;
+  	else
+  		m_reg[reg] = value;
+***************
+*** 406,412 ****
+  		return;
+  	
+  // 	outb( value ^ INVERT_MASK[reg], m_lpBase + reg );
+! 	if ( ioctl( m_file, IOCTL_REG_WRITE[reg], & value ) )
+  		kdError() << k_funcinfo << "errno=" << errno << endl;
+  	else
+  		m_reg[reg] = value;
+--- 407,413 ----
+  		return;
+  	
+  // 	outb( value ^ INVERT_MASK[reg], m_lpBase + reg );
+! 	if ( ioctl( m_file, IOCTL_REG_WRITE[reg], & value ) == -1 )
+  		kdError() << k_funcinfo << "errno=" << errno << endl;
+  	else
+  		m_reg[reg] = value;
+***************
+*** 536,542 ****
+  		return false;
+  	}
+  	
+! 	if ( ioctl( m_file, PPCLAIM ) )
+  	{
+  		kdError() << k_funcinfo << "Port " << port << " must be RW" << endl;
+  		close( m_file );
+--- 537,543 ----
+  		return false;
+  	}
+  	
+! 	if ( ioctl( m_file, PPCLAIM ) == -1 )
+  	{
+  		kdError() << k_funcinfo << "Port " << port << " must be RW" << endl;
+  		close( m_file );
+***************
+*** 560,566 ****
+  	int res = ioctl( m_file, PPRELEASE );
+  	close( m_file );
+  	
+! 	if ( res )
+  		kdError() << k_funcinfo << "res="<<res<<endl;
+  	
+  	m_file = -1;
+--- 561,567 ----
+  	int res = ioctl( m_file, PPRELEASE );
+  	close( m_file );
+  	
+! 	if ( res == -1 )
+  		kdError() << k_funcinfo << "res="<<res<<endl;
+  	
+  	m_file = -1;
+diff -crB src/micro/microlibrary.cpp src02/micro/microlibrary.cpp
+*** src/micro/microlibrary.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/micro/microlibrary.cpp	2009-09-15 17:07:54.000000000 +0100
+***************
+*** 41,47 ****
+--- 41,51 ----
+  	addMicroInfo( new PicInfo16C63() );
+  	addMicroInfo( new PicInfo16C64() );
+  	addMicroInfo( new PicInfo16F627() );
++ 	addMicroInfo( new PicInfo16F627A() );
+  	addMicroInfo( new PicInfo16F628() );
++ 	addMicroInfo( new PicInfo16F628A() );
++ 	addMicroInfo( new PicInfo16F648() );
++ 	addMicroInfo( new PicInfo16F648A() );
+  	addMicroInfo( new PicInfo16C65() );
+  	addMicroInfo( new PicInfo16C71() );
+  	addMicroInfo( new PicInfo16C72() );
+***************
+*** 55,62 ****
+--- 59,71 ----
+  	addMicroInfo( new PicInfo16CR84() );
+  	addMicroInfo( new PicInfo16F84() );
+  	addMicroInfo( new PicInfo16F873() );
++ 	addMicroInfo( new PicInfo16F873A() );
+  	addMicroInfo( new PicInfo16F874() );
++ 	addMicroInfo( new PicInfo16F874A() );
++ 	addMicroInfo( new PicInfo16F876() );
++ 	addMicroInfo( new PicInfo16F876A() );
+  	addMicroInfo( new PicInfo16F877() );
++ 	addMicroInfo( new PicInfo16F877A() );
+  	addMicroInfo( new PicInfo17C752() );
+  	addMicroInfo( new PicInfo17C756() );
+  	addMicroInfo( new PicInfo17C762() );
+diff -crB src/micro/picinfo14bit.cpp src02/micro/picinfo14bit.cpp
+*** src/micro/picinfo14bit.cpp	2009-01-28 16:13:29.000000000 +0000
+--- src02/micro/picinfo14bit.cpp	2009-09-15 17:29:07.000000000 +0100
+***************
+*** 353,358 ****
+--- 353,368 ----
+  {
+  }
+  
++ PicInfo16F627A::PicInfo16F627A()
++ 	: PicInfo16F62x()
++ {
++ 	m_id = "P16F627A";
++ }
++ 
++ PicInfo16F627A::~PicInfo16F627A()
++ {
++ }
++ 
+  PicInfo16F628::PicInfo16F628()
+  	: PicInfo16F627()
+  {
+***************
+*** 363,368 ****
+--- 373,388 ----
+  {
+  }
+  
++ PicInfo16F628A::PicInfo16F628A()
++ 	: PicInfo16F627A()
++ {
++ 	m_id = "P16F628A";
++ }
++ 
++ PicInfo16F628A::~PicInfo16F628A()
++ {
++ }
++ 
+  PicInfo16F648::PicInfo16F648()
+  	: PicInfo16F628()
+  {
+***************
+*** 373,378 ****
+--- 393,407 ----
+  {
+  }
+  
++ PicInfo16F648A::PicInfo16F648A()
++ 	: PicInfo16F628A()
++ {
++ 	m_id = "P16F648A";
++ }
++ 
++ PicInfo16F648A::~PicInfo16F648A()
++ {
++ }
+  
+  PicInfo16C71::PicInfo16C71()
+  	: PicInfo16C61()
+***************
+*** 445,450 ****
+--- 474,489 ----
+  {
+  }
+  
++ PicInfo16F873A::PicInfo16F873A()
++ 	: PicInfo16F873()
++ {
++ 	m_id = "P16F873A";
++ }
++ 
++ PicInfo16F873A::~PicInfo16F873A()
++ {
++ }
++ 
+  PicInfo16F874::PicInfo16F874()
+  	: PicInfo16C74()
+  {
+***************
+*** 455,460 ****
+--- 494,529 ----
+  {
+  }
+  
++ PicInfo16F874A::PicInfo16F874A()
++ 	: PicInfo16F874()
++ {
++ 	m_id = "P16F874A";
++ }
++ 
++ PicInfo16F874A::~PicInfo16F874A()
++ {
++ }
++ 
++ PicInfo16F876::PicInfo16F876()
++ 	: PicInfo16F873()
++ {
++ 	m_id = "P16F876";
++ }
++ 
++ PicInfo16F876::~PicInfo16F876()
++ {
++ }
++ 
++ PicInfo16F876A::PicInfo16F876A()
++ 	: PicInfo16F876()
++ {
++ 	m_id = "P16F876A";
++ }
++ 
++ PicInfo16F876A::~PicInfo16F876A()
++ {
++ }
++ 
+  PicInfo16F877::PicInfo16F877()
+  	: PicInfo16F874()
+  {
+***************
+*** 465,467 ****
+--- 534,545 ----
+  {
+  }
+  
++ PicInfo16F877A::PicInfo16F877A()
++ 	: PicInfo16F877()
++ {
++ 	m_id = "P16F877A";
++ }
++ 
++ PicInfo16F877A::~PicInfo16F877A()
++ {
++ }
+diff -crB src/micro/picinfo14bit.h src02/micro/picinfo14bit.h
+*** src/micro/picinfo14bit.h	2009-01-28 16:13:29.000000000 +0000
+--- src02/micro/picinfo14bit.h	2009-09-16 19:31:28.000000000 +0100
+***************
+*** 87,93 ****
+  		PicInfo16CR84();
+  		~PicInfo16CR84();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		virtual Support flowcodeSupport() const { return NoSupport; }
+  		virtual Support microbeSupport() const { return NoSupport; }
+  };
+  
+--- 87,93 ----
+  		PicInfo16CR84();
+  		~PicInfo16CR84();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		//virtual Support flowcodeSupport() const { return NoSupport; }
+  		virtual Support microbeSupport() const { return NoSupport; }
+  };
+  
+***************
+*** 100,105 ****
+--- 100,106 ----
+  		PicInfo16F83();
+  		~PicInfo16F83();
+  		virtual Support gpsimSupport() const { return FullSupport; }
++ 		virtual Support flowcodeSupport() const { return FullSupport; }
+  };
+  
+  /**
+***************
+*** 122,127 ****
+--- 123,129 ----
+  		PicInfo16C61();
+  		~PicInfo16C61();
+  		virtual Support gpsimSupport() const { return FullSupport; }
++ 		virtual Support flowcodeSupport() const { return FullSupport; }
+  };
+  
+  
+***************
+*** 145,150 ****
+--- 147,153 ----
+  		PicInfo16C62();
+  		~PicInfo16C62();
+  		virtual Support gpsimSupport() const { return FullSupport; }
++ 		virtual Support flowcodeSupport() const { return FullSupport; }
+  };
+  
+  /**
+***************
+*** 167,172 ****
+--- 170,176 ----
+  		PicInfo16C64();
+  		~PicInfo16C64();
+  		virtual Support gpsimSupport() const { return PartialSupport; }
++ 		virtual Support flowcodeSupport() const { return FullSupport; }
+  };
+  
+  /**
+***************
+*** 200,209 ****
+  		PicInfo16F627();
+  		~PicInfo16F627();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		virtual Support flowcodeSupport() const { return PartialSupport; }
+  		virtual Support microbeSupport() const { return FullSupport; }
+  };
+  
+  /**
+  @author David Saxton
+   */
+--- 204,224 ----
+  		PicInfo16F627();
+  		~PicInfo16F627();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		virtual Support flowcodeSupport() const { return FullSupport; }
+  		virtual Support microbeSupport() const { return FullSupport; }
+  };
+  
++ 
++ class PicInfo16F627A : public PicInfo16F62x
++ {
++ 	public:
++ 		PicInfo16F627A();
++ 		~PicInfo16F627A();
++ 		virtual Support gpsimSupport() const { return FullSupport; }
++ 		//virtual Support flowcodeSupport() const { return FullSupport; }
++ 		//virtual Support microbeSupport() const { return FullSupport; }
++ };
++ 
+  /**
+  @author David Saxton
+   */
+***************
+*** 213,222 ****
+  		PicInfo16F628();
+  		~PicInfo16F628();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		virtual Support flowcodeSupport() const { return PartialSupport; }
+  		virtual Support microbeSupport() const { return FullSupport; }
+  };
+  
+  /**
+  @author David Saxton
+   */
+--- 228,248 ----
+  		PicInfo16F628();
+  		~PicInfo16F628();
+  		virtual Support gpsimSupport() const { return FullSupport; }
+! 		//virtual Support flowcodeSupport() const { return PartialSupport; }
+  		virtual Support microbeSupport() const { return FullSupport; }
+  };
+  
++ 
++ class PicInfo16F628A : public PicInfo16F627A
++ {
++ 	public:
++ 		PicInfo16F628A();
++ 		~PicInfo16F628A();
++ 		virtual Support gpsimSupport() const { return FullSupport; }
++ 		//virtual Support flowcodeSupport() const { return PartialSupport; }
++ 		//virtual Support microbeSupport() const { return FullSupport; }
++ };
++ 
+  /**
+  @author David Saxton
+   */
+***************
+*** 228,233 ****
+--- 254,271 ----
+  		virtual Support gpsimSupport() const { return NoSupport; }
+  };
+  
++ 
++ class PicInfo16F648A : public PicInfo16F628A
++ {
++ 	public:
++ 		PicInfo16F648A();
++ 		~PicInfo16F648A();
++ 		virtual Support gpsimSupport() const { return FullSupport; }
++ 		//virtual Support flowcodeSupport() const { return PartialSupport; }
++ 		//virtual Support microbeSupport() const { return FullSupport; }
++ };
++ 
++ 
+  /**
+  @author David Saxton
+   */
+***************
+*** 303,310 ****
+--- 341,359 ----
+  		PicInfo16F873();
+  		~PicInfo16F873();
+  		virtual Support gpsimSupport() const { return PartialSupport; }
++ 		
++ };
++ 
++ 
++ class PicInfo16F873A : public PicInfo16F873
++ {
++ 	public:
++ 		PicInfo16F873A();
++ 		~PicInfo16F873A();
++ 		virtual Support gpsimSupport() const { return PartialSupport; }
+  };
+  
++ 
+  /**
+  @author David Saxton
+   */
+***************
+*** 316,321 ****
+--- 365,400 ----
+  		virtual Support gpsimSupport() const { return PartialSupport; }
+  };
+  
++ 
++ class PicInfo16F874A : public PicInfo16F874
++ {
++ 	public:
++ 		PicInfo16F874A();
++ 		~PicInfo16F874A();
++ 		virtual Support gpsimSupport() const { return PartialSupport; }
++ };
++ 
++ 
++ 
++ class PicInfo16F876 : public PicInfo16F873
++ {
++ 	public:
++ 		PicInfo16F876();
++ 		~PicInfo16F876();
++ 		virtual Support gpsimSupport() const { return PartialSupport; }
++ };
++ 
++ 
++ 
++ class PicInfo16F876A : public PicInfo16F876
++ {
++ 	public:
++ 		PicInfo16F876A();
++ 		~PicInfo16F876A();
++ 		virtual Support gpsimSupport() const { return PartialSupport; }
++ };
++ 
++ 
+  /**
+  @author David Saxton
+   */
+***************
+*** 327,330 ****
+--- 406,420 ----
+  		virtual Support gpsimSupport() const { return PartialSupport; }
+  };
+  
++ 
++ 
++ class PicInfo16F877A : public PicInfo16F877
++ {
++ 	public:
++ 		PicInfo16F877A();
++ 		~PicInfo16F877A();
++ 		virtual Support gpsimSupport() const { return PartialSupport; }
++ };
++ 
++ 
+  #endif
+diff -crB src/simulator.cpp src02/simulator.cpp
+*** src/simulator.cpp	2009-01-31 11:45:54.000000000 +0000
+--- src02/simulator.cpp	2009-09-20 09:17:51.000000000 +0100
+***************
+*** 21,26 ****
+--- 21,27 ----
+  //BEGIN class Simulator
+  Simulator *Simulator::m_pSelf = 0;
+  static KStaticDeleter<Simulator> staticSimulatorDeleter;
++ int clocksteps = 1;
+  
+  Simulator *Simulator::self() {
+  	if (!m_pSelf)
+***************
+*** 42,48 ****
+  	for (unsigned i = 0; i < max; i++) {
+  		m_pStartStepCallback[i] = 0;
+  	}
+! 
+  	LogicConfig lc;
+  
+  	m_pChangedLogicStart = new LogicOut(lc, false);
+--- 43,53 ----
+  	for (unsigned i = 0; i < max; i++) {
+  		m_pStartStepCallback[i] = 0;
+  	}
+! 	
+! 	//for (list<GpsimProcessor*>::iterator processor = m_gpsimProcessors->begin(); processor != processors_end; processor++) {
+! 		// clocksteps = (*processor)->ClockSpeed() / 4;
+! 	//clocksteps = (GpsimProcessor::ClockSpeed()) / 4;
+! 	
+  	LogicConfig lc;
+  
+  	m_pChangedLogicStart = new LogicOut(lc, false);
+***************
+*** 121,131 ****
+  
+  #ifndef NO_GPSIM
+  			// Update the gpsim processors
+  			{
+  				list<GpsimProcessor*>::iterator processors_end = m_gpsimProcessors->end();
+  
+  				for (list<GpsimProcessor*>::iterator processor = m_gpsimProcessors->begin(); processor != processors_end; processor++) {
+! 					(*processor)->executeNext();
+  				}
+  			}
+  #endif
+--- 126,141 ----
+  
+  #ifndef NO_GPSIM
+  			// Update the gpsim processors
++ 			int clock_counter = 0;
++ 			
++ 			for (clock_counter = 0; clock_counter < 5; ++clock_counter) 
+  			{
+  				list<GpsimProcessor*>::iterator processors_end = m_gpsimProcessors->end();
+  
+  				for (list<GpsimProcessor*>::iterator processor = m_gpsimProcessors->begin(); processor != processors_end; processor++) {
+! 					clocksteps = (*processor)->ClockSpeed()/ 4;
+! 					if (clocksteps >= clock_counter) 
+! 						(*processor)->executeNext();
+  				}
+  			}
+  #endif

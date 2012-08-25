@@ -1,0 +1,5 @@
+ Here should be some general advices about coding
+
+ * the style should respect KDE or Qt style
+
+ * pointers can cause lot of problems. Consider if you really need them.

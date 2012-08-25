@@ -1,0 +1,16 @@
+  under construction
+
+{{{
+#!div style="background-color:#33FF66"
+green text: notes, comments
+}}}
+
+{{{
+#!div style="background-color:#ff6699"
+red background: problems
+}}}
+
+{{{
+#!div style="background-color:#ffff99"
+yellow text: future developments
+}}}

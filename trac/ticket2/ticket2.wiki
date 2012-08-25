@@ -1,0 +1,5 @@
+massive double free / invalid read happens when closing documents, because of the constructor.
+
+ fix:
+
+ free all objects where they have been allocated and define which object should allocade / deallocate others
