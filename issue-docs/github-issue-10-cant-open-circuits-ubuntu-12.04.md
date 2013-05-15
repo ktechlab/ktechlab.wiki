@@ -2256,4 +2256,1087 @@ ii  zip                                            3.0-4                        
 ii  zlib1g                                         1:1.2.3.4.dfsg-3ubuntu4                 compression library - runtime
 ii  zlib1g-dev                                     1:1.2.3.4.dfsg-3ubuntu4                 compression library - development
 ```
+Comparison with broken system
 
+List of packages that are only installed on working system or are different:
+```
+activity-log-manager-common		0.9.4-0ubuntu3.2      <
+activity-log-manager-control-center		0.9.4-0ubuntu <
+adium-theme-ubuntu		0.3.2-0ubuntu1		      <
+akonadi-backend-mysql		1.7.2-0ubuntu1		      |	alacarte		0.13.2-2ubuntu4
+akonadi-server		1.7.2-0ubuntu1			      <
+akregator		4:4.8.5-0ubuntu0.1		      <
+alex		3.0.1-1					      <
+ant		1.8.2-4build1				      <
+antlr3		3.2.is.3.2-0ubuntu1			      <
+ant-optional		1.8.2-4build1			      <
+apache2-utils		2.2.22-1ubuntu1.3		      <
+apg		2.2.3.dfsg.1-2				      <
+appmenu-gtk		0.3.92-0ubuntu1.1		      <
+appmenu-gtk3		0.3.92-0ubuntu1.1		      <
+appmenu-qt		0.2.6-0ubuntu1			      <
+apturl		0.5.1ubuntu3				      <
+apturl-common		0.5.1ubuntu3			      <
+ascii		3.11-1					      <
+aspectj		1.6.12+dfsg-3				      <
+autoconf		2.68-1ubuntu2			      <
+bamfdaemon		0.2.126-0ubuntu1		      <
+baobab		3.4.1-0ubuntu1				      <
+binfmt-support		2.0.8				      <
+bluez-gstreamer		4.98-2ubuntu7			      <
+bogofilter-common		1.2.2+dfsg1-1ubuntu0.12.04.1  <
+branding-ubuntu		0.7				      <
+brasero		3.4.1-0ubuntu1.1			      <
+brasero-cdrkit		3.4.1-0ubuntu1.1		      <
+brasero-common		3.4.1-0ubuntu1.1		      <
+bsh		2.0b4-12build1				      |	build-essential		11.5ubuntu2.1
+bsh-gcj		2.0b4-12build1				      <
+byobu		5.17-0ubuntu1				      <
+cabal-install		0.14.0-2			      <
+cabextract		1.4-1				      <
+calibre		0.8.38+dfsg-1				      |	catfish		0.3.2-2ubuntu1
+calibre-bin		0.8.38+dfsg-1			      |	c-cpp-reference		2.0.2-7
+checkbox		0.13.9				      <
+checkbox-qt		0.13.9				      <
+chromium-codecs-ffmpeg-extra		25.0.1364.160-0ubuntu |	chromium-codecs-ffmpeg		25.0.1364.160-0ubuntu0.12.04.
+cmake-qt-gui		2.8.7-0ubuntu5			      |	cmap-adobe-japan1		0+20090930-2
+cmap-adobe-japan2		0+20090930-2		      <
+compiz		1:0.9.7.12-0ubuntu1			      <
+compizconfig-backend-gconf		0.9.5.92-0ubuntu5     <
+compiz-core		1:0.9.7.12-0ubuntu1		      <
+compiz-gnome		1:0.9.7.12-0ubuntu1		      <
+compiz-plugins-default		1:0.9.7.12-0ubuntu1	      <
+compiz-plugins-main-default		1:0.9.7.0~bzr19-0ubun <
+curl		7.22.0-3ubuntu4.1			      <
+cutecom		0.22.0-2				      <
+cvs		2:1.12.13+real-8			      <
+default-jdk		1:1.6-43ubuntu2			      <
+default-jre		1:1.6-43ubuntu2			      <
+default-jre-headless		1:1.6-43ubuntu2		      <
+defoma		0.11.12ubuntu1				      <
+deja-dup		22.0-0ubuntu4			      <
+doxygen		1.7.6.1-2ubuntu1			      <
+doxygen-latex		1.7.6.1-2ubuntu1		      <
+duplicity		0.6.18-0ubuntu3.1		      |	dpkg-dev		1.16.1.2ubuntu7.1
+dvd+rw-tools		7.1-10				      <
+eclipse-platform		3.7.2-1			      <
+empathy		3.4.2.3-0ubuntu1			      <
+empathy-common		3.4.2.3-0ubuntu1		      <
+eog		3.4.2-0ubuntu1.1			      |	esound-common		0.2.41-10build3
+evolution		3.2.3-0ubuntu6			      |	exo-utils		0.6.2-4
+evolution-data-server		3.2.3-0ubuntu7		      |	extlinux		2:4.05+dfsg-2
+evolution-data-server-common		3.2.3-0ubuntu7	      |	exuberant-ctags		1:5.9~svn20110310-3
+example-content		46				      <
+fglrx		2:8.960-0ubuntu1.1			      <
+fglrx-updates		2:8.960-0ubuntu1.1		      <
+folks-common		0.6.8-2				      |	flex		2.5.35-10ubuntu3
+fonts-horai-umefont		434-1			      <
+fonts-unfonts-core		1.0.3.is.1.0.2-080608-5ubuntu <
+fop		1:1.0.dfsg2-6				      <
+freeglut3		2.6.0-1ubuntu3			      <
+freeglut3-dev		2.6.0-1ubuntu3			      <
+freepats		20060219-1			      <
+gcj-4.6-base		4.6.3-1ubuntu2			      <
+gcj-4.6-jre-lib		4.6.3-1ubuntu2			      <
+gedit		3.4.1-0ubuntu1				      <
+gedit-common		3.4.1-0ubuntu1			      <
+gedit-plugins		3.3.4-0ubuntu1			      <
+geoclue		0.12.0-1ubuntu12			      <
+geoclue-ubuntu-geoip		0.0.2-0ubuntu6.3	      <
+ghc		7.4.1-1ubuntu2				      <
+ghc-haddock		7.4.1-1ubuntu2			      <
+ginn		0.2.4.1-0ubuntu1			      |	gimp-help-common		2.6.1-1
+gir1.2-gnomebluetooth-1.0		3.2.2-0ubuntu5	      <
+gir1.2-gnomekeyring-1.0		3.2.2-2			      <
+gir1.2-gst-plugins-base-0.10		0.10.36-1ubuntu0.1    <
+gir1.2-gstreamer-0.10		0.10.36-1ubuntu1	      <
+gir1.2-gtksource-3.0		3.4.2-0ubuntu1		      <
+gir1.2-gucharmap-2.90		1:3.4.1.1-0ubuntu1	      <
+gir1.2-indicate-0.7		0.6.92-0ubuntu1		      <
+gir1.2-peas-1.0		1.2.0-1ubuntu1			      <
+gir1.2-rb-3.0		2.96-0ubuntu4.2			      <
+gir1.2-totem-1.0		3.0.1-0ubuntu21.1	      <
+gir1.2-totem-plparser-1.0		3.4.1-1		      <
+gir1.2-ubuntuoneui-3.0		3.0.1-0ubuntu1		      <
+git-gui		1:1.7.9.5-1				      <
+gitk		1:1.7.9.5-1				      <
+git-svn		1:1.7.9.5-1				      <
+glassfish-javaee		1:2.1.1-b31g-1		      <
+gnome-bluetooth		3.2.2-0ubuntu5			      |	gnome-desktop-data		1:2.32.1-0ubuntu9
+gnome-control-center		1:3.4.2-0ubuntu0.11	      <
+gnome-control-center-data		1:3.4.2-0ubuntu0.11   <
+gnome-desktop3-data		3.4.2-0ubuntu0.1	      <
+gnome-disk-utility		3.0.2-2ubuntu7		      <
+gnome-font-viewer		3.4.0-1			      <
+gnome-icon-theme-full		3.4.0-0ubuntu1.1	      <
+gnome-icon-theme-symbolic		3.4.0-1		      <
+gnome-media		3.4.0-0ubuntu3.1		      <
+gnome-menus		3.4.0-0ubuntu1			      <
+gnome-nettool		3.2.0-0ubuntu1			      <
+gnome-online-accounts		3.4.0-0ubuntu1.1	      <
+gnome-orca		3.4.2-0ubuntu0.1		      <
+gnome-power-manager		3.4.0-0ubuntu1.1	      <
+gnome-screensaver		3.4.1-0ubuntu1		      <
+gnome-screenshot		3.4.1-0ubuntu1.1	      <
+gnome-session		3.2.1-0ubuntu8			      <
+gnome-session-bin		3.2.1-0ubuntu8		      <
+gnome-session-canberra		0.28-3ubuntu3		      <
+gnome-session-common		3.2.1-0ubuntu8		      <
+gnome-settings-daemon		3.4.2-0ubuntu0.6.2	      <
+gnome-system-log		3.4.1-0ubuntu1		      |	gnome-system-tools		3.0.0-2ubuntu1
+gnome-system-monitor		3.4.1-0ubuntu1		      |	gnome-time-admin		3.0.0-2ubuntu1
+gnome-terminal		3.4.1.1-0ubuntu1		      <
+gnome-terminal-data		3.4.1.1-0ubuntu1	      <
+gnome-user-share		3.0.2-0ubuntu1		      <
+gnupg2		2.0.17-2ubuntu2.12.04.2			      <
+gnupg-agent		2.0.17-2ubuntu2.12.04.2		      <
+gpsim		0.26.1-1				      <
+graphviz		2.26.3-10ubuntu1		      |	graphicsmagick		1.3.12-1.1build1
+growisofs		7.1-10				      <
+gstreamer0.10-ffmpeg		0.10.13-1		      |	gstreamer0.10-gnomevfs		0.10.36-1ubuntu0.1
+gstreamer0.10-fluendo-mp3		0.10.15.debian-1ubunt <
+gstreamer0.10-gconf		0.10.31-1ubuntu1.2	      <
+gstreamer0.10-plugins-bad		0.10.22.3-2ubuntu2.2  <
+gstreamer0.10-plugins-ugly		0.10.18.3-1ubuntu1    <
+gwibber		3.4.2-0ubuntu2.2			      |	gwenview		4:4.8.5-0ubuntu0.1
+gwibber-service		3.4.2-0ubuntu2.2		      <
+gwibber-service-facebook		3.4.2-0ubuntu2.2      <
+gwibber-service-identica		3.4.2-0ubuntu2.2      <
+gwibber-service-twitter		3.4.2-0ubuntu2.2	      <
+happy		1.18.9-1				      <
+haskell-platform		2012.1.0.0~debian1	      <
+htop		1.0.1-1					      |	html2text		1.3.2a-15
+hugs		98.200609.21-5.3ubuntu1			      <
+hwdata		0.233-1ubuntu1				      <
+hyphen-en-us		2.8.3-1				      <
+icedtea-6-jre-cacao		6b27-1.12.5-0ubuntu0.12.04.1  |	icedtea-7-jre-jamvm		7u21-2.3.9-0ubuntu0.12.04.1
+icedtea-6-jre-jamvm		6b27-1.12.5-0ubuntu0.12.04.1  |	icedtea-7-plugin		1.2.3-0ubuntu0.12.04.2
+imagemagick		8:6.6.9.7-5ubuntu3.2		      <
+imagemagick-common		8:6.6.9.7-5ubuntu3.2	      <
+indicator-appmenu		0.3.97-0ubuntu1		      |	indicator-application-gtk2		0.5.0-0ubuntu1
+indicator-cpufreq		0.1.4-0ubuntu2		      <
+indicator-datetime		0.3.94-0ubuntu2		      <
+indicator-multiload		0.2-0ubuntu1		      |	indicator-messages-gtk2		0.6.0-0ubuntu2
+indicator-power		2.0-0ubuntu1			      <
+indicator-printers		0.1.6-0ubuntu1		      <
+indicator-session		0.3.96-0ubuntu1		      <
+indicator-stickynotes		0.4.2-0~ppa1		      <
+intel-gpu-tools		1.2-1				      <
+javahelp2		2.0.05.ds1-6			      <
+java-wrappers		0.1.24				      <
+jetty		6.1.24-6ubuntu0.12.04.1			      <
+jpnevulator		1.3.0-1				      |	kate		4:4.8.5-0ubuntu0.1
+jsvc		1.0.8-1					      <
+junit		3.8.2-8					      <
+junit4		4.8.2-2					      <
+kaddressbook		4:4.8.5-0ubuntu0.1		      <
+kdepimlibs-kio-plugins		4:4.8.5-0ubuntu0.1	      <
+kdepim-runtime		4:4.8.5-0ubuntu0.1		      <
+keepassx		0.4.3-1ubuntu2			      <
+kgraphviewer		4:2.1.1-0ubuntu1		      <
+kmail		4:4.8.5-0ubuntu0.1			      <
+knotes		4:4.8.5-0ubuntu0.1			      <
+kontact		4:4.8.5-0ubuntu0.1			      <
+korganizer		4:4.8.5-0ubuntu0.1		      <
+lacheck		1.26-14					      |	kwalletmanager		4:4.8.4-0ubuntu0.1
+landscape-client-ui-install		12.05-0ubuntu1.12.04  |	kwrite		4:4.8.5-0ubuntu0.1
+latex-beamer		3.10-1				      <
+latex-xcolor		2.11-1				      <
+liba52-0.7.4		0.7.4-16build1			      <
+libaether-java		1.13.1-2			      |	libalgorithm-diff-perl		1.19.02-2
+libakonadi-calendar4		4:4.8.5-0ubuntu0.1	      |	libalgorithm-diff-xs-perl		0.04-2build2
+libakonadi-contact4		4:4.8.5-0ubuntu0.1	      |	libalgorithm-merge-perl		0.08-2
+libakonadi-kabc4		4:4.8.5-0ubuntu0.1	      |	libao4		1.1.0-1ubuntu2
+libakonadi-kcal4		4:4.8.5-0ubuntu0.1	      |	libao-common		1.1.0-1ubuntu2
+libakonadi-kde4		4:4.8.5-0ubuntu0.1		      <
+libakonadi-kmime4		4:4.8.5-0ubuntu0.1	      <
+libakonadi-notes4		4:4.8.5-0ubuntu0.1	      <
+libakonadiprotocolinternals1		1.7.2-0ubuntu1	      <
+libalut0		1.1.0-3				      <
+libantlr-java		2.7.7+dfsg-3			      <
+libaopalliance-java		20070526-5		      <
+libapache-pom-java		10-2			      <
+libasm3-java		3.3.2-1				      <
+libaspectj-java		1.6.12+dfsg-3			      <
+libass4		0.10.0-3				      <
+libassuan0		2.0.2-1ubuntu1			      <
+libasync-http-client-java		1.6.5-1		      <
+libatinject-jsr330-api-java		1.0-2		      <
+libatk-adaptor		2.4.0-1ubuntu2			      |	libatk1.0-dev		2.4.0-0ubuntu1
+libatk-adaptor-schemas		2.4.0-1ubuntu2		      <
+libavahi-gobject0		0.6.30-5ubuntu2		      <
+libavahi-ui-gtk3-0		0.6.30-5ubuntu2		      <
+libavalon-framework-java		4.2.0-8		      <
+libbackport-util-concurrent-java		3.1-3	      <
+libbamf0		0.2.126-0ubuntu1		      <
+libbamf3-0		0.2.126-0ubuntu1		      <
+libbatik-java		1.7.ubuntu-8ubuntu1		      <
+libbeansbinding-java		1.2.1-1			      <
+libbetter-appframework-java		1.9-3		      <
+libbindex-java		2.2+svn101-1			      |	libbison-dev		1:2.5.dfsg-2.1
+libbit-vector-perl		7.1-1build2		      <
+libbonoboui2-0		2.24.5-0ubuntu1.1		      |	libboost-iostreams1.46.1		1.46.1-7ubuntu3
+libbonoboui2-common		2.24.5-0ubuntu1.1	      <
+libboost1.46-doc		1.46.1-7ubuntu3		      <
+libboost-doc		1.48.0.2			      <
+libboost-program-options1.46.1		1.46.1-7ubuntu3	      <
+libboost-serialization1.46.1		1.46.1-7ubuntu3	      <
+libbrasero-media3-1		3.4.1-0ubuntu1.1	      <
+libbsd-dev		0.3.0-2				      <
+libbsf-java		1:2.4.0-5			      <
+libbytelist-java		1.0.6-1			      <
+libcalendarsupport4		4:4.8.5-0ubuntu0.1	      |	libcairo-script-interpreter2		1.10.2-6.1ubuntu3
+libcamel-1.2-29		3.2.3-0ubuntu7			      <
+libcanberra-gtk0		0.28-3ubuntu3		      <
+libcanberra-gtk-module		0.28-3ubuntu3		      <
+libcapi20-3		1:3.12.20071127-0ubuntu11	      <
+libc-ares2		1.7.5-1				      <
+libcarp-clan-perl		6.04-1			      <
+libcdaudio1		0.99.12p2-10build1		      <
+libcdi-api-java		1.0-1				      <
+libcdt4		2.26.3-10ubuntu1			      <
+libcelt0-0		0.7.1-1				      <
+libcglib-java		2.2.2+dfsg-1			      <
+libcgraph5		2.26.3-10ubuntu1		      <
+libchm1		2:0.40a-1				      <
+libclassworlds-java		1.1-final-5		      <
+libcmis-0.2-0		0.1.0-1				      |	libcolamd2.7.1		1:3.4.0-2ubuntu3
+libcommons-beanutils-java		1.8.3-2		      |	libconfig-inifiles-perl		2.68-1ubuntu0.12.04.1
+libcommons-cli-java		1.2-3			      <
+libcommons-codec-java		1.5-1			      <
+libcommons-collections3-java		3.2.1-5		      <
+libcommons-collections-java		2.1.1-10	      <
+libcommons-compress-java		1.2-1ubuntu1	      <
+libcommons-configuration-java		1.7-1		      <
+libcommons-daemon-java		1.0.8-1			      <
+libcommons-digester-java		1.8.1-3		      <
+libcommons-httpclient-java		3.1-10		      <
+libcommons-io-java		1.4-4			      <
+libcommons-jexl-java		1.1-3			      <
+libcommons-jxpath-java		1.3-5			      <
+libcommons-lang-java		2.6-3ubuntu1		      <
+libcommons-logging-java		1.1.1-9			      <
+libcommons-net1-java		1.4.1-5			      <
+libcommons-net2-java		2.2-1ubuntu1		      <
+libcommons-parent-java		22-2			      <
+libcommons-validator-java		1:1.3.1-8	      <
+libcommons-vfs-java		2.0-1ubuntu1		      <
+libcompizconfig0		0.9.7.0~bzr428-0ubuntu6	      <
+libcpufreq0		007-2				      <
+libcurl3-nss		7.22.0-3ubuntu4.1		      |	libcwidget3		0.5.16-3.1ubuntu1
+libdate-calc-perl		6.3-1			      <
+libdate-calc-xs-perl		6.2-1build1		      <
+libdate-manip-perl		6.25-1			      <
+libdb5.1-java		5.1.25-11build1			      <
+libdb5.1-java-gcj		5.1.25-11build1		      <
+libdb-java		5.1.4ubuntu1			      <
+libdb-je-java		3.3.98-1			      <
+libdc1394-22		2.2.0-2				      <
+libdconf-dbus-1-0		0.12.0-0ubuntu1.1	      <
+libdconf-qt0		0.0.0.110722-0ubuntu4		      <
+libdecoration0		1:0.9.7.12-0ubuntu1		      <
+libdirac-encoder0		1.0.2-4build1		      |	libdigest-crc-perl		0.18-1
+libdiscid0		0.2.2-3				      <
+libdmapsharing-3.0-2		2.9.14-1		      <
+libdmtx0a		0.7.2-1build2			      <
+libdom4j-java		1.6.1+dfsg.2-5			      <
+libdoxia-java		1.1.4-1ubuntu3			      |	libdpkg-perl		1.16.1.2ubuntu7.1
+libdoxia-sitetools-java		1.1.4-1ubuntu1		      <
+libeasymock-java		2.4+ds1-6		      <
+libebackend-1.2-1		3.2.3-0ubuntu7		      <
+libebook-1.2-12		3.2.3-0ubuntu7			      <
+libecal-1.2-10		3.2.3-0ubuntu7			      <
+libedata-book-1.2-11		3.2.3-0ubuntu7		      <
+libedata-cal-1.2-13		3.2.3-0ubuntu7		      <
+libedataserver-1.2-15		3.2.3-0ubuntu7		      <
+libedataserverui-3.0-1		3.2.3-0ubuntu7		      <
+libemma-java		2.0.5312+dfsg-4			      <
+libeventviews4		4:4.8.5-0ubuntu0.1		      <
+libexcalibur-logkit-java		2.0-9		      <
+libexempi3		2.2.0-1				      <
+libexttextcat0		3.2.0-1ubuntu1			      <
+libexttextcat-data		3.2.0-1ubuntu1		      <
+libfelix-framework-java		4.0.1-1			      <
+libfelix-main-java		4.0.1-2			      <
+libffi-dev		3.0.11~rc1-5			      <
+libfftw3-3		3.3-1ubuntu1			      <
+libfile-tail-perl		0.99.3-4		      <
+libflite1		1.4-release-4			      |	libfl-dev		2.5.35-10ubuntu3
+libflute-java		1:1.1.6-3			      <
+libfolks25		0.6.8-2				      <
+libfolks-eds25		0.6.8-2				      <
+libfolks-telepathy25		0.6.8-2			      <
+libfop-java		1:1.0.dfsg2-6			      <
+libfreemarker-java		2.3.18-1		      <
+libfreerdp1		1.0.1-1ubuntu2.2		      <
+libfreerdp-plugins-standard		1.0.1-1ubuntu2.2      <
+libftdi1		0.19-4				      <
+libgail-common		2.24.10-0ubuntu6		      |	libgarcon-1-0		0.1.11-0ubuntu1
+libganymed-ssh2-java		250-2			      |	libgarcon-common		0.1.11-0ubuntu1
+libgcj12		4.6.3-1ubuntu2			      <
+libgcj-bc		4.6.3-1ubuntu5			      <
+libgcj-common		1:4.6.3-1ubuntu5		      <
+libgdata13		0.12.0-1			      <
+libgdata-common		0.12.0-1			      <
+libgdu-gtk0		3.0.2-2ubuntu7			      <
+libgeronimo-interceptor-3.0-spec-java		1.0.1-1fakesy <
+libgeronimo-jpa-2.0-spec-java		1.1-2		      <
+libgeronimo-osgi-support-java		1.0-2		      <
+libgexiv2-1		0.4.1-1build1			      <
+libghc-cgi-dev		3001.1.8.2-2			      <
+libghc-fgl-dev		5.4.2.4-2			      <
+libghc-glut-dev		2.1.2.1-3			      <
+libghc-haskell-src-dev		1.0.1.5-1		      <
+libghc-html-dev		1.0.1.2-5			      <
+libghc-http-dev		1:4000.2.2-2			      <
+libghc-hunit-dev		1.2.4.2-2build1		      <
+libghc-monadcatchio-mtl-dev		0.3.0.4-2	      <
+libghc-mtl-dev		2.0.1.0-3			      <
+libghc-network-dev		2.3.0.10-2		      <
+libghc-opengl-dev		2.2.3.1-1		      <
+libghc-parallel-dev		3.2.0.2-2build1		      <
+libghc-parsec3-dev		3.1.2-1			      <
+libghc-quickcheck2-dev		2.4.2-1			      <
+libghc-random-dev		1.0.1.1-1		      <
+libghc-regex-base-dev		0.93.2-2		      <
+libghc-regex-compat-dev		0.95.1-2		      <
+libghc-regex-posix-dev		0.95.1-2		      <
+libghc-stm-dev		2.2.0.1-2			      <
+libghc-syb-dev		0.3.6-1				      <
+libghc-text-dev		0.11.1.13-1build1		      <
+libghc-transformers-dev		0.2.2.0-4build1		      <
+libghc-xhtml-dev		3000.2.0.5-1		      <
+libghc-zlib-dev		0.5.3.3-1			      <
+libglew1.6		1.6.0-4				      <
+libglewmx1.6		1.6.0-4				      <
+libgme0		0.5.5-2					      <
+libgmime-2.6-0		2.6.7-1				      <
+libgmp-dev		2:5.0.2+dfsg-2ubuntu1		      <
+libgmpxx4ldbl		2:5.0.2+dfsg-2ubuntu1		      <
+libgnomecanvas2-0		2.30.3-1ubuntu1.1	      <
+libgnomecanvas2-common		2.30.3-1ubuntu1.1	      <
+libgnome-control-center1		1:3.4.2-0ubuntu0.11   <
+libgnome-desktop-3-2		3.4.2-0ubuntu0.1	      <
+libgnomekbd7		3.4.0.2-1ubuntu0.1		      <
+libgnomekbd-common		3.4.0.2-1ubuntu0.1	      <
+libgnome-media-profiles-3.0-0		3.0.0-1		      <
+libgnomeui-0		2.24.5-2ubuntu2			      <
+libgnomeui-common		2.24.5-2ubuntu2		      <
+libgoa-1.0-0		3.4.0-0ubuntu1.1		      |	libgoffice-0.8-8		0.8.17-1
+libgoa-1.0-common		3.4.0-0ubuntu1.1	      |	libgoffice-0.8-8-common		0.8.17-1
+libgoogle-collections-java		1.0-2		      <
+libgpgme11		1.2.0-1.4ubuntu2		      <
+libgpgme++2		4:4.8.5-0ubuntu0.1		      <
+libgpod4		0.8.2-4				      <
+libgpod-common		0.8.2-4				      <
+libgrantlee-core0		0.2.0-0ubuntu1		      |	libgraphicsmagick3		1.3.12-1.1build1
+libgraph4		2.26.3-10ubuntu1		      <
+libgsl0ldbl		1.15+dfsg-1build1		      |	libgsf-1-114		1.14.21-2
+libgsoap1		2.8.4-2				      <
+libgstreamer-plugins-bad0.10-0		0.10.22.3-2ubuntu2.2  |	libgstreamer-perl		0.16-1build1
+libgtkhtml-4.0-0		4.2.2-1ubuntu1.2	      |	libgtk-3-dev		3.4.2-0ubuntu0.5
+libgtkhtml-editor-4.0-0		4.2.2-1ubuntu1.2	      |	libgtkmathview0c2a		0.8.0-7
+libgtksourceview-3.0-0		3.4.2-0ubuntu1		      <
+libgtksourceview-3.0-common		3.4.2-0ubuntu1	      <
+libgtkspell-3-0		3.0.0~hg20110814-1		      <
+libguava-java		09-2				      <
+libgvc5		2.26.3-10ubuntu1			      <
+libgvpr1		2.26.3-10ubuntu1		      <
+libgweather-3-0		3.4.1-0ubuntu1			      <
+libgweather-common		3.4.1-0ubuntu1		      <
+libgwibber2		3.4.2-0ubuntu2.2		      <
+libgwibber-gtk2		3.4.2-0ubuntu2.2		      <
+libhamcrest-java		1.1-8			      <
+libhttpclient-java		4.1.1-1			      <
+libhttpcore-java		4.1.4-1			      <
+libhugs-alut-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-base-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-cabal-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-fgl-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-glut-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-haskell98-bundled		98.200609.21-5.3ubunt <
+libhugs-haskell-src-bundled		98.200609.21-5.3ubunt <
+libhugs-haxml-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-hgl-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-hunit-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-mtl-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-network-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-openal-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-opengl-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-parsec-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-quickcheck-bundled		98.200609.21-5.3ubunt <
+libhugs-stm-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-time-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-unix-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-x11-bundled		98.200609.21-5.3ubuntu1	      <
+libhugs-xhtml-bundled		98.200609.21-5.3ubuntu1	      <
+libhyphen0		2.8.3-1				      <
+libicu4j-java		4.2.1.1-1			      |	libid3tag0		0.15.1b-10build2
+libincidenceeditorsng4		4:4.8.5-0ubuntu0.1	      <
+libini4j-java		0.5.2-SNAPSHOT-1ubuntu1		      <
+libitext1-java		1.4-5				      <
+libjaxen-java		1.1.3-1				      <
+libjaxme-java		0.5.2+dfsg-6			      <
+libjaxp1.3-java		1.3.05-2ubuntu2			      <
+libjcodings-java		1.0.4-1			      |	libjpeg62		6b1-2ubuntu1
+libjdom1-java		1.1.2+dfsg-2			      <
+libjemmy2-java		2.3.1.1-2			      <
+libjetty-java		6.1.24-6ubuntu0.12.04.1		      <
+libjline-java		1.0-1				      <
+libjna-java		3.2.7-4				      <
+libjoda-time-java		1.6.2-2			      <
+libjsch-java		0.1.42-2fakesync1		      |	libjpeg-turbo-progs		1.1.90+svn733-0ubuntu4.1
+libjson-glib-1.0-0		0.14.2-1		      <
+libjsoup-java		1.6.1-2				      <
+libjsr305-java		0.1~+svn49-4			      <
+libjtidy-java		7+svn20110807-3			      <
+libjvyamlb-java		0.2.5-2				      <
+libjzlib-java		1.1.0-1				      <
+libkabc4		4:4.8.5-0ubuntu0.1		      <
+libkalarmcal2		4:4.8.5-0ubuntu0.1		      <
+libkate1		0.4.1-1				      |	libkateinterfaces4		4:4.8.5-0ubuntu0.1
+libkcal4		4:4.8.5-0ubuntu0.1		      <
+libkcalcore4		4:4.8.5-0ubuntu0.1		      <
+libkcalutils4		4:4.8.5-0ubuntu0.1		      <
+libkdepim4		4:4.8.5-0ubuntu0.1		      <
+libkdepimdbusinterfaces4		4:4.8.5-0ubuntu0.1    <
+libkdgantt2		4:4.8.5-0ubuntu0.1		      <
+libkholidays4		4:4.8.5-0ubuntu0.1		      <
+libkimap4		4:4.8.5-0ubuntu0.1		      <
+libkldap4		4:4.8.5-0ubuntu0.1		      <
+libkleo4		4:4.8.5-0ubuntu0.1		      <
+libkmanagesieve4		4:4.8.5-0ubuntu0.1	      <
+libkmbox4		4:4.8.5-0ubuntu0.1		      <
+libkmime4		4:4.8.5-0ubuntu0.1		      <
+libkontactinterface4		4:4.8.5-0ubuntu0.1	      |	libkonq5abi1		4:4.8.5-0ubuntu0.1
+libkpgp4		4:4.8.5-0ubuntu0.1		      <
+libkpimidentities4		4:4.8.5-0ubuntu0.1	      <
+libkpimtextedit4		4:4.8.5-0ubuntu0.1	      <
+libkpimutils4		4:4.8.5-0ubuntu0.1		      <
+libkresources4		4:4.8.5-0ubuntu0.1		      <
+libksba8		1.2.0-2				      <
+libksieve4		4:4.8.5-0ubuntu0.1		      <
+libksieveui4		4:4.8.5-0ubuntu0.1		      <
+libktnef4		4:4.8.5-0ubuntu0.1		      <
+liblog4j1.2-java		1.2.16-3ubuntu1		      |	libloudmouth1-0		1.4.3-8
+liblouis2		2.3.0-3				      <
+liblouis-data		2.3.0-3				      <
+liblqr-1-0		0.4.1-1.1			      <
+liblucene2-java		2.9.4+ds1-4			      <
+libmagickcore4		8:6.6.9.7-5ubuntu3.2		      <
+libmagickcore4-extra		8:6.6.9.7-5ubuntu3.2	      <
+libmagickwand4		8:6.6.9.7-5ubuntu3.2		      <
+libmailcommon4		4:4.8.5-0ubuntu0.1		      <
+libmailtransport4		4:4.8.5-0ubuntu0.1	      <
+libmaven2-core-java		2.2.1-8			      <
+libmaven-plugin-tools-java		2.8-2		      <
+libmaven-reporting-impl-java		2.1-1		      <
+libmaven-scm-java		1.3-4			      <
+libmessagecomposer4		4:4.8.5-0ubuntu0.1	      <
+libmessagecore4		4:4.8.5-0ubuntu0.1		      <
+libmessagelist4		4:4.8.5-0ubuntu0.1		      <
+libmessageviewer4		4:4.8.5-0ubuntu0.1	      <
+libmetacity-private0		1:2.34.1-1ubuntu11	      <
+libmicroblog4		4:4.8.5-0ubuntu0.1		      <
+libmimic0		1.0.4-2.1build1			      <
+libmission-control-plugins0		1:5.12.0-0ubuntu2.1   <
+libmms0		0.6.2-2					      <
+libmodello-java		1.1-2				      <
+libmodplug1		1:0.8.8.4-1			      <
+libmp3lame0		3.99.3+repack1-1		      <
+libmpcdec6		2:0.1~r459-1ubuntu1		      <
+libmpg123-0		1.12.1-3.2ubuntu1		      <
+libmtp9		1.1.3-1ubuntu0.1			      <
+libmtp-common		1.1.3-1ubuntu0.1		      <
+libmtp-runtime		1.1.3-1ubuntu0.1		      <
+libmusicbrainz3-6		3.0.2-2.1		      <
+libmysql-java		5.1.16-2			      <
+libmythes-1.2-0		2:1.2.2-1			      <
+libnb-absolutelayout-java		7.0.1+dfsg1-4	      <
+libnb-apisupport3-java		7.0.1+dfsg1-4		      <
+libnb-ide14-java		7.0.1+dfsg1-4		      <
+libnb-java5-java		7.0.1+dfsg1-4		      <
+libnb-javaparser-java		7.0.1-1			      <
+libnb-org-openide-modules-java		7.0.1+dfsg1-4	      <
+libnb-org-openide-util-java		7.0.1+dfsg1-4	      <
+libnb-org-openide-util-lookup-java		7.0.1+dfsg1-4 <
+libnb-platform13-java		7.0.1+dfsg1-4		      <
+libnb-platform-devel-java		7.0.1+dfsg1-4	      <
+libnetbeans-cvsclient-java		6.5-2		      |	libnet-dbus-perl		1.0.0-1build1
+libnetpbm10		2:10.0-15			      <
+libnetty-java		1:3.2.6.Final-2			      <
+libnetx-java		0.5-2				      <
+libnux-2.0-0		2.14.1-0ubuntu1			      <
+libnux-2.0-common		2.14.1-0ubuntu1		      <
+liboauth0		0.9.4-3				      <
+libodbc1		2.2.14p2-5ubuntu3		      <
+libofa0		0.9.3-4					      <
+liboil0.3		0.3.17-2ubuntu3			      <
+libopencore-amrnb0		0.1.2-1			      <
+libopencore-amrwb0		0.1.2-1			      <
+libopenspc0		0.3.99a-2			      <
+liboro-java		2.0.8a-8			      |	libotr2		3.2.0-4ubuntu0.1
+libosgi-compendium-java		4.3.0-1			      |	libots0		0.5.0-2.1
+libosgi-core-java		4.3.0-1			      <
+libosgi-foundation-ee-java		4.2.0-1		      <
+libosmesa6		8.0.4-0ubuntu0.5		      <
+liboverlay-scrollbar-0.2-0		0.2.16-0ubuntu1.1     <
+liboverlay-scrollbar3-0.2-0		0.2.16-0ubuntu1.1     <
+libpackagekit-glib2-14		0.7.2-4ubuntu3		      <
+libpam-smbpass		2:3.6.3-2ubuntu2.6		      <
+libpam-winbind		2:3.6.3-2ubuntu2.6		      <
+libpathplan4		2.26.3-10ubuntu1		      <
+libpeas-1.0-0		1.2.0-1ubuntu1			      <
+libpeas-common		1.2.0-1ubuntu1			      <
+libpg-java		9.1-901-1ubuntu1		      <
+libplexus-ant-factory-java		1.0~alpha2.1-3	      <
+libplexus-archiver-java		1.0~alpha12-3		      <
+libplexus-bsh-factory-java		1.0~alpha7-3	      <
+libplexus-build-api-java		0.0.4-4		      <
+libplexus-cipher-java		1.5-2			      <
+libplexus-classworlds2-java		2.4-1		      <
+libplexus-classworlds-java		1.5.0-3		      <
+libplexus-cli-java		1.2-3			      <
+libplexus-container-default-java		1.0-alpha-9-s <
+libplexus-containers1.5-java		1.5.5-2		      <
+libplexus-containers-java		1.0~beta3.0.7-5	      <
+libplexus-i18n-java		1.0-beta-10-3		      <
+libplexus-interactivity-api-java		1.0-alpha-6-6 <
+libplexus-interpolation-java		1.11-3		      <
+libplexus-io-java		1.0~alpha5-2		      <
+libplexus-sec-dispatcher-java		1.3.1-5		      <
+libplexus-utils2-java		2.0.5-1			      <
+libplexus-utils-java		1:1.5.15-4		      <
+libplexus-velocity-java		1.1.7-5			      <
+libpodofo0.9.0		0.9.0-1.1			      |	libpng12-dev		1.2.46-3ubuntu4
+libpostgresql-jdbc-java		9.1-901-1ubuntu1	      <
+libprison0		1.0+dfsg-1			      <
+libprotobuf7		2.4.1-1ubuntu2			      <
+libprotoc7		2.4.1-1ubuntu2			      <
+libproxy1-plugin-gsettings		0.4.7-0ubuntu4.1      <
+libproxy1-plugin-networkmanager		0.4.7-0ubuntu4.1      <
+libpst4		0.6.54-0ubuntu1				      <
+libpth20		2.0.7-16ubuntu3			      <
+libqdox-java		1.12-1				      |	libqimageblitz4		1:0.0.6-4
+libqgpgme1		4:4.8.5-0ubuntu0.1		      <
+libqrencode3		3.1.1-1ubuntu1			      |	libqt3-mt		3:3.3.8-b-8ubuntu3
+libqtassistantclient4		4.6.3-3ubuntu2		      <
+libqtbamf1		0.2.4-0ubuntu1			      <
+libqtdee2		0.2.4-0ubuntu1			      <
+libqtgconf1		0.1-0ubuntu5			      <
+libquvi7		0.4.0-1				      <
+libquvi-scripts		0.4.2-1				      <
+libraw5		0.14.4-0ubuntu2				      <
+libregexp-java		1.5-3				      |	libreadline6-dev		6.2-8
+libreoffice-base-core		1:3.5.7-0ubuntu4	      |	libreadline-dev		6.2-8
+libreoffice-calc		1:3.5.7-0ubuntu4	      <
+libreoffice-common		1:3.5.7-0ubuntu4	      <
+libreoffice-core		1:3.5.7-0ubuntu4	      <
+libreoffice-draw		1:3.5.7-0ubuntu4	      <
+libreoffice-emailmerge		1:3.5.7-0ubuntu4	      <
+libreoffice-gnome		1:3.5.7-0ubuntu4	      <
+libreoffice-gtk		1:3.5.7-0ubuntu4		      <
+libreoffice-help-en-us		1:3.5.7-0ubuntu4	      <
+libreoffice-impress		1:3.5.7-0ubuntu4	      <
+libreoffice-math		1:3.5.7-0ubuntu4	      <
+libreoffice-style-human		1:3.5.7-0ubuntu4	      <
+libreoffice-style-tango		1:3.5.7-0ubuntu4	      <
+libreoffice-writer		1:3.5.7-0ubuntu4	      <
+librest-0.7-0		0.7.12-1ubuntu2			      <
+librhino-java		1.7R3-5				      <
+librhythmbox-core5		2.96-0ubuntu4.2		      <
+librsync1		0.9.7-8build1			      <
+libruby1.8		1.8.7.352-2ubuntu1.2		      <
+libruby1.9.1		1.9.3.0-1ubuntu2.6		      <
+libsac-java		1.3-4				      <
+libsac-java-gcj		1.3-4				      <
+libsaxon-java		1:6.5.5-8			      <
+libservlet2.4-java		5.5.33-1		      |	libsexy2		0.1.11-2build2
+libservlet2.5-java		6.0.35-1ubuntu3.2	      <
+libsidplay1		1.36.59-5			      <
+libsimple-validation-java		0.4-2		      <
+libsisu-guice-java		3.1.0-1			      <
+libsisu-ioc-java		2.3.0-3			      <
+libslf4j-java		1.6.4-1				      <
+libslv2-9		0.6.6+dfsg1-1			      <
+libsmi2ldbl		0.4.8+dfsg2-4build1		      <
+libsoundtouch0		1.6.0-2build1			      <
+libspandsp2		0.0.6~pre18-2build1		      <
+libstdc++6-4.6-doc		4.6.3-1ubuntu5		      <
+libstlport4.6ldbl		4.6.2-7			      <
+libstringtemplate-java		3.2.1-1			      <
+libsvnclientadapter-java		0.9.100-2	      <
+libsvncpp3		0.12.0dfsg-5			      <
+libsvn-java		1.6.17dfsg-3ubuntu3		      <
+libsvnkit-java		1.3.5+dfsg-1			      <
+libsvn-perl		1.6.17dfsg-3ubuntu3		      <
+libswing-layout-java		1.0.4-2			      <
+libswingx1-java		1:1.0-1				      <
+libsyncdaemon-1.0-1		3.0.2-0ubuntu1		      <
+libsyndication4		4:4.8.5-0ubuntu0.1		      <
+libtelepathy-farstream2		0.4.0-0ubuntu1		      <
+libtelepathy-logger2		0.4.0-0ubuntu1		      <
+libtemplateparser4		4:4.8.5-0ubuntu0.1	      <
+libterm-readkey-perl		2.30-4build3		      <
+libtimezonemap1		0.3.2				      <
+libtotem0		3.0.1-0ubuntu21.1		      |	libtinfo-dev		5.9-4
+libtotem-plparser17		3.4.1-1			      |	libtinyxml2.6.2		2.6.2-1build1
+libtrilead-ssh2-java		6401-1			      |	libtirpc1		0.2.2-5
+libtwolame0		0.3.13-1build1			      |	libtumbler-1-0		0.1.24-0ubuntu1
+libubuntuoneui-3.0-1		3.0.1-0ubuntu1		      <
+libunique-3.0-0		3.0.2-1				      |	libunique-1.0-0		1.1.6-4
+libunity-2d-private0		5.14.0-0ubuntu1		      <
+libunity-core-5.0-5		5.18.0-0ubuntu2		      <
+libunity-misc4		4.0.4-0ubuntu2			      <
+libuser1		1:0.56.9.dfsg.1-1.2ubuntu2	      <
+libvncserver0		0.9.8.2-2ubuntu1		      <
+libvo-aacenc0		0.1.1-2				      <
+libvo-amrwbenc0		0.1.1-2				      <
+libwacom2		0.4-1ubuntu1			      <
+libwacom-common		0.4-1ubuntu1			      <
+libwagon-java		1.0.0-2ubuntu2			      <
+libwerken.xpath-java		0.9.4-14		      <
+libwildmidi1		0.2.3.4-2.1			      <
+libwildmidi-config		0.2.3.4-2.1		      <
+libwireshark1		1.6.7-1				      <
+libwireshark-data		1.6.7-1			      <
+libwiretap1		1.6.7-1				      <
+libwmf0.2-7-gtk		0.2.8.4-10ubuntu1		      <
+libwsutil1		1.6.7-1				      |	libwv-1.2-4		1.2.9-2
+libx264-120		2:0.120.2151+gita3f4407-2	      <
+libxalan2-java		2.7.1-7				      <
+libxbean-java		3.7-4				      <
+libxerces2-java		2.11.0-4			      <
+libxml-commons-external-java		1.4.01-2	      |	libxml-parser-perl		2.41-1build1
+libxml-commons-resolver1.1-java		1.2-7		      <
+libxmlgraphics-commons-java		1.4.dfsg-4ubuntu1     <
+libxmu-dev		2:1.1.0-3			      <
+libxmu-headers		2:1.1.0-3			      <
+libxom-java		1.2.1-3				      <
+libxpp2-java		2.1.10-7			      <
+libxpp3-java		1.1.4c-2			      <
+libyaml-0-2		0.1.4-2				      <
+libyaml-syck-perl		1.19-1			      <
+libzbar0		0.10+doc-7build2		      <
+libzeitgeist-1.0-1		0.3.18-1ubuntu1		      <
+libzip2		0.10-1ubuntu1				      <
+libzvbi0		0.2.33-4			      <
+libzvbi-common		0.2.33-4			      <
+light-themes		0.1.9.1-0ubuntu1.2		      |	lightdm-gtk-greeter		1.1.5-0ubuntu1.1
+linux-generic-pae		3.2.0.41.49		      |	linux-generic		3.2.0.41.49
+linux-headers-3.2.0-36		3.2.0-36.57		      <
+linux-headers-3.2.0-36-generic-pae		3.2.0-36.57   <
+linux-headers-3.2.0-38-generic-pae		3.2.0-38.61   |	linux-headers-3.2.0-38-generic		3.2.0-38.61
+linux-headers-3.2.0-39-generic-pae		3.2.0-39.62   |	linux-headers-3.2.0-39-generic		3.2.0-39.62
+linux-headers-3.2.0-40-generic-pae		3.2.0-40.64   |	linux-headers-3.2.0-40-generic		3.2.0-40.64
+linux-headers-3.2.0-41-generic-pae		3.2.0-41.66   |	linux-headers-3.2.0-41-generic		3.2.0-41.66
+linux-headers-generic-pae		3.2.0.41.49	      |	linux-headers-generic		3.2.0.41.49
+linux-image-3.2.0-29-generic-pae		3.2.0-29.46   |	linux-image-3.2.0-37-generic		3.2.0-37.58
+linux-image-3.2.0-35-generic-pae		3.2.0-35.55   |	linux-image-3.2.0-38-generic		3.2.0-38.61
+linux-image-3.2.0-36-generic-pae		3.2.0-36.57   |	linux-image-3.2.0-39-generic		3.2.0-39.62
+linux-image-3.2.0-37-generic-pae		3.2.0-37.58   |	linux-image-3.2.0-40-generic		3.2.0-40.64
+linux-image-3.2.0-38-generic-pae		3.2.0-38.61   |	linux-image-3.2.0-41-generic		3.2.0-41.66
+linux-image-3.2.0-39-generic-pae		3.2.0-39.62   |	linux-image-generic		3.2.0.41.49
+linux-image-3.2.0-40-generic-pae		3.2.0-40.64   <
+linux-image-3.2.0-41-generic-pae		3.2.0-41.66   <
+linux-image-generic-pae		3.2.0.41.49		      <
+lmodern		2.004.1-3.1ubuntu1			      <
+luatex		0.70.1-1ubuntu1				      <
+maven		3.0.4-2					      <
+mc		3:4.8.1-2ubuntu1			      <
+mc-data		3:4.8.1-2ubuntu1			      <
+media-player-info		16-1			      <
+metacity		1:2.34.1-1ubuntu11		      <
+metacity-common		1:2.34.1-1ubuntu11		      <
+mousetweaks		3.4.1-0ubuntu1			      |	mpg321		0.2.13-4ubuntu1
+mscgen		0.20-2					      |	mplayer		2:1.0~rc4.dfsg1+svn34540-1
+myspell-en-au		2.1-5.3ubuntu1			      <
+myspell-en-gb		1:3.3.0-2ubuntu3		      <
+myspell-en-za		1:3.3.0-2ubuntu3		      <
+mysql-client-core-5.5		5.5.31-0ubuntu0.12.04.1	      <
+mysql-server-core-5.5		5.5.31-0ubuntu0.12.04.1	      <
+mythes-en-us		1:3.3.0-2ubuntu3		      <
+nautilus		1:3.4.2-0ubuntu8		      <
+nautilus-sendto		3.0.1-2ubuntu2			      |	ncftp		2:3.2.5-1
+nautilus-sendto-empathy		3.4.2.3-0ubuntu1	      <
+nautilus-share		0.7.3-1ubuntu2			      <
+netbeans		7.0.1+dfsg1-4			      <
+netpbm		2:10.0-15				      <
+notify-osd		0.9.34-0ubuntu2			      |	nfs-common		1:1.2.5-3ubuntu3.1
+notify-osd-icons		0.7			      <
+nux-tools		2.14.1-0ubuntu1			      <
+obexd-client		0.44-0ubuntu1			      <
+openjdk-6-jdk		6b27-1.12.5-0ubuntu0.12.04.1	      |	opencpn		3.2.0
+openjdk-6-jre		6b27-1.12.5-0ubuntu0.12.04.1	      |	openjdk-7-jdk		7u21-2.3.9-0ubuntu0.12.04.1
+openjdk-6-jre-headless		6b27-1.12.5-0ubuntu0.12.04.1  |	openjdk-7-jre		7u21-2.3.9-0ubuntu0.12.04.1
+openjdk-6-jre-lib		6b27-1.12.5-0ubuntu0.12.04.1  |	openjdk-7-jre-headless		7u21-2.3.9-0ubuntu0.12.04.1
+openoffice.org-hyphenation		0.6		      |	openjdk-7-jre-lib		7u21-2.3.9-0ubuntu0.12.04.1
+opera		12.15.1748				      <
+pgf		2.10-1					      <
+pidgin-plugin-pack		2.6.3-2			      |	pidgin-microblog		0.3.0-3
+pidgin-sipe		1.11.2-1ubuntu1			      |	pidgin-otr		3.2.0-5ubuntu0.12.04.1
+pinentry-gtk2		0.8.1-1ubuntu1			      <
+pinentry-qt4		0.8.1-1ubuntu1			      <
+plymouth-theme-ubuntu-logo		0.8.2-2ubuntu31	      <
+preview-latex-style		11.86-2ubuntu1		      <
+prosper		1.00.4+cvs.2007.05.01-4			      <
+protobuf-compiler		2.4.1-1ubuntu2		      <
+ps2eps		1.68-1					      <
+pulseaudio-module-bluetooth		1:1.1-0ubuntu15.2     <
+pulseaudio-module-gconf		1:1.1-0ubuntu15.2	      <
+python3.2		3.2.3-0ubuntu3.2		      <
+python3.2-minimal		3.2.3-0ubuntu3.2	      <
+python3		3.2.3-0ubuntu1				      <
+python3-gi		3.2.2-1~precise			      <
+python3-minimal		3.2.3-0ubuntu1			      <
+python-aptdaemon.pkcompat		0.43+bzr805-0ubuntu9  <
+python-beautifulsoup		3.2.0-2build1		      <
+python-brlapi		4.3-1ubuntu5			      <
+python-cherrypy3		3.2.2-2			      |	python-configobj		4.7.2+ds-3build1
+python-configglue		1.0-1build1		      <
+python-cssutils		0.9.8-1ubuntu2			      <
+python-dateutil		1.5-1				      <
+python-dirspec		3.0.0-0ubuntu1			      <
+python-dnspython		1.9.4-0ubuntu3		      <
+python-egenix-mxdatetime		3.2.1-1ubuntu1	      <
+python-egenix-mxtools		3.2.1-1ubuntu1		      <
+python-libproxy		0.4.7-0ubuntu4.1		      <
+python-libuser		1:0.56.9.dfsg.1-1.2ubuntu2	      <
+python-louis		2.3.0-3				      <
+python-lxml		2.3.2-1				      <
+python-mako		0.5.0-1				      <
+python-markupsafe		0.15-1			      <
+python-mechanize		0.2.5-1			      <
+python-newt		0.52.11-2ubuntu10		      <
+python-packagekit		0.7.2-4ubuntu3		      <
+python-protobuf		2.4.1-1ubuntu2			      <
+python-pyatspi2		2.4.0+dfsg-0ubuntu3		      <
+python-pyinotify		0.9.2-1			      <
+python-pyparsing		1.5.2-2ubuntu1		      <
+python-qt4		4.9.1-2ubuntu1			      <
+python-routes		1.12.3-1ubuntu1			      <
+python-sip		4.13.2-1			      <
+python-speechd		0.7.1-6ubuntu3			      <
+python-support		1.0.14ubuntu2			      <
+python-twisted-names		11.1.0-1		      <
+python-ubuntuone-client		3.0.2-0ubuntu1		      <
+python-ubuntuone-control-panel		3.0.1-0ubuntu1	      <
+python-ubuntuone-storageprotocol		3.0.2-0ubuntu <
+python-uno		1:3.5.7-0ubuntu4		      <
+python-webob		1.1.1-1ubuntu0			      <
+python-zeitgeist		0.9.0-1ubuntu1		      <
+qt4-qtconfig		4:4.8.1-0ubuntu4.4		      <
+qt-at-spi		0.2.0+git20120411-0ubuntu1	      <
+rapidsvn		0.12.0dfsg-5			      <
+remmina		1.0.0-1ubuntu6.1			      <
+remmina-common		1.0.0-1ubuntu6.1		      <
+remmina-plugin-rdp		1.0.0-1ubuntu6.1	      <
+remmina-plugin-vnc		1.0.0-1ubuntu6.1	      <
+rhino		1.7R3-5					      |	ristretto		0.3.6-0ubuntu1
+rhythmbox		2.96-0ubuntu4.2			      |	rpcbind		0.2.0-7ubuntu1.2
+rhythmbox-data		2.96-0ubuntu4.2			      <
+rhythmbox-mozilla		2.96-0ubuntu4.2		      <
+rhythmbox-plugin-cdrecorder		2.96-0ubuntu4.2	      <
+rhythmbox-plugin-magnatune		2.96-0ubuntu4.2	      <
+rhythmbox-plugins		2.96-0ubuntu4.2		      <
+rhythmbox-plugin-zeitgeist		2.96-0ubuntu4.2	      <
+rhythmbox-ubuntuone		3.0.0-0ubuntu1		      <
+ruby1.8		1.8.7.352-2ubuntu1.2			      <
+ruby		4.8					      <
+ruby-atk		1.0.3-1build1			      <
+ruby-cairo		1.10.0-3			      <
+ruby-gdk-pixbuf2		1.0.3-1build1		      <
+ruby-glib2		1.0.3-1build1			      <
+ruby-gtk2		1.0.3-1build1			      <
+ruby-pango		1.0.3-1build1			      <
+samba		2:3.6.3-2ubuntu2.6			      <
+screen		4.0.3-14ubuntu8				      |	screensaver-default-images		0.2-1
+seahorse		3.2.2-0ubuntu2.1		      <
+shotwell		0.12.3-0ubuntu0.1		      |	shimmer-themes		1.3.0-0ubuntu1
+sigrok		0.1-1build2				      <
+skype		4.1.0.20.0-0ubuntu0.12.04.2		      <
+skype-bin		4.1.0.20.0-0ubuntu0.12.04.2	      <
+sni-qt		0.2.5-0ubuntu3				      <
+socat		1.7.1.3-1.2				      <
+ssh		1:5.9p1-5ubuntu1.1			      <
+ssh-askpass-gnome		1:5.9p1-5ubuntu1.1	      <
+steam		1.0.0.38				      <
+steam-launcher		1.0.0.38			      <
+subversion		1.6.17dfsg-3ubuntu3		      <
+swatch		3.2.3-1					      <
+system-config-samba		1.2.63-0ubuntu5		      |	system-tools-backends		2.10.2-1ubuntu1
+systemsettings		4:4.8.5-0ubuntu0.3		      <
+tasks-icons		4:4.8.5-0ubuntu0.1		      <
+tcl		8.5.0-2					      <
+tdb-tools		1.2.9-4				      <
+telepathy-gabble		0.16.0-0ubuntu2		      <
+telepathy-haze		0.6.0-0ubuntu1			      <
+telepathy-idle		0.1.11-2ubuntu0.1		      <
+telepathy-indicator		0.2.1-0ubuntu1		      <
+telepathy-logger		0.4.0-0ubuntu1		      <
+telepathy-mission-control-5		1:5.12.0-0ubuntu2.1   <
+telepathy-salut		0.8.0-0ubuntu1			      <
+tex-common		2.10				      |	thunar		1.2.3-3ubuntu2
+texlive-base		2009-15				      |	thunar-archive-plugin		0.3.0-4
+texlive-binaries		2009-11ubuntu2		      |	thunar-data		1.2.3-3ubuntu2
+texlive-common		2009-15				      |	thunar-media-tags-plugin		0.2.0-1
+texlive-doc-base		2009-2			      |	thunar-volman		0.6.1-0ubuntu1
+texlive-extra-utils		2009-10ubuntu1		      <
+texlive-font-utils		2009-10ubuntu1		      <
+texlive-generic-recommended		2009-15		      <
+texlive-latex-base		2009-15			      <
+texlive-latex-base-doc		2009-15			      <
+texlive-latex-extra		2009-10ubuntu1		      <
+texlive-latex-extra-doc		2009-10ubuntu1		      <
+texlive-latex-recommended		2009-15		      <
+texlive-latex-recommended-doc		2009-15		      <
+texlive-luatex		2009-15				      <
+texlive-pictures		2009-15			      <
+texlive-pictures-doc		2009-15			      <
+texlive-pstricks		2009-10ubuntu1		      <
+texlive-pstricks-doc		2009-10ubuntu1		      <
+thunderbird-gnome-support		17.0.5+build1-0ubuntu <
+tidy		20091223cvs-1ubuntu2			      <
+tk		8.5.0-2					      <
+tk8.5		8.5.11-1				      <
+tmux		1.6-1ubuntu1				      <
+totem		3.0.1-0ubuntu21.1			      <
+totem-common		3.0.1-0ubuntu21.1		      <
+totem-mozilla		3.0.1-0ubuntu21.1		      <
+totem-plugins		3.0.1-0ubuntu21.1		      <
+tree		1.5.3-2					      <
+ttf-mscorefonts-installer		3.4ubuntu3	      |	ttf-lyx		2.0.2-1ubuntu2
+ttylog		0.1.d-1					      |	tumbler		0.1.24-0ubuntu1
+ttysnoop		0.12d-5				      |	tumbler-common		0.1.24-0ubuntu1
+ubuntu-artwork		57				      <
+ubuntu-desktop		1.267.1				      <
+ubuntu-docs		12.04.6				      <
+ubuntu-mono		0.0.40				      <
+ubuntuone-client		3.0.2-0ubuntu1		      <
+ubuntuone-client-gnome		3.0.1-0ubuntu1		      <
+ubuntuone-control-panel		3.0.1-0ubuntu1		      <
+ubuntuone-couch		0.3.0-0ubuntu4			      <
+ubuntuone-installer		3.0.2-0ubuntu1.1	      <
+ubuntu-restricted-addons		12		      <
+ubuntu-sounds		0.13				      <
+ubuntu-system-service		0.2.2			      <
+ubuntu-wallpapers		0.34.1			      <
+ubuntu-wallpapers-precise		0.34.1		      <
+umbrello		4:4.8.5-0ubuntu0.1		      <
+unity-2d		5.14.0-0ubuntu1			      |	unetbootin		565-3
+unity-2d-common		5.14.0-0ubuntu1			      |	unetbootin-translations		565-3
+unity-2d-panel		5.14.0-0ubuntu1			      <
+unity-2d-shell		5.14.0-0ubuntu1			      <
+unity-2d-spread		5.14.0-0ubuntu1			      <
+unity		5.18.0-0ubuntu2				      <
+unity-asset-pool		0.8.23-0ubuntu1		      <
+unity-common		5.18.0-0ubuntu2			      <
+unity-greeter		0.2.9-0ubuntu1.1		      <
+unity-lens-applications		5.18.0-0ubuntu1		      <
+unity-lens-files		5.10.0-0ubuntu1		      <
+unity-lens-music		5.12.0-0ubuntu2		      <
+unity-lens-video		0.3.5-0ubuntu1.3	      <
+unity-scope-musicstores		5.12.0-0ubuntu2		      <
+unity-scope-video-remote		0.3.5-0ubuntu2.2      <
+unity-services		5.18.0-0ubuntu2			      <
+unixodbc		2.2.14p2-5ubuntu3		      <
+uno-libs3		3.5.7-0ubuntu4			      <
+unrar		1:4.0.3-1				      <
+ure		3.5.7-0ubuntu4				      <
+velocity		1.7-4				      <
+vim-addon-manager		0.4.4			      <
+vim-gnome		2:7.3.429-2ubuntu2.1		      <
+vim-gui-common		2:7.3.429-2ubuntu2.1		      <
+vim-runtime		2:7.3.429-2ubuntu2.1		      <
+vim-scripts		20110813			      <
+vino		3.4.2-0ubuntu1.2			      |	virtualbox-4.2		4.2.12-84980~Ubuntu~precise
+virtualbox		4.1.12-dfsg-2ubuntu0.3		      <
+virtualbox-dkms		4.1.12-dfsg-2ubuntu0.3		      <
+virtualbox-guest-additions-iso		4.1.12-1	      <
+virtualbox-qt		4.1.12-dfsg-2ubuntu0.3		      <
+whois		5.0.15ubuntu2				      <
+whoopsie		0.1.32				      <
+winbind		2:3.6.3-2ubuntu2.6			      <
+wine1.5		1.5.29-0ubuntu1				      <
+wine1.5-i386		1.5.29-0ubuntu1			      <
+wine-gecko1.9		1.9-0ubuntu1~ppa1~precise1	      <
+wine-mono0.0.8		0.0.8-0ubuntu1~ppa1		      <
+winetricks		0.0+20120912~precise1~ppa1	      <
+wireshark		1.6.7-1				      <
+wireshark-common		1.6.7-1			      <
+wodim		9:1.1.11-2ubuntu2			      <
+xcalib		0.8.dfsg1-2ubuntu1			      |	xchat		2.8.8-3ubuntu12
+xdiagnose		2.5.2ubuntu0.1			      |	xfburn		0.4.3-4ubuntu1
+xdot		0.4-2					      |	xfce4-appfinder		4.8.0-3
+xfonts-100dpi		1:1.0.3				      |	xfce4-cpugraph-plugin		1.0.1-2
+xfonts-75dpi		1:1.0.3				      |	xfce4-datetime-plugin		0.6.1-3ubuntu1
+xfonts-cyrillic		1:1.0.3				      <
+xfonts-mathml		4ubuntu1			      <
+x-ttcidfont-conf		32+nmu2			      |	xubuntu-artwork		12.04.11
+zeitgeist		0.9.0-1ubuntu1			      <
+zeitgeist-core		0.9.0-1ubuntu1			      <
+zeitgeist-datahub		0.8.2-1ubuntu2		      <
+```
+List of packages that are only installed on broken system:
+```
+							      >	abiword		2.9.2+svn20120213-1
+							      >	abiword-common		2.9.2+svn20120213-1
+							      >	abiword-plugin-grammar		2.9.2+svn20120213-1
+							      >	abiword-plugin-mathview		2.9.2+svn20120213-1
+							      >	aptitude		0.6.6-1ubuntu1.2
+							      >	bison		1:2.5.dfsg-2.1
+							      >	bluefish		2.2.2-1
+							      >	bluefish-data		2.2.2-1
+							      >	bluefish-plugins		2.2.2-1
+							      >	blueman		1.23-0ubuntu2.1
+							      >	brltty-x11		4.3-1ubuntu5
+							      >	cpuid		3.3-9
+							      >	debhelper		9.20120115ubuntu3
+							      >	dh-apparmor		2.7.102-0ubuntu3.7
+							      >	djview		3.5.24-9
+							      >	djview4		4.9-1ubuntu1
+							      >	djvulibre-desktop		3.5.24-9
+							      >	gigolo		0.4.1-3
+							      >	gimp-help-en		2.6.1-1
+							      >	gmusicbrowser		1.1.9-1
+							      >	gnumeric		1.10.17-1ubuntu2
+							      >	gnumeric-common		1.10.17-1ubuntu2
+							      >	gnumeric-doc		1.10.17-1ubuntu2
+							      >	gthumb		3:2.14.3-0ubuntu1
+							      >	gthumb-data		3:2.14.3-0ubuntu1
+							      >	gtk2-engines-pixbuf		2.24.10-0ubuntu6
+							      >	indicator-sound-gtk2		0.8.5.0-0ubuntu2.1
+							      >	kdelibs5-dbg		4:4.8.5-0ubuntu0.1
+							      >	kdelibs5-experimental-dev		4:4.8.5-0ubuntu0.1
+							      >	kdevelop-dev		4:4.3.1-0ubuntu1
+							      >	kdevelop-php		1.3.1-0ubuntu1
+							      >	kdevelop-php-docs		1.3.1-0ubuntu1
+							      >	ktechlab		0.3-6
+							      >	leafpad		0.8.18.1-2
+							      >	libaacs0		0.3.0-4
+							      >	libabiword-2.9		2.9.2+svn20120213-1
+							      >	libaudiofile1		0.3.3-2
+							      >	libaudio-scrobbler-perl		0.01-2.1
+							      >	libbluray1		1:0.2.1+git20111208.63e308d-3
+							      >	libcairo2-dev		1.10.2-6.1ubuntu3
+							      >	libclass-accessor-perl		0.34-1
+							      >	libeigen2-dev		2.0.17-1
+							      >	libeigen3-dev		3.0.5-1
+							      >	libesd0		0.2.41-10build3
+							      >	libexo-1-0		0.6.2-4
+							      >	libexo-common		0.6.2-4
+							      >	libexo-helpers		0.6.2-4
+							      >	libfam0		2.7.0-17
+							      >	libfontconfig1-dev		2.8.0-3ubuntu9.1
+							      >	libfreetype6-dev		2.4.8-1ubuntu2.1
+							      >	libgdk-pixbuf2.0-dev		2.26.1-1
+							      >	libgdome2-0		0.8.1+debian-4.1build1
+							      >	libgdome2-cpp-smart0c2a		0.2.6-6build2
+							      >	libgnomevfs2-extra		1:2.24.4-1ubuntu2.1
+							      >	libgsf-1-common		1.14.21-2
+							      >	libgssglue1		0.3-4ubuntu0.1
+							      >	libgtk2.0-dev		2.24.10-0ubuntu6
+							      >	libgtk2-notify-perl		0.05-3build1
+							      >	libgtk2-trayicon-perl		0.06-1build2
+							      >	libido-0.1-0		0.3.4-0ubuntu1
+							      >	libio-string-perl		1.08-2
+							      >	libjpeg-progs		8c-2ubuntu7
+							      >	libkeybinder0		0.2.2-3build1
+							      >	libkipi8		4:4.8.5-0ubuntu0.1
+							      >	libkipi-data		4:4.8.5-0ubuntu0.1
+							      >	libkonq5-templates		4:4.8.5-0ubuntu0.1
+							      >	libkonq-common		4:4.8.5-0ubuntu0.1
+							      >	liblink-grammar4		4.7.4-2
+							      >	libnfsidmap2		0.25-1ubuntu2
+							      >	libokularcore1abi1		4:4.8.5-0ubuntu0.1
+							      >	liboobs-1-5		3.0.0-1
+							      >	libpango1.0-dev		1.30.0-0ubuntu3.1
+							      >	libparse-debianchangelog-perl		1.2.0-1ubuntu1
+							      >	libpixman-1-dev		0.24.4-1
+							      >	libpoppler-qt4-3		0.18.4-1ubuntu3.1
+							      >	libqt4-dbg		4:4.8.1-0ubuntu4.4
+							      >	libsdl-ttf2.0-0		2.0.9-1.1ubuntu1
+							      >	libsub-name-perl		0.05-1build2
+							      >	libsvga1		1:1.4.3-31
+							      >	libtagc0		1.7-1ubuntu5
+							      >	libthunarx-2-0		1.2.3-3ubuntu2
+							      >	libtie-ixhash-perl		1.21-2
+							      >	libvdpau1		0.4.1-3ubuntu1.1
+							      >	libxcb-render0-dev		1.8.1-1ubuntu0.1
+							      >	libxcb-shm0-dev		1.8.1-1ubuntu0.1
+							      >	libxcomposite-dev		1:0.4.3-2build1
+							      >	libxcursor-dev		1:1.1.12-1
+							      >	libxdamage-dev		1:1.1.3-2build1
+							      >	libxfce4ui-1-0		4.8.1-1
+							      >	libxfce4util4		4.8.2-1
+							      >	libxfce4util-bin		4.8.2-1
+							      >	libxfce4util-common		4.8.2-1
+							      >	libxfcegui4-4		4.8.1-5ubuntu1
+							      >	libxfconf-0-2		4.8.1-1
+							      >	libxfixes-dev		1:5.0-4ubuntu4
+							      >	libxft-dev		2.2.0-3ubuntu2
+							      >	libxinerama-dev		2:1.1.1-3build1
+							      >	libxml-twig-perl		1:3.39-1ubuntu1
+							      >	libxml-xpath-perl		1.13-7
+							      >	libxrandr-dev		2:1.3.2-2ubuntu0.1
+							      >	libxrender-dev		1:0.9.6-2build1
+							      >	link-grammar-dictionaries-en		4.7.4-2
+							      >	lp-solve		5.5.0.13-7
+							      >	miscfiles		1.4.2.dfsg.1-9
+							      >	okular		4:4.8.5-0ubuntu0.1
+							      >	p7zip-full		9.20.1~dfsg.1-4
+							      >	parole		0.2.0.6-1
+							      >	pastebinit		1.3-2ubuntu2.1
+							      >	pavucontrol		0.99.2-1build1
+							      >	plymouth-theme-xubuntu-logo		12.04.11
+							      >	plymouth-theme-xubuntu-text		12.04.11
+							      >	python-gmenu		3.0.1-0ubuntu7
+							      >	qdevelop		0.28-0ubuntu1
+							      >	qt4-designer		4:4.8.1-0ubuntu4.4
+							      >	qt4-dev-tools		4:4.8.1-0ubuntu4.4
+							      >	qt4-doc		4:4.8.1-0ubuntu4.4
+							      >	syslinux-themes-debian		10-1
+							      >	syslinux-themes-debian-squeeze		10-1
+							      >	ttf-droid		20101110+git-2
+							      >	x11proto-composite-dev		1:0.4.2-2
+							      >	x11proto-damage-dev		1:1.2.1-2
+							      >	x11proto-fixes-dev		1:5.0-2ubuntu1
+							      >	x11proto-randr-dev		1.4.0+git20120101.is.really.1
+							      >	x11proto-render-dev		2:0.11.1-2
+							      >	x11proto-xinerama-dev		1.2.1-2
+							      >	xchat-common		2.8.8-3ubuntu12
+							      >	xfce4-dict		0.6.0-5
+							      >	xfce4-indicator-plugin		0.4.0-0ubuntu2
+							      >	xfce4-mailwatch-plugin		1.1.0-5
+							      >	xfce4-netload-plugin		1.1.0-1
+							      >	xfce4-notes		1.7.7-2ubuntu1
+							      >	xfce4-notes-plugin		1.7.7-2ubuntu1
+							      >	xfce4-notifyd		0.2.2-1
+							      >	xfce4-panel		4.8.6-2ubuntu2
+							      >	xfce4-places-plugin		1.2.0-3
+							      >	xfce4-power-manager		1.0.11-0ubuntu2
+							      >	xfce4-power-manager-data		1.0.11-0ubuntu2
+							      >	xfce4-quicklauncher-plugin		1.9.4-9
+							      >	xfce4-screenshooter		1.8.0-2
+							      >	xfce4-settings		4.8.3-1ubuntu3
+							      >	xfce4-systemload-plugin		1:1.0.0-1ubuntu1
+							      >	xfce4-taskmanager		1.0.0-2
+							      >	xfce4-terminal		0.4.8-1ubuntu1
+							      >	xfce4-utils		4.8.3-1ubuntu2
+							      >	xfce4-verve-plugin		1.0.0-1
+							      >	xfce4-volumed		0.1.13-2ubuntu1
+							      >	xfce4-weather-plugin		0.7.4-3
+							      >	xfce4-xkb-plugin		0.5.4.3-1ubuntu1
+							      >	xfce-keyboard-shortcuts		4.8.1-1
+							      >	xfconf		4.8.1-1
+							      >	xfdesktop4		4.8.3-2ubuntu7
+							      >	xfdesktop4-data		4.8.3-2ubuntu7
+							      >	xfwm4		4.8.3-1ubuntu1.1
+							      >	xscreensaver		5.15-2ubuntu1
+							      >	xscreensaver-data		5.15-2ubuntu1
+							      >	xscreensaver-gl		5.15-2ubuntu1
+							      >	xubuntu-default-settings		12.04.11
+							      >	xubuntu-docs		11.10.0
+							      >	xubuntu-icon-theme		12.04.11
+							      >	xubuntu-wallpapers		12.04.11
+```
