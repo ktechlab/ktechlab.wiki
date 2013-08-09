@@ -12,6 +12,72 @@ This page presents the status of the KTechLab project, including the tasks plann
 
 == TODO ==
 
+''In the spirit of "Release early, release often"''
+
+=== Milestone 1 Functionality ===
+* circuit related
+** create new circuit
+** place components on circuit
+*** only a subset should be enough
+*** resistor, voltage source, capacitor, inductor, ground should be enough
+** ability to connect components with connectors
+** simulate the circuit
+
+=== Milestone 1 Tasks ===
+* Allow and define the storage of current / voltage values in the circuit table model
+* make the simulator place the current / voltage values in the table model
+* make the GUI use the value from the circuit table model, for drawing the current + voltage markers
+** attention to object access in multithreading
+* make ktechlab plugins load consistently on all software configurations
+** fix issue #10 : Can't create/open circuits on Ubuntu 12.04 (kdevplatform 1.3.1) : https://github.com/ktechlab/ktechlab/issues/10
+** fix any other bugs...
+* make unit tests for all the available components
+** document the list of supported components here
+
+=== Milestone 2 Functionality ===
+* open circuit
+* save circuit
+* more components
+** preferably nonlinear and IC
+* Fix bugs related to milestone 1 features
+
+=== Milestone 2 Tasks ===
+* implement circuit loading
+** mostly done already; it shares a lot of code with the new circuit functionality
+* implement circuit saving
+* test compatibility with ktechlab 0.3 series
+** implement unit tests for circuit opening and saving
+* implement/port more components
+** document the list of supported components here
+
+=== Milestone 4 Functionality ===
+* Pic simulation
+
+=== Milestone 4 Tasks ===
+* Integrate with GPSim
+** Figure out a way to nicely manage the list of PICs supported by GPSIM
+
+=== Milestone 5 Functionality ===
+* Flowcode
+
+=== Milestone 5 Tasks ===
+* implement/port flowcode objects
+* implement/port conversion of flowcode to program code
+** which programming languages does flowcode support in 0.3 ? C, ASM, microbe? implement the relevant ones
+** consider backwars compatibility with 0.3 series, especially for microbe files
+
+
+=== Milestone 6 Functionality ===
+* interactive components, like button, switch, ...
+* passive elements on the circuit: text, arrows, shapes
+
+=== Milestone 7 Functionality ===
+* Oscilloscope and probes
+* unit tests with input test signals, and compared output
+
+=== TODO, add more milestones, as needed... ===
+
+=== Release ===
 * circuit
 ** integrate with simulator
 ** probe window
