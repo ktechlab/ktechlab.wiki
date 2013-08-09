@@ -56,6 +56,8 @@ This page presents the status of the KTechLab project, including the tasks plann
 === Milestone 4 Tasks ===
 * Integrate with GPSim
 ** Figure out a way to nicely manage the list of PICs supported by GPSIM
+*** PicInfo* classes needs to be simplified -- there are too many of them
+*** try to make the list of supported PICs dynamically generated, in order to match the capabilities of the installed GPSIM
 
 === Milestone 5 Functionality ===
 * Flowcode
@@ -65,6 +67,9 @@ This page presents the status of the KTechLab project, including the tasks plann
 * implement/port conversion of flowcode to program code
 ** which programming languages does flowcode support in 0.3 ? C, ASM, microbe? implement the relevant ones
 ** consider backwars compatibility with 0.3 series, especially for microbe files
+* flowcode
+** porting the user interface
+** conversion between flowcode, C, ASM and binarty needs to be fixed; currently the algorithm is unnecessarily complicated
 
 
 === Milestone 6 Functionality ===
@@ -72,31 +77,35 @@ This page presents the status of the KTechLab project, including the tasks plann
 * passive elements on the circuit: text, arrows, shapes
 
 === Milestone 7 Functionality ===
+* port all components of the simulator
+* SVGs for all the components
+
+=== Milestone 8 Functionality ===
 * Oscilloscope and probes
+** probe window
 * unit tests with input test signals, and compared output
+
+=== Milestone 9 Functionality ===
+* Debugging program code on microcontroller with kdevplatform and gpsim
+
 
 === TODO, add more milestones, as needed... ===
 
+
 === Release ===
-* circuit
-** integrate with simulator
-** probe window
-** signal plots (maybe 0.4.1 ?)
-** new circuit
-** save circuit
-** SVGs for all the components
-* flowcode
-** porting the user interface
-** conversion between flowcode, C, ASM and binarty needs to be fixed; currently the algorithm is unnecessarily complicated
-** PicInfo* classes needs to be simplified -- there are too many of them
-*** try to make the list of supported PICs dynamically generated, in order to match the capabilities of the installed GPSIM
-* microbe
-** testing and documentation
-* simulator
-** port all components of the simulator
+* fix all bugs
+* documentation
+* testing
+
 
 == DONE ==
 
 * GUI framework -- based on KDevPlatform
+** file association seems to work randomly -- maybe more tweaks are needed for the future
 * basic plugin structure
+** plugin loading is magic -- maybe some hardcoding can help with it
 * port the simulator core
+
+= 0.4.1 =
+* signal plots
+* basic electronics course should be doable with ktechlab
