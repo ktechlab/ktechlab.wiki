@@ -59,6 +59,7 @@ This page presents the status of the KTechLab project, including the tasks plann
 ** implement unit tests for circuit opening and saving
 * implement/port more components
 ** document the list of supported components here
+* also consider the feature request [http://sourceforge.net/p/ktechlab/feature-requests/12/ #12 Forward voltage drop for LEDs]
 
 === Milestone 4 Functionality ===
 * Pic simulation
