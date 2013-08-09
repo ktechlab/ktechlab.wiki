@@ -6,6 +6,16 @@ This page presents the status of the KTechLab project, including the tasks plann
 * needs to clarify the multiple input XOR gate functioning
 * randomly crashes
 
+== Open bugs ==
+* [http://sourceforge.net/p/ktechlab/bugs/20/ #20 3+ input XOR gate bug]
+* [http://sourceforge.net/p/ktechlab/bugs/24/ #24 Inductor problem]
+
+== Changes since release ==
+* added Hungarian translations
+* [http://sourceforge.net/p/ktechlab/bugs/23/ #23 gcc 4.5 and small build system corrections for 0.3.7]
+
+
+
 = 0.4 = 
 
 * Qt4 and KDE4 port
@@ -79,6 +89,8 @@ This page presents the status of the KTechLab project, including the tasks plann
 === Milestone 7 Functionality ===
 * port all components of the simulator
 * SVGs for all the components
+* fix [http://sourceforge.net/p/ktechlab/bugs/20/ #20 3+ input XOR gate bug]
+** adding configuration option would be the best
 
 === Milestone 8 Functionality ===
 * Oscilloscope and probes
