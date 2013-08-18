@@ -1,4 +1,16 @@
-= GIT =
+= GIT on Github = 
+The main source code repository is on Github, at the address:
+
+ https://github.com/ktechlab/ktechlab
+
+For cloning it, the following URL can be used
+
+ git@github.com:ktechlab/ktechlab.git`
+
+The master branch should be mostly stable. Feature branches are created for implementing new functionality of fixing bugs, and they are merged as they become ready for the general public.
+
+= GIT on sourceforge =
+
 Since we talked about switching source-code management to git for a long time, this section should clarify the benefits, we might get, when actually doing the switch. Since sourceforge.net now supports git repositories for hosted projects, one large argument against using git is no longer valid. You can find a short introduction on how to use the sourceforge.net git-service [http://sourceforge.net/apps/trac/sourceforge/wiki/Git here].
 
 == Getting the source from code repositories ==
