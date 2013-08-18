@@ -1,29 +1,3 @@
-= SVN =
-These instructions are copied from [[Compiling the source#Development Versions]]. Note that the most of the development of 0.4 branch is done in the GIT repositories.
-
-The development svn snapshot can be downloaded via
-
- svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/trunk ktechlab
-
-To build the version from trunk, just check it out and run
-
- make -f Makefile.cvs
-
-in the projects root directory. This will generate the configure script and after that you can do
-
- ./configure --prefix=$(kde-config --prefix)
- make
- su -c "make install" 
-
-as usual. 
-
-For sourceforge's more general instructions, see the [http://sourceforge.net/scm/?type=svn&group_id=143459 sourceforge.net help page].
-
-== Organisation ==
-Main development takes place in a directory called ''trunk''. In this directory a bleeding-edge version of KTechLab can be found. The rule for every bleeding-edge software applies here, too: "Beware of it, it might eat your kitten!". Anyway, you might find the latest code and new components in this part of our code, so if you are willing to test and don't mind some glitches (of course we try to keep trunk as stable as possible), we encourage you to do check it out.
-
-Besides ''trunk'' there are 2 directories. ''branches'' is used to develop a version (or branch) of KTechLab, where a special feature is implemented or a stable version is maintained there with bug-fixes or translation updates. ''tags'' is used to keep snapshots of different states of the source-code tree like stable versions.
-
 = GIT =
 Since we talked about switching source-code management to git for a long time, this section should clarify the benefits, we might get, when actually doing the switch. Since sourceforge.net now supports git repositories for hosted projects, one large argument against using git is no longer valid. You can find a short introduction on how to use the sourceforge.net git-service [http://sourceforge.net/apps/trac/sourceforge/wiki/Git here].
 
@@ -117,3 +91,32 @@ git config --global alias.br branch
 If you are used to SVN command line, you might like these aliases.
 
 Another thing I learned to appreciate is to use the zsh in combination with it's .zshrc from [http://grml.org/zsh/ grml]. (Look for the wget command on this page, to find the file.) This config-file works fine in non-debian distributions. It has nice auto-completion features for most SCMs and if it detects the current directory to be managed by an SCM, it will show you the branch or the revision (in case of SVN), directly in the prompt. This feature will prevent most cases of "committing to the wrong branch"-errors.
+
+= SVN - depreacted =
+Please note that SVN is deprecated. Active development is performed in Git. SVN is still accessible, but it won't receive updates. This section is kept for archival purposes.
+
+These instructions are copied from [[Compiling the source#Development Versions]]. Note that the most of the development of 0.4 branch is done in the GIT repositories.
+
+The development svn snapshot can be downloaded via
+
+ svn co https://ktechlab.svn.sourceforge.net/svnroot/ktechlab/trunk ktechlab
+
+To build the version from trunk, just check it out and run
+
+ make -f Makefile.cvs
+
+in the projects root directory. This will generate the configure script and after that you can do
+
+ ./configure --prefix=$(kde-config --prefix)
+ make
+ su -c "make install" 
+
+as usual. 
+
+For sourceforge's more general instructions, see the [http://sourceforge.net/scm/?type=svn&group_id=143459 sourceforge.net help page].
+
+== Organisation ==
+Main development takes place in a directory called ''trunk''. In this directory a bleeding-edge version of KTechLab can be found. The rule for every bleeding-edge software applies here, too: "Beware of it, it might eat your kitten!". Anyway, you might find the latest code and new components in this part of our code, so if you are willing to test and don't mind some glitches (of course we try to keep trunk as stable as possible), we encourage you to do check it out.
+
+Besides ''trunk'' there are 2 directories. ''branches'' is used to develop a version (or branch) of KTechLab, where a special feature is implemented or a stable version is maintained there with bug-fixes or translation updates. ''tags'' is used to keep snapshots of different states of the source-code tree like stable versions.
+
