@@ -1,4 +1,11 @@
-= Development Versions =
+= GIT Development Versions =
+
+See the very short instructions at:
+
+[[https://github.com/ktechlab/ktechlab#building-and-running]]
+
+
+= SVN development versions - for arhive =
 
 The development svn snapshot can be downloaded via
 
