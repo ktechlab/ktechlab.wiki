@@ -6,7 +6,7 @@ It supports circuit simulation, program development for microcontrollers and sim
 == Get Involved ==
 
 You can help this project in many ways:
-* if you like to writing, you can create some tutorials about ktechlab
+* if you like to write, you can create some tutorials about ktechlab
 * you can create some cool demos with ktechlab (also useful for bug-hunting)
 * help other users on forums
 * translate KTechlab
