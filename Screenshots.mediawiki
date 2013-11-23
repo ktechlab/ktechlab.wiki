@@ -2,6 +2,10 @@
 
 This page contains various screenshots of KTechLab.
 
+== Development version (2013.10.17), added voltage and current bars ==
+
+[[screenshots/2013.10.17-draw-voltage-and-current.png]]
+
 == Development version (2011.11.02) ==
 
 [[2011.11.02-development-version.png|400px]]
