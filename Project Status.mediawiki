@@ -1,4 +1,4 @@
-This page presents the status of the KTechLab project, including the tasks planned and completed for given milestones
+This page presents the status of the KTechLab project, including the tasks planned and completed for given milestones.
 
 = 0.3.7 =
 
