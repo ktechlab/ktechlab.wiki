@@ -15,13 +15,17 @@ https://help.ubuntu.com/community/DebootstrapChroot
 
 ### Install packages on host
 
-      sudo apt-get install debootstrap schroot
+      host$ sudo apt-get install debootstrap schroot
+
+Note: `host$` is the command prompt. It should be not typed in manually. At a later point in this guide, another prompt, `root@host#` will also be used. That one also should not by typed in manually.
 
 ### Create configuration files for the chroot envirnment
 
 #### Ubuntu 14.04 Trusty 
 
-     sudo editor /etc/schroot/chroot.d/trusty_i386.conf
+     host$ sudo editor /etc/schroot/chroot.d/trusty_i386.conf
+
+Add the following contents to the file:
 
      [trusty_i386]
      description=Ubuntu 14.04 Trusty for i386
@@ -33,8 +37,10 @@ https://help.ubuntu.com/community/DebootstrapChroot
      type=directory
      users=your_username
 
-#### Disable mounting of /home in the chroot environment
-    sudo editor /etc/schroot/mount-defaults
+### Disable mounting of /home in the chroot environment
+    host$ sudo editor /etc/schroot/mount-defaults
+
+Comment out the line starting with `/home`:
 
     # fstab: static file system information for chroots.
     # Note that the mount point will be prefixed by the chroot path
@@ -45,7 +51,7 @@ https://help.ubuntu.com/community/DebootstrapChroot
     /sys		/sys		none    rw,bind        0       0
     /dev            /dev            none    rw,bind         0       0
     /dev/pts	/dev/pts	none	rw,bind		0	0
-    #/home		/home		none	rw,bind		0	0  # <-- uncomment here
+    #/home		/home		none	rw,bind		0	0  # <-- comment out or remove here <----- <----
     /tmp		/tmp		none	rw,bind		0	0
     #
     # It may be desirable to have access to /run, especially if you wish
@@ -61,14 +67,18 @@ https://help.ubuntu.com/community/DebootstrapChroot
 
 #### Ubuntu 14.04 Trusty in chroot
 
-    sudo mkdir -p /srv/chroot/trusty_i386
-    sudo debootstrap --variant=buildd --arch=i386 trusty /srv/chroot/trusty_i386 http://archive.ubuntu.com/ubuntu
+    host$ sudo mkdir -p /srv/chroot/trusty_i386
+    host$ sudo debootstrap --variant=buildd --arch=i386 trusty /srv/chroot/trusty_i386 http://archive.ubuntu.com/ubuntu
 
 
 ### Check the chroot
 
     $ schroot -l
     chroot:trusty_i386
+
+    $ cd /
+    $ schroot -c trusty_i386 -u root
+    (trusty_i386)root@host:/#
 
     (trusty_i386)root@host:/# uname -a
     Linux host 3.2.0-61-generic #93-Ubuntu SMP Fri May 2 21:33:33 UTC 2014 i686 i686 i686 GNU/Linux
@@ -83,11 +93,11 @@ https://help.ubuntu.com/community/DebootstrapChroot
 
 inside chroot:
 
-    apt-get install ubuntu-minimal
+    (trusty_i386)root@host:/#   apt-get install ubuntu-minimal
 
 verify:
 
-    (trusty_i386)root@host:/# lsb_release -a
+    (trusty_i386)root@host:/#   lsb_release -a
     No LSB modules are available.
     Distributor ID:	Ubuntu
     Description:	Ubuntu 14.04 LTS
