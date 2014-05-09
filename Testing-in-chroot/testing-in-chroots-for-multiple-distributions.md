@@ -8,6 +8,93 @@ It is useful to test KTechLab different distributions and their versions, but wi
 Chroot creation for debian and ubuntu based distribution
 ---
 
+
+### Original tutorial about chroot
+https://help.ubuntu.com/community/DebootstrapChroot
+
+
+### Install packages on host
+
+      sudo apt-get install debootstrap schroot
+
+### Create configuration files for the chroot envirnment
+
+#### Ubuntu 14.04 Trusty 
+
+     sudo editor /etc/schroot/chroot.d/trusty_i386.conf
+
+     [trusty_i386]
+     description=Ubuntu 14.04 Trusty for i386
+     directory=/srv/chroot/trusty_i386
+     #personality=linux32 # deprecated
+     root-users=your_username
+     #run-setup-scripts=true # deprecated
+     #run-exec-scripts=true # deprecated
+     type=directory
+     users=your_username
+
+#### Disable mounting of /home in the chroot environment
+    sudo editor /etc/schroot/mount-defaults
+
+    # fstab: static file system information for chroots.
+    # Note that the mount point will be prefixed by the chroot path
+    # (CHROOT_PATH)
+    #
+    # <file system>	<mount point>	<type>	<options>	<dump>	<pass>
+    /proc		/proc		none    rw,bind        0       0
+    /sys		/sys		none    rw,bind        0       0
+    /dev            /dev            none    rw,bind         0       0
+    /dev/pts	/dev/pts	none	rw,bind		0	0
+    #/home		/home		none	rw,bind		0	0  # <-- uncomment here
+    /tmp		/tmp		none	rw,bind		0	0
+    #
+    # It may be desirable to have access to /run, especially if you wish
+    # to run additional services in the chroot.  However, note that this
+    # may potentially cause undesirable behaviour on upgrades, such as
+    # killing services on the host.
+    #/run		/run		none	rw,bind		0	0
+    #/run/lock	/run/lock	none	rw,bind		0	0
+    #/dev/shm	/dev/shm	none	rw,bind		0	0
+    #/run/shm	/run/shm	none	rw,bind		0	0
+
+### Run debootstrap
+
+#### Ubuntu 14.04 Trusty in chroot
+
+    sudo mkdir -p /srv/chroot/trusty_i386
+    sudo debootstrap --variant=buildd --arch=i386 trusty /srv/chroot/trusty_i386 http://archive.ubuntu.com/ubuntu
+
+
+### Check the chroot
+
+    $ schroot -l
+    chroot:trusty_i386
+
+    (trusty_i386)root@host:/# uname -a
+    Linux host 3.2.0-61-generic #93-Ubuntu SMP Fri May 2 21:33:33 UTC 2014 i686 i686 i686 GNU/Linux
+    (trusty_i386)root@host:/# cat /etc/issue
+    Ubuntu 14.04 LTS \n \l
+
+    (trusty_i386)root@host:/# 
+
+### Install minimal system
+
+#### Ubuntu 14.04 Trusty 
+
+inside chroot:
+
+    apt-get install ubuntu-minimal
+
+verify:
+
+    (trusty_i386)root@host:/# lsb_release -a
+    No LSB modules are available.
+    Distributor ID:	Ubuntu
+    Description:	Ubuntu 14.04 LTS
+    Release:	14.04
+    Codename:	trusty
+
+
 Installing KTechLab in a chroot
 ---
 
