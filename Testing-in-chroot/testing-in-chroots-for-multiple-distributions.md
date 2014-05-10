@@ -194,3 +194,9 @@ Right click on the empty space at left margin of the main window,
 below the Documents, Projects and Components buttons;
 select Componen Editor from the menu.
 Click on the newly appeared Component Editor button.
+
+### Screenshots
+
+![KTechLab with one open circuit](Testing-in-chroot/2014.05.10-ktechlab-on-ubuntu-14.04-2.png
+
+![KTechLab with empty main window](Testing-in-chroot/2014.05.10-ktechlab-on-ubuntu-14.04-1.png)
