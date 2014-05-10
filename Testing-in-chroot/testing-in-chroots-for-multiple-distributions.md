@@ -9,9 +9,9 @@ Chroot creation for debian and ubuntu based distribution
 ---
 
 
-### Original tutorial about chroot
-https://help.ubuntu.com/community/DebootstrapChroot
-
+### Original tutorials about chroot
+* https://help.ubuntu.com/community/DebootstrapChroot
+* https://help.ubuntu.com/community/BasicChroot
 
 ### Install packages on host
 
@@ -125,6 +125,66 @@ Inside the chroot:
 Installing KTechLab in a chroot
 ---
 
+### Add necessary repositories
+
+#### Ubuntu 14.04 Trusty 
+
+    (trusty_i386)user@host:~$  sudo sh -c 'echo "deb http://archive.ubuntu.com/ubuntu trusty universe" > /etc/apt/sources.list.d/trusty-universe.list'
+    (trusty_i386)user@host:~$  sudo apt-get update
+
+### Install build-dependencies
+
+#### Ubuntu 14.04 Trusty 
+
+    (trusty_i386)user@host:~$  sudo apt-get install git cmake kdevplatform-dev libglib2.0-dev kate
+
+This will install about 700 MB of packages.
+
+### Download KTechLab's sources
+
+    (trusty_i386)user@host:~$  git clone https://github.com/ktechlab/ktechlab.git
+    Cloning into 'ktechlab'...
+    ...
+    Checking connectivity... done.
+    (trusty_i386)user@host:~$ 
+
+### Compile KTechLab
+
+    (trusty_i386)user@host:~$  cd ktechlab
+    (trusty_i386)user@host:~/ktechlab$ sh simple-setup.sh
+    ....
+    kbuildsycoca4 running...
+    (trusty_i386)user@host:~/ktechlab$
+
 Running KTechLab in chroot
 ---
 
+### Launch KTechLab from the chroot
+
+    (trusty_i386)user@host:~/ktechlab$ export DISPLAY=:0.0
+    (trusty_i386)user@host:~/ktechlab$ sh simple-launch.sh
+
+KTechLab's main window should appear.
+
+### Recommended post-launch configuration for KTechLab
+
+#### Enable all KTechLab plugins
+
+Settings --> Configure KTechLab... --> Plugins tab, on the bottom right, 
+there enter `ktechlab` in the search field,
+and enable all 3 plugins related to KTechLab.
+Click OK.
+
+#### Show Components list
+
+Right click on the empty space at left margin of the main window, 
+below the Documents and Projects buttons;
+select Componens from the menu.
+Click on the newly appeared Components button.
+
+### Show Component Editor
+
+Right click on the empty space at left margin of the main window, 
+below the Documents, Projects and Components buttons;
+select Componen Editor from the menu.
+Click on the newly appeared Component Editor button.
