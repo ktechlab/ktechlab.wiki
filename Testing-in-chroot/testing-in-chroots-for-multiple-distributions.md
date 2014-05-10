@@ -3,11 +3,17 @@ Testing in chroots for multiple distributions and versions
 
 Rationale
 --
-It is useful to test KTechLab different distributions and their versions, but without the overhead of virtual machines. In such cases, a different distribution in a chrooted environment can be very useful
+It is useful to test KTechLab different distributions and their versions, but without the overhead of virtual machines. In such cases, a different distribution in a chrooted environment can be very useful.
+
+### Table of contents
+* [Chroot creation for debian and ubuntu based distribution](#Chroot-creation-for-debian-and-ubuntu-based-distribution)
+  * [References](#Original-tutorials-about-chroot)
+* [Installing KTechLab in a chroot](#Installing-KTechLab-in-a-chroot)
+* [Running KTechLab in chroot](#Running-KTechLab-in-chroot)
+
 
 Chroot creation for debian and ubuntu based distribution
 ---
-
 
 ### Original tutorials about chroot
 * https://help.ubuntu.com/community/DebootstrapChroot
@@ -182,7 +188,7 @@ below the Documents and Projects buttons;
 select Componens from the menu.
 Click on the newly appeared Components button.
 
-### Show Component Editor
+#### Show Component Editor
 
 Right click on the empty space at left margin of the main window, 
 below the Documents, Projects and Components buttons;
