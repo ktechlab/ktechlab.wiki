@@ -73,11 +73,11 @@ Comment out the line starting with `/home`:
 
 ### Check the chroot
 
-    $ schroot -l
+    host$ schroot -l
     chroot:trusty_i386
 
-    $ cd /
-    $ schroot -c trusty_i386 -u root
+    host$ cd /
+    host$ schroot -c trusty_i386 -u root
     (trusty_i386)root@host:/#
 
     (trusty_i386)root@host:/# uname -a
@@ -95,7 +95,7 @@ inside chroot:
 
     (trusty_i386)root@host:/#   apt-get install ubuntu-minimal
 
-verify:
+And verify that the system is working:
 
     (trusty_i386)root@host:/#   lsb_release -a
     No LSB modules are available.
@@ -104,6 +104,23 @@ verify:
     Release:	14.04
     Codename:	trusty
 
+### Set up home directory
+
+Inside the chroot:
+
+    (trusty_i386)root@host:/# mkdir /home/user
+    (trusty_i386)root@host:/# chown user:user /home/user
+    (trusty_i386)root@host:/# logout
+    host$
+    host$ schroot -c trusty_i386 -u user
+    To run a command as administrator (user "root"), use "sudo <command>".
+    See "man sudo_root" for details.
+
+    (trusty_i386)user@host:/$
+    (trusty_i386)user@host:/$ cd
+    (trusty_i386)user@host:~$ pwd
+    /home/user
+    (trusty_i386)user@host:~$
 
 Installing KTechLab in a chroot
 ---
