@@ -197,6 +197,6 @@ Click on the newly appeared Component Editor button.
 
 ### Screenshots
 
-![KTechLab with one open circuit](Testing-in-chroot/2014.05.10-ktechlab-on-ubuntu-14.04-2.png)
+![KTechLab with one open circuit](2014.05.10-ktechlab-on-ubuntu-14.04-2.png)
 
-![KTechLab with empty main window](Testing-in-chroot/2014.05.10-ktechlab-on-ubuntu-14.04-1.png)
+![KTechLab with empty main window](2014.05.10-ktechlab-on-ubuntu-14.04-1.png)
