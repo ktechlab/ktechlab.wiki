@@ -116,7 +116,7 @@ To generate a most recent version of the API documentation, run doxygen within t
 
 [[Troubleshooting]]
 
-[[Testing in chroots for multiple distributions and versions|testing-in-chroots-for-multiple-distributions]]
+[[testing-in-chroots-for-multiple-distributions|Testing in chroots for multiple distributions and versions]]
 
 == Wiki related ==
 
