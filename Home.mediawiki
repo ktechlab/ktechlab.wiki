@@ -118,7 +118,11 @@ To generate a most recent version of the API documentation, run doxygen within t
 
 [[testing-in-chroots-for-multiple-distributions|Testing in chroots for multiple distributions and versions]]
 
-[[Open Discussion]]
+=== Organizational ===
+
+[[Joining KDE]]
+
+[[Open Discussion|Open discussion about development, plans, ...]]
 
 == Wiki related ==
 
