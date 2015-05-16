@@ -2,6 +2,10 @@
 
 This page contains various screenshots of KTechLab.
 
+== Development version, 0.3 series (2015.05.16), as being ported to KDE4 ==
+
+[[screenshots/2015.05.16-ktechlab-0.3.8-kde4.png|400px]]
+
 == Development version (2013.10.17), added voltage and current bars ==
 
 [[screenshots/2013.10.17-draw-voltage-and-current.png|400px]]
