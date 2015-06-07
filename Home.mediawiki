@@ -1,6 +1,6 @@
 <big>'''Welcome to the KTechlab Wiki'''</big>
 
-This is the main Wiki page of the KTechLab project. KTechLab is a an IDE for microcontrollers and electronics.
+This is the main Wiki page of the KTechLab project. KTechLab is an IDE for microcontrollers and electronics.
 It supports circuit simulation, program development for microcontrollers and simulating the programmed microcontroller together with its application circuit.
 
 == Get Involved ==
