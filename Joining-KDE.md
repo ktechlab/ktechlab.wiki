@@ -38,7 +38,9 @@ The KDE Project designation carries with it certain commitments:
       * mailing list
          * prefer to have a plan for backing up sf.net list
       * downloads page
-         * prefer to have a plan for backing up the sf.net downloads pages; from here: https://sourceforge.net/projects/ktechlab/files/?source=navbar
+         * prefer to have a plan for backing up the sf.net downloads pages; from here: https://sourceforge.net/projects/ktechlab/files/
+      * issue tracker on sf.net: https://sourceforge.net/p/ktechlab/_list/tickets
+      * issue tracker on github: https://github.com/ktechlab/ktechlab/issues
   * copying to KDE infrastructure should be trivial
 * read http://techbase.kde.org/Policies/Licensing_Policy
   * licensing to for all source code should be verified; there might be some missing author references
