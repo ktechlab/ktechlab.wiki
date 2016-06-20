@@ -29,6 +29,7 @@ The KDE Project designation carries with it certain commitments:
 
 # TODOs
 
+* read joining procedure: https://community.kde.org/Incubator
 * read https://techbase.kde.org/Policies
   * moved here: https://community.kde.org/Policies
 * source hosting migration related:
