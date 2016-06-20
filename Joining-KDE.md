@@ -33,12 +33,12 @@ The KDE Project designation carries with it certain commitments:
   * moved here: https://community.kde.org/Policies
 * source hosting migration related:
   * ktechlab project needs: 
-      * git repository 
-      * gollum wiki
+      * git repository: clone this: https://github.com/ktechlab/ktechlab.git
+      * gollum wiki: clone this: https://github.com/ktechlab/ktechlab.wiki.git
       * mailing list
          * prefer to have a plan for backing up sf.net list
       * downloads page
-         * prefer to have a plan for backing up the sf.net downloads pages
+         * prefer to have a plan for backing up the sf.net downloads pages; from here: https://sourceforge.net/projects/ktechlab/files/?source=navbar
   * copying to KDE infrastructure should be trivial
 * read http://techbase.kde.org/Policies/Licensing_Policy
   * licensing to for all source code should be verified; there might be some missing author references
