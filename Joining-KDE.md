@@ -29,8 +29,8 @@ The KDE Project designation carries with it certain commitments:
 
 # TODOs
 
-* read http://www.kde.org/code-of-conduct/
 * read https://techbase.kde.org/Policies
+  * moved here: https://community.kde.org/Policies
 * source hosting migration related:
   * ktechlab project needs: 
       * git repository 
@@ -49,6 +49,8 @@ The KDE Project designation carries with it certain commitments:
 
 # DONE
 
+* read http://www.kde.org/code-of-conduct/
+  * all reasonable here
 * There is no mandatory Contributor License Agreement
   * this is the case
 * "Online services associated with the project are either hosted on KDE infrastructure or have an action plan that ensures continuity which is approved by the KDE system administration team"
