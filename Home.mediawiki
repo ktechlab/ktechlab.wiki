@@ -19,6 +19,20 @@ Feel free to write to the [https://sourceforge.net/mailarchive/forum.php?forum_n
 
 This section contains news about KTechLab project. Updates here will be posted on the developer mailing list, too.
 
+===  KTechLab is joining KDE, migration ongoing ===
+
+The most visible change is that KTechLab will move to KDE's infrastructure. Currently the migrated source code is available at:
+
+https://quickgit.kde.org/?p=scratch%2Fpadrah%2Fktechlab.git
+
+A bit later this location will change, but in any case KTechLab source code repository will be listed at:
+
+https://quickgit.kde.org/
+
+
+=== KTechLab at QtCon and Akademy 2016, Berlin ===
+
+
 === KTechLab at Desktop Summit 2011, Berlin ===
 Two developers have been there, and had productive meeting, related to KTechLab activities.
 
